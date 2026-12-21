@@ -1,0 +1,19 @@
+<aside class="bptu-side" data-type="{{view.primary}}" data-type-b="{{view.secondary}}">
+  <button type="button" class="plain bptu-portrait {{#if view.health.fainted}}is-fainted{{/if}}" data-action="editPortrait" data-tooltip="{{localize 'BPTU.Action.portrait'}}"><img src="{{view.img}}" alt="{{view.name}}"></button>
+  <div class="bptu-side__names">
+    <input class="bptu-name" type="text" name="name" value="{{source.name}}" aria-label="{{localize 'BPTU.Name'}}">
+    <div class="bptu-side__line"><img class="bptu-side__ball" src="{{view.ball}}" alt="" data-tooltip="{{system.pokeball}}"><span class="bptu-level">{{localize "BPTU.Level.short"}} <strong>{{view.level}}</strong></span>{{> "bptu.gender"}}{{#if view.isShiny}}<i class="fa-solid fa-sparkles bptu-shiny" data-tooltip="{{localize 'PTU.Shiny'}}"></i>{{/if}}{{#if (ne view.species view.name)}}<span class="bptu-muted">{{view.species}}</span>{{/if}}</div>
+    <div class="bptu-types">{{#each view.types}}{{> "bptu.type"}}{{/each}}</div>
+  </div>
+  {{> "bptu.health"}}
+  {{> "bptu.experience"}}
+  {{> "bptu.conditions"}}
+  <div class="bptu-side__links">
+    {{#each heldItems}}<button type="button" class="plain bptu-side__link" data-item-id="{{key}}" data-action="editItem" data-tooltip="{{localize 'BPTU.Held.tip'}}"><img src="{{img}}" alt=""><span>{{name}}</span></button>{{/each}}
+    {{#if trainer}}<button type="button" class="plain bptu-side__link" data-action="openActor" data-actor-id="{{trainer.id}}" data-tooltip="{{localize 'BPTU.Trainer.open'}}"><img src="{{trainer.img}}" alt=""><span>{{trainer.name}}</span></button>{{/if}}
+  </div>
+  <footer class="bptu-side__foot">
+    <button type="button" data-action="openParty"><i class="fa-solid fa-computer-classic" inert></i> {{localize "BPTU.Party.open"}}</button>
+    <button type="button" data-action="heal" data-tooltip="{{localize 'BPTU.Action.heal'}}"><i class="fa-solid fa-heart-pulse" inert></i> {{localize "BPTU.Party.heal"}}</button>
+  </footer>
+</aside>

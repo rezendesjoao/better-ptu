@@ -1,0 +1,5 @@
+<div class="bptu-matchups">
+  {{#if matchups.weak.length}}<div><h4>{{localize "BPTU.Matchup.weak"}}</h4><ul>{{#each matchups.weak}}<li class="bptu-match" data-tooltip="{{label}}"><img src="{{icon}}" alt="{{label}}"><b>{{times}}</b></li>{{/each}}</ul></div>{{/if}}
+  {{#if matchups.resist.length}}<div><h4>{{localize "BPTU.Matchup.resist"}}</h4><ul>{{#each matchups.resist}}<li class="bptu-match" data-tooltip="{{label}}"><img src="{{icon}}" alt="{{label}}"><b>{{times}}</b></li>{{/each}}</ul></div>{{/if}}
+  {{#if matchups.immune.length}}<div><h4>{{localize "BPTU.Matchup.immune"}}</h4><ul>{{#each matchups.immune}}<li class="bptu-match" data-tooltip="{{label}}"><img src="{{icon}}" alt="{{label}}"></li>{{/each}}</ul></div>{{/if}}
+</div>

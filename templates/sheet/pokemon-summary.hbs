@@ -1,0 +1,27 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="summary">
+  <div class="bptu-section bptu-statblock">
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Stat.title"}}</h3>{{#if points}}<span class="bptu-points" data-state="{{points.state}}" data-origins="system.levelUpPoints">{{points.text}}</span>{{/if}}
+      <label class="bptu-inline-field">{{localize "PTU.Nature"}} <select name="system.nature.value">{{selectOptions natures selected=nature.name}}</select></label>
+    </header>
+    <div class="bptu-statblock__grid">{{> "bptu.radar"}}{{> "bptu.stats"}}</div>
+  </div>
+  <div class="bptu-columns">
+    <div class="bptu-section">
+      <header class="bptu-section__head"><h3>{{localize "BPTU.Combat.title"}}</h3><button type="button" class="bptu-link" data-action="rollSave"><i class="fa-solid fa-dice-d20" inert></i> {{localize "BPTU.Combat.save"}}</button></header>
+      <ul class="bptu-facts">
+        <li data-origins="system.initiative"><i class="fa-solid fa-bolt-lightning" inert></i><span>{{localize "PTU.Initiative"}}</span><strong>{{initiative}}</strong></li>
+        {{#each evasions}}<li data-origins="system.evasion.{{key}}"><i class="fa-solid fa-person-running-fast" inert></i><span>{{label}}</span><strong>{{value}}</strong></li>{{/each}}
+        {{#each movement}}<li><i class="fa-solid {{icon}}" inert></i><span>{{label}}</span><strong>{{value}} m</strong></li>{{/each}}
+        <li data-tooltip="{{localize 'BPTU.Health.tickTip'}}"><i class="fa-solid fa-heart-crack" inert></i><span>{{localize "BPTU.Health.tick"}}</span><strong>{{view.health.tick}}</strong></li>
+      </ul>
+    </div>
+    <div class="bptu-section">
+      <header class="bptu-section__head"><h3>{{localize "BPTU.Matchup.title"}}</h3></header>
+      {{> "bptu.matchups"}}
+    </div>
+  </div>
+  <div class="bptu-section">
+    {{> "bptu.section" title=(localize "TYPES.Item.ability") create="ability" browse="abilities"}}
+    {{#if abilities.length}}<ol class="bptu-rows">{{#each abilities}}{{> "bptu.item"}}{{/each}}</ol>{{else}}<p class="bptu-empty">{{localize "BPTU.Empty.ability"}}</p>{{/if}}
+  </div>
+</section>

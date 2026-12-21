@@ -1,0 +1,25 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="details">
+  {{#if evolutions.length}}
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Evolution.title"}}</h3></header>
+    <ol class="bptu-evolution">{{#each evolutions}}<li class="{{#if isCurrent}}is-current{{/if}}"><button type="button" class="plain" data-action="openUuid" data-uuid="{{uuid}}" data-tooltip="{{note}}"><img src="{{img}}" alt=""><strong>{{name}}</strong>{{#if level}}<span>{{localize "BPTU.Evolution.level" level=level}}</span>{{/if}}</button></li>{{/each}}</ol>
+  </div>
+  {{/if}}
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Details.title"}}</h3>{{#if species}}<button type="button" class="bptu-link" data-action="openUuid" data-uuid="{{species.uuid}}"><i class="fa-solid fa-book-open" inert></i> {{localize "BPTU.Details.species" name=species.name number=species.number}}</button>{{/if}}</header>
+    <div class="bptu-fields">
+      <label><span>{{localize "PTU.Gender"}}</span><input type="text" name="system.gender" value="{{system.gender}}"></label>
+      <label><span>{{localize "PTU.Pokeball"}}</span><input type="text" name="system.pokeball" value="{{system.pokeball}}"></label>
+      <label><span>{{localize "PTU.Loyalty"}}</span><input type="number" name="system.loyalty" value="{{system.loyalty}}" min="0" max="6" {{#unless isGM}}disabled{{/unless}}></label>
+      <label><span>{{localize "PTU.EggGroup"}}</span><output>{{system.egggroup}}</output></label>
+      <label class="bptu-check"><input type="checkbox" name="system.shiny" {{checked system.shiny}}> <span>{{localize "PTU.Shiny"}}</span></label>
+    </div>
+    {{#if species.entry}}<p class="bptu-dexentry">{{species.entry}}</p>{{/if}}
+  </div>
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "PTU.SkillBackground"}}</h3><span class="bptu-muted">{{localize "BPTU.Background.hint"}}</span></header>
+    {{#each background}}<div class="bptu-fields bptu-fields--row"><strong>{{label}}</strong>{{#each slots}}<select name="{{path}}"><option value="blank">{{localize "PTU.SelectNone"}}</option>{{selectOptions @root.skillChoices selected=value}}</select>{{/each}}</div>{{/each}}
+  </div>
+  {{> "bptu.modifiers"}}
+  {{> "bptu.boss"}}
+</section>

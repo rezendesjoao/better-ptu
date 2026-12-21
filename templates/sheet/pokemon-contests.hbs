@@ -1,0 +1,8 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="contests">
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "PTU.Contests.Dice"}}</h3><label class="bptu-inline-field">{{localize "PTU.Contests.Type"}} <select name="system.contests.type">{{selectOptions contestTypes selected=system.contests.type}}</select></label></header>
+    <ul class="bptu-contest">{{#each contestStats}}<li data-contest="{{key}}"><span>{{label}}</span><strong>{{dice}}d6</strong>{{#if (ne poffins undefined)}}<label>{{localize "PTU.Contests.Poffins"}} <input type="number" name="system.contests.stats.{{key}}.poffins.value" value="{{poffins.value}}" min="0"></label>{{else}}<label>{{localize "PTU.Contests.Reserve"}} <input type="number" name="system.contests.stats.{{key}}.reserves" value="{{reserves}}" min="0"></label>{{/if}}</li>{{/each}}</ul>
+    <ul class="bptu-facts"><li><i class="fa-solid fa-bolt" inert></i><span>{{localize "PTU.Contests.Voltage"}}</span><strong>{{contest.voltage.value}}</strong></li><li><i class="fa-solid fa-star" inert></i><span>{{localize "PTU.Contests.Appeal"}}</span><strong>{{contest.appeal.total}}</strong></li></ul>
+  </div>
+  <div class="bptu-section">{{> "bptu.section" title=(localize "ITEM.TypeContestMovesPlural") create="contestmove"}}{{#if contestMoves.length}}<ol class="bptu-rows">{{#each contestMoves}}{{> "bptu.item"}}{{/each}}</ol>{{else}}<p class="bptu-empty">{{localize "BPTU.Empty.contestmove"}}</p>{{/if}}</div>
+</section>

@@ -1,0 +1,6 @@
+<section class="bptu-card bptu-card--check">
+  {{> "bptu.card-head"}}
+  <ol class="dice-rolls">{{#each roll.dice}}<li class="roll die d{{faces}} {{#if isMax}}max{{/if}}">{{value}}</li>{{/each}}</ol>
+  {{> "bptu.card-duel"}}
+  <footer class="bptu-card__actions"></footer>
+</section>

@@ -1,0 +1,1355 @@
+{
+  "TYPES.Actor.character": "Treinador",
+  "ACTOR.TypeCharacterPlural": "Treinadores",
+  "TYPES.Actor.pokemon": "Pokémon",
+  "ACTOR.TypePokemonPlural": "Pokémon",
+  "TYPES.Item.feat": "Feature",
+  "TYPES.Item.edge": "Edge",
+  "TYPES.Item.ability": "Habilidade",
+  "TYPES.Item.move": "Golpe",
+  "TYPES.Item.item": "Item",
+  "TYPES.Item.pokeball": "Pokébola",
+  "TYPES.Item.capability": "Capacidade",
+  "TYPES.Item.pokeedge": "Poké Edge",
+  "TYPES.Item.dexentry": "Registro da Pokédex",
+  "TYPES.Item.effect": "Efeito",
+  "TYPES.Item.effectPlural": "Efeitos",
+  "TYPES.Item.conditionPlural": "Condições",
+  "TYPES.Item.contestmove": "Golpe de concurso",
+  "TYPES.Item.contestmovePlural": "Golpes de concurso",
+  "TYPES.Item.species": "Espécie",
+  "TYPES.Item.condition": "Condição",
+  "TYPES.Item.reference": "Referência",
+  "TYPES.Item.spiritaction": "Ação de espírito",
+  "TYPES.Item.recipe": "Receita",
+  "TYPES.Item.recipePlural": "Receitas",
+  "ITEM": {
+    "ActionCost": "Ação que gasta",
+    "AP": "Custo em Pontos de Ação",
+    "APBind": "Prender PA",
+    "APType": {
+      "Use": "Gastar",
+      "Bind": "Prender",
+      "Drain": "Drenar"
+    },
+    "StackSlugs": "Empilhar iguais",
+    "AddButton": "Adicionar",
+    "AddRulesButton": "Nova regra automática",
+    "EditButton": "Editar",
+    "DeleteButton": "Apagar",
+    "DexEntrySeen": "Visto",
+    "DexEntryOwned": "Capturado",
+    "Origin": "Origem",
+    "ReferenceEffect": "Efeito ligado",
+    "Prerequisites": "Pré-requisitos",
+    "Tags": "Etiquetas",
+    "Frequency": "Frequência",
+    "FrequencyModifiers": "Modificadores de frequência",
+    "FreeFeat": "Feature grátis",
+    "FreeEdge": "Edge grátis",
+    "TutorSlotCost": "Custo em vagas de tutor",
+    "Repeatable": "Pode repetir",
+    "Effect": "Efeito",
+    "Type": "Tipo",
+    "Category": "Categoria",
+    "Range": "Alcance",
+    "AC": "AC",
+    "DB": "DB",
+    "Bonus": "Bônus",
+    "DamageBase": "Base de dano",
+    "DamageBonus": "Bônus de dano",
+    "ContestType": "Tipo de concurso",
+    "Quantity": "Quantidade",
+    "Cost": "Preço",
+    "Notes": "Anotações",
+    "Tier": "Nível do item",
+    "Class": "Feature da classe",
+    "Container": "É um recipiente",
+    "TypeFeatPlural": "Features",
+    "TypeEdgePlural": "Edges",
+    "TypeAbilityPlural": "Habilidades",
+    "TypeMovePlural": "Golpes",
+    "TypeStrugglePlural": "Struggles",
+    "TypeManeuverPlural": "Manobras",
+    "TypeItemPlural": "Itens",
+    "TypeCapabilityPlural": "Capacidades",
+    "TypePokeedgePlural": "Poké Edges",
+    "TypeDexentryPlural": "Registros da Pokédex",
+    "TypeContestMovesPlural": "Golpes de concurso",
+    "TypeSpiritActionPlural": "Ações de espírito",
+    "TypeSpiritAction": {
+      "OnTurn": "Ações de espírito (no próprio turno)",
+      "Reaction": "Ações de espírito (reação)",
+      "Extended": "Ações de espírito (ação estendida)"
+    },
+    "Modifier": "Modificador",
+    "ShowInTokenPanel": "Mostrar no painel de batalha",
+    "Dice": "Dados base",
+    "Snippet": "Resumo do efeito",
+    "Keywords": "Palavras-chave",
+    "LearnedFrom": "Aprendido por",
+    "Duration": {
+      "Value": "Duração",
+      "Unit": {
+        "Label": "Unidade da duração",
+        "Rounds": "Rodadas",
+        "Turns": "Turnos",
+        "Encounter": "Fim do encontro",
+        "Days": "Dias",
+        "Unlimited": "Sem limite (não acaba)"
+      },
+      "Expiry": {
+        "Label": "Quando acaba",
+        "TurnStart": "Começo do turno",
+        "TurnEnd": "Fim do turno",
+        "RoundStart": "Começo da rodada"
+      }
+    },
+    "Persistent": {
+      "Formula": "Fórmula do dano contínuo",
+      "Type": "Tipo do dano contínuo",
+      "DC": "Dificuldade da resistência",
+      "Decrease": "A dificuldade diminui",
+      "SaveEnds": "Passar na resistência encerra"
+    },
+    "ResetEOT": "Zerar controle de turnos alternados",
+    "ContentSet": "Conjunto de conteúdo",
+    "ReplacesSlug": "Substitui o slug"
+  },
+  "SPECIES.Height": "Altura",
+  "SPECIES.Weight": "Peso",
+  "SPECIES.SizeClass": "Tamanho",
+  "SPECIES.WeightClass": "Classe de peso",
+  "SPECIES.EggGroups": "Grupos de ovo",
+  "SPECIES.GenderRatio": "Proporção de gênero",
+  "SPECIES.Habitats": "Habitats",
+  "SPECIES.Diet": "Dieta",
+  "SPECIES.Overland": "Terra",
+  "SPECIES.Swim": "Nado",
+  "SPECIES.Sky": "Voo",
+  "SPECIES.Levitate": "Levitação",
+  "SPECIES.Burrow": "Escavação",
+  "SPECIES.HighJump": "Salto alto",
+  "SPECIES.LongJump": "Salto longo",
+  "SPECIES.Power": "Força",
+  "SPECIES.Teleporter": "Teleporte",
+  "SPECIES.Naturewalk": "Terreno natural",
+  "SPECIES.Other": "Outras capacidades",
+  "SPECIES.AbilitiesBasic": "Habilidades básicas",
+  "SPECIES.AbilitiesAdvanced": "Habilidades avançadas",
+  "SPECIES.AbilitiesHigh": "Habilidades superiores",
+  "SPECIES.MovesLevel": "Golpes por nível",
+  "SPECIES.MovesEgg": "Golpes de ovo",
+  "SPECIES.MovesTutor": "Golpes de tutor",
+  "SPECIES.MovesMachine": "Golpes de TM/HM",
+  "SPECIES.Evolutions": "Evoluções",
+  "SKILL.acrobatics": "Acrobacia",
+  "SKILL.athletics": "Atletismo",
+  "SKILL.charm": "Charme",
+  "SKILL.command": "Comando",
+  "SKILL.focus": "Foco",
+  "SKILL.guile": "Malícia",
+  "SKILL.intimidate": "Intimidação",
+  "SKILL.intuition": "Intuição",
+  "SKILL.perception": "Percepção",
+  "SKILL.stealth": "Furtividade",
+  "SKILL.survival": "Sobrevivência",
+  "SKILL.combat": "Combate",
+  "SKILL.generalEd": "Educação Geral",
+  "SKILL.medicineEd": "Medicina",
+  "SKILL.occultEd": "Ocultismo",
+  "SKILL.pokemonEd": "Educação Pokémon",
+  "SKILL.techEd": "Tecnologia",
+  "DIALOG.DeleteItem.Title": "Confirmar exclusão",
+  "DIALOG.DeleteItem.Content": "Apagar \"{name}\"?",
+  "DIALOG.DeleteItem.Restricted": "\"{name}\" não pode ser apagado porque veio de \"{parentName}\".",
+  "DIALOG.DeleteItem.Yes": "Apagar",
+  "DIALOG.DeleteItem.Cancel": "Cancelar",
+  "PTU": {
+    "Skills": {
+      "acrobatics": "Acrobacia",
+      "athletics": "Atletismo",
+      "charm": "Charme",
+      "command": "Comando",
+      "focus": "Foco",
+      "guile": "Malícia",
+      "intimidate": "Intimidação",
+      "intuition": "Intuição",
+      "perception": "Percepção",
+      "stealth": "Furtividade",
+      "survival": "Sobrevivência",
+      "combat": "Combate",
+      "generalEd": "Educação Geral",
+      "medicineEd": "Medicina",
+      "occultEd": "Ocultismo",
+      "pokemonEd": "Educação Pokémon",
+      "techEd": "Tecnologia"
+    },
+    "Title": "Pokémon Tabletop Reunited",
+    "TabsSkills": "Perícias",
+    "TabsInventory": "Mochila",
+    "TabsFeatsAndEdges": "Features e Edges",
+    "TabsDex": "Pokédex",
+    "TabsStats": "Atributos",
+    "TabsMoves": "Golpes",
+    "TabsCapabilities": "Capacidades",
+    "TabsCombat": "Combate",
+    "TabsExtra": "Extra",
+    "TabsEffects": "Efeitos",
+    "TabsNotes": "Anotações",
+    "StatsLabel": "Atributos",
+    "StatsBase": "Base",
+    "StatsBaseMod": "Mod. da base",
+    "StatsBaseTotal": "Base total",
+    "StatsMod": "Mod.",
+    "StatsLevelup": "Pontos",
+    "StatsStage": "Estágio",
+    "StatsTotal": "Total",
+    "StatsRemainingLevelupPoints": "Pontos de atributo restantes",
+    "HPTemp": "temp.",
+    "Typing": "Tipos",
+    "TypingWeaknesses": "Fraquezas",
+    "TypingNormal": "Normal",
+    "TypingResistances": "Resistências",
+    "TypingImmunities": "Imunidades",
+    "Experience": "Experiência",
+    "ExperienceNext": "EXP para o próximo nível",
+    "Level": "Nível",
+    "Nature": "Natureza",
+    "DamageModPhysical": "Mod. de dano físico",
+    "DamageModSpecial": "Mod. de dano especial",
+    "MoveLabel": "Golpe",
+    "MoveType": "Tipo",
+    "MoveCategory": "Categoria",
+    "MoveDb": "DB",
+    "MoveDamageRoll": "Rolagem de dano",
+    "MoveFrequency": "Frequência",
+    "MoveAc": "AC",
+    "MoveRange": "Alcance",
+    "MoveEffect": "Efeito",
+    "Move": {
+      "Category": {
+        "Status": "Status",
+        "Physical": "Físico",
+        "Special": "Especial"
+      },
+      "LearnedFrom": {
+        "Level": {
+          "Label": "Nível",
+          "Hint": "Aprendido normalmente ao subir de nível"
+        },
+        "TM": {
+          "Label": "TM/HM",
+          "Hint": "Aprendido com um TM ou HM"
+        },
+        "Egg": {
+          "Label": "Ovo",
+          "Hint": "Aprendido desde o ovo"
+        },
+        "Tutor": {
+          "Label": "Tutor",
+          "Hint": "Aprendido com um tutor"
+        },
+        "Grant": {
+          "Label": "Concedido",
+          "Hint": "Concedido por outra fonte"
+        },
+        "Alpha": {
+          "Label": "Alfa",
+          "Hint": "Aprendido como golpe de Alfa"
+        },
+        "Unknown": {
+          "Label": "Desconhecido",
+          "Hint": "Ninguém sabe de onde veio"
+        }
+      }
+    },
+    "CapabilityNaturewalk": "Terreno natural",
+    "CapabilityOther": "Outras capacidades",
+    "TutorPoints": "Vagas de tutor",
+    "PokeedgePoints": "Pontos de Poké Edge usados",
+    "EvasionPhysical": "Evasão<br>Física",
+    "EvasionSpecial": "Evasão<br>Especial",
+    "EvasionSpeed": "Evasão<br>de Velocidade",
+    "Injuries": "Ferimentos",
+    "Hardened": "Endurecido",
+    "TotalHealth": "Vida total",
+    "IgnoringInjuries": "Ignorando ferimentos",
+    "HardenedEffect0": "Ferimentos depois do 5º não diminuem o HP máximo",
+    "HardenedEffect1": "+1 na margem de crítico e de efeito",
+    "HardenedEffect2": "+1 em Evasão e +5 em Iniciativa",
+    "HardenedEffect3": "+5 de redução de dano",
+    "HardenedEffect4": "Imune a perder HP (mas não a dano) por qualquer efeito",
+    "HardenedEffect5": "Resiste a todo dano um grau a mais",
+    "InjuryEffect1": "Não recupera HP descansando",
+    "InjuryEffect2": "Leva {injuries} de dano sempre que faz uma ação padrão em combate",
+    "InjuryEffect3": "Morte",
+    "Training": "Treinamento",
+    "TrainingTrained": "Treinado",
+    "TrainingOrdered": "Sob ordens",
+    "TrainingAgility": "Treino de Agilidade",
+    "TrainingBrutal": "Treino Brutal",
+    "TrainingFocused": "Treino de Foco",
+    "TrainingInspired": "Treino Inspirado",
+    "TrainingCriticalMoment": "Momento Crítico",
+    "SaveCheckLabel": "Modificador de resistência",
+    "SaveCheckAction": "Teste de Resistência",
+    "ItemEffect": "Efeito do item",
+    "HeldItems": "Itens segurados",
+    "FoodBuff": "Bônus de comida",
+    "HpGuidelines": "Frações do HP",
+    "16th": "1/16",
+    "10th": "Tick (1/10)",
+    "8th": "1/8",
+    "310th": "3/10",
+    "4th": "1/4",
+    "2nd": "1/2",
+    "Species": "Espécie",
+    "Gender": "Gênero",
+    "Owner": "Dono",
+    "EggGroup": "Grupo de ovo",
+    "Shiny": "Shiny",
+    "Loyalty": "Lealdade",
+    "GmOnly": "só o Mestre",
+    "Bonus": "Bônus",
+    "Initiative": "Iniciativa",
+    "StatPoint": "Ponto de atributo",
+    "Accuracy": "Precisão",
+    "CritRange": "Margem de crítico",
+    "EffectRange": "Margem de efeito",
+    "Skill": "Perícia",
+    "DamageReduction": "Redução de dano",
+    "Physical": "Físico",
+    "Special": "Especial",
+    "Status": "Status",
+    "EvasionShort": "Eva.",
+    "EvasionPhysicalShort": "Fís.",
+    "EvasionSpecialShort": "Esp.",
+    "EvasionSpeedShort": "Vel.",
+    "SkillBackground": "Histórico",
+    "SkillBackgroundNotice": "Isto é só para você acompanhar!<br>A ficha não aplica sozinha o histórico do treinador nas perícias.",
+    "SkillUp": "Sobe",
+    "SkillDown": "Desce",
+    "SelectNone": "Nenhuma",
+    "Pokeball": "Pokébola",
+    "BossSettings": "Configurações de chefe",
+    "BossIs": "É chefe?",
+    "BossTurns": "Turnos",
+    "BossBars": "Barras de HP de reserva",
+    "SkillLabel": "Perícia",
+    "SkillMod": "Mod.",
+    "SkillRank": "Grau",
+    "SkillValue": "Valor",
+    "SkillDice": "Dados",
+    "SkillPathetic": "Patético",
+    "SkillUntrained": "Destreinado",
+    "SkillNovice": "Novato",
+    "SkillAdept": "Adepto",
+    "SkillExpert": "Perito",
+    "SkillMaster": "Mestre",
+    "SkillVirtuoso": "Virtuoso",
+    "SkillInvalid": "Inválido",
+    "ActiveEffects": "Efeitos ativos",
+    "Effect": "Efeito",
+    "EffectEnable": "Ligar",
+    "EffectDisable": "Desligar",
+    "EffectDisabled": "Desligado",
+    "EffectTarget": "Alvo",
+    "EffectValue": "Valor",
+    "EffectMode": "Modo",
+    "EffectPriority": "Prioridade",
+    "ActionPoints": "Pontos de Ação",
+    "MaxActionPointsShort": "PA máx.",
+    "LevelMilestones": "Marcos",
+    "LevelDexExp": "EXP da Pokédex",
+    "LevelMiscExp": "EXP avulsa",
+    "LevelCap": "Teto de nível",
+    "LevelCapTraining": "Teto de nível para treinar",
+    "LevelMaxControl": "Nível máx. controlado",
+    "LevelUp": "Subir de nível!",
+    "LevelAtCap": "No teto: suba o nível do treinador para aumentar.",
+    "Loafing": {
+      "CheckLabel": "Comando de {trainerName}: {pokemonName} (dificuldade {dc})",
+      "CommandSuccess": "{trainerName} comanda {pokemonName} (tirou {total} contra {dc}).",
+      "CommandFailure": "{trainerName} não consegue comandar {pokemonName} (tirou {total} contra {dc}). {pokemonName} faz corpo mole!",
+      "Warning": "Este Pokémon pode não obedecer. Aumente a amizade ou lealdade dele, o seu nível de treinador ou a perícia Comando. Dificuldade atual: {dc}."
+    },
+    "Money": "Dinheiro",
+    "ItemCategories": "Categorias de item",
+    "HeldItem": "Item segurado",
+    "Age": "Idade",
+    "Sex": "Sexo",
+    "Height": "Altura",
+    "Weight": "Peso",
+    "PhysicalDescription": "Aparência",
+    "Background": "História",
+    "Personality": "Personalidade",
+    "Goals": "Objetivos",
+    "Dreams": "Sonhos",
+    "Obsessions": "Obsessões",
+    "Notes": "Anotações",
+    "WeatherLabel": "Clima e efeitos globais",
+    "WeatherHint": "<h4>Defina o clima e outros efeitos globais!</h4><p>Crie efeitos globais arrastando qualquer item de efeito para esta janela.<br>O clima pode valer para os jogadores, para a oposição ou para todos.</p>",
+    "DexButtonName": "Pokédex",
+    "DexButtonHintHeading": "Pokédex",
+    "DexButtonHintContent": "Analisa o Pokémon com a sua Pokédex",
+    "SearchButtonName": "Busca do PTR",
+    "SearchButtonHint": "<div class='toolclip'><h4>Busca do PTR</h4><p>Procura informações na base de dados do PTR</p></div>",
+    "WeatherButtonName": "Clima e efeitos globais",
+    "WeatherButtonHintHeading": "Clima e efeitos globais",
+    "WeatherButtonHintContent": "Defina o clima e outros efeitos globais",
+    "Weather": {
+      "Mode": {
+        "Off": "Desligado",
+        "Players": "Jogadores",
+        "Opposition": "Oposição",
+        "All": "Todos",
+        "disabled": "Desligado",
+        "players": "Jogadores",
+        "opposition": "Oposição",
+        "all": "Todos"
+      },
+      "ApplyToWeather": "Aplicar ao clima",
+      "ApplyEffect": {
+        "Allies": "Aliados",
+        "Enemies": "Inimigos",
+        "All": "Todos"
+      }
+    },
+    "AutomationTarget.TARGET": "Alvo",
+    "AutomationTarget.MOVE": "Golpe",
+    "AutomationTarget.HIT": "Acerto",
+    "AutomationTarget.ITEM": "Item",
+    "AutomationEffect.ADD_DAMAGE": "Somar dano",
+    "AutomationEffect.ADD_EFFECT": "Pôr efeito",
+    "AutomationEffect.REMOVE_EFFECT": "Tirar efeito",
+    "AutomationEffect.ADD_EFFECTIVENESS": "Somar efetividade",
+    "AutomationTiming.BEFORE_ROLL": "Antes de rolar",
+    "AutomationTiming.AFTER_ROLL": "Depois de rolar",
+    "AutomationTiming.BEFORE_DAMAGE": "Antes do dano",
+    "AutomationTiming.AFTER_DAMAGE": "Depois do dano",
+    "AutomationCondition.ATTACK_ROLL": "Rolagem de ataque",
+    "AutomationCondition.EFFECTIVENESS": "Efetividade",
+    "AutomationCondition.ITEM_TYPE": "Tipo do item",
+    "AutomationCondition.MOVE_TYPE": "Tipo do golpe",
+    "AutomationOperators.EQUALS": "Igual a",
+    "AutomationOperators.NOT_EQUALS": "Diferente de",
+    "AutomationOperators.GREATER_THAN": "Maior que",
+    "AutomationOperators.LESS_THAN": "Menor que",
+    "AutomationOperators.GREATER_THAN_OR_EQUAL": "Maior ou igual a",
+    "AutomationOperators.LESS_THAN_OR_EQUAL": "Menor ou igual a",
+    "AutomationRangeIncrease.NONE": "Nenhum",
+    "AutomationRangeIncrease.EFFECT_RANGE": "Margem de efeito",
+    "DexScan.Off": "O Mestre desligou a análise da Pokédex.",
+    "DexScan.Description": "Só a descrição",
+    "DexScan.Full": "Análise completa",
+    "DexScan.Denied": "Você não pode usar a Pokédex agora.",
+    "DexScan.Timeout": "O Mestre não respondeu ao pedido de análise da Pokédex.",
+    "FolderNotFound": "A pasta {folder} não existe e vai ser criada",
+    "PartySheet.NoActor": "É preciso escolher um ator",
+    "PartySheet.NoTrainer": "Este Pokémon não está em nenhuma equipe. Ponha em uma pela ficha do treinador.",
+    "PartySheet.NoFolder": "O treinador precisa ter uma pasta própria na lista de atores.",
+    "PartySheet.Title": "Equipe",
+    "PokemonTrainingSheet.NoActor": "É preciso escolher um ator",
+    "PokemonTrainingSheet.Title": "Treino dos Pokémon",
+    "PokemonTrainingSheet.AutoDistributeXP": "Distribuir a EXP sozinho",
+    "ExpCapAmount": "EXP máxima por treino",
+    "CombatXP": {
+      "Title": "Dar a EXP do combate",
+      "BudgetLabel": "EXP do combate",
+      "PlayersLabel": "Jogadores",
+      "PerPlayerLabel": "Por jogador",
+      "PerPokemonHint": "Metade vai para cada Pokémon da equipe",
+      "PoolGrantLabel": "Vai para a reserva",
+      "SetAllLabel": "Pôr todos em",
+      "SetAllButton": "Aplicar",
+      "PokemonLabel": "Pokémon",
+      "XPLabel": "EXP",
+      "ExcludeLabel": "Deixar de fora",
+      "AwardButton": "Dar a EXP",
+      "NoPokemon": "Nenhum Pokémon de jogador neste combate.",
+      "TrainerPoolNote": "A parte inteira também vai para a reserva do treinador",
+      "Reserve": "reserva",
+      "NoPartyPokemon": "Este treinador não tem Pokémon na equipe."
+    },
+    "PendingExp": "EXP guardada",
+    "ApplyXP": "Aplicar EXP",
+    "XPPool": "Reserva de EXP",
+    "AllocateXPPool": "Distribuir a reserva",
+    "AssignXP": "Dar para um Pokémon",
+    "XPPoolSheet": {
+      "Title": "Distribuir a reserva de EXP",
+      "PoolBalance": "Na reserva",
+      "Party": "Equipe",
+      "Box": "Caixa",
+      "LevelUp": "Subir de nível",
+      "LevelUpCost": "Custo",
+      "InsufficientPool": "A reserva não tem EXP suficiente",
+      "Need": "Precisa de",
+      "MaxLevel": "Nível máximo",
+      "NoPokemon": "Este treinador não tem Pokémon."
+    },
+    "DexSheet": {
+      "Title": "Pokédex",
+      "Notifications": {
+        "Unowned": "{name} saiu dos capturados da sua Pokédex.",
+        "Owned": "{name} entrou nos capturados da sua Pokédex.",
+        "Unseen": "{name} saiu dos vistos da sua Pokédex.",
+        "Seen": "{name} entrou nos vistos da sua Pokédex."
+      }
+    },
+    "BaseStatModifiers": "Modificadores dos atributos base",
+    "RuleParseSyntaxError": "Erro de sintaxe na regra automática: {message}",
+    "RuleParseUnknownRule": "A regra \"{key}\" não existe.",
+    "ClipboardNotification": "\"{clipText}\" copiado.",
+    "QuickPokemonGeneration": "Gerar Pokémon rápido",
+    "LevelRange": "Faixa de nível",
+    "ShinyChance": "Chance de shiny (%)",
+    "StatRandomness": "Variação dos atributos (%)",
+    "PreventEvolution": "Impedir a evolução?",
+    "AlphaChance": "Chance de Alfa (%)",
+    "GenerateHeldItem": "Gerar item segurado?",
+    "Submit": "Confirmar",
+    "ConditionFainted": "Desmaiado",
+    "ConditionBurned": "Queimado",
+    "ConditionFrozen": "Congelado",
+    "ConditionParalysis": "Paralisado",
+    "ConditionPoisoned": "Envenenado",
+    "ConditionBadlyPoisoned": "Gravemente envenenado",
+    "ConditionConfused": "Confuso",
+    "ConditionCursed": "Amaldiçoado",
+    "ConditionDisabled": "Golpe bloqueado",
+    "ConditionFlinch": "Vacilou",
+    "ConditionInfatuation": "Apaixonado",
+    "ConditionRage": "Enfurecido",
+    "ConditionSleep": "Dormindo",
+    "ConditionBadSleep": "Sono ruim",
+    "ConditionSuppressed": "Suprimido",
+    "ConditionBlindness": "Cego",
+    "ConditionTotalBlindness": "Totalmente cego",
+    "ConditionSlowed": "Lento",
+    "ConditionStuck": "Imobilizado",
+    "ConditionTrapped": "Preso",
+    "ConditionTripped": "Derrubado",
+    "ConditionVulnerable": "Vulnerável",
+    "ConditionTagged": "Marcado",
+    "ConditionCheered": "Animado",
+    "ConditionVortex": "Vórtice",
+    "ConditionSeeded": "Semeado",
+    "ConditionLoafing": "Corpo mole",
+    "Unidentified": "Pokémon não identificado",
+    "BossBarTooltip": "As barras de reserva do chefe costumam ser os turnos dele menos 1",
+    "LevelUpForm": {
+      "Stats": "Atributos",
+      "Base": "Base",
+      "Level": "Pontos",
+      "Final": "Final",
+      "Current": "Atual",
+      "KnownMoves": "Golpes conhecidos",
+      "AvailableMoves": "Golpes disponíveis",
+      "Move": "Golpe",
+      "Keep": "Manter?",
+      "Abilities": {
+        "Basic": "Básica",
+        "Advanced": "Avançada",
+        "High": "Superior",
+        "Header": "Habilidades novas deste nível",
+        "Locked": "Libera no nível",
+        "Select": "Escolha a habilidade"
+      },
+      "EvolutionHint": "{name} pode evoluir! Quer evoluir agora?",
+      "TappedStat": "Mais 1 ponto aqui não aumenta este atributo"
+    },
+    "LevelCapReached": {
+      "Title": "Teto de nível",
+      "Content": "{name} chegou ao teto de nível {levelCap}. Passar dele traz penalidades. Subir mesmo assim?",
+      "Yes": "Sim",
+      "No": "Não"
+    },
+    "Stats": {
+      "hp": "HP",
+      "atk": "Ataque",
+      "def": "Defesa",
+      "spatk": "Ataque Especial",
+      "spdef": "Defesa Especial",
+      "spd": "Velocidade",
+      "LevelUpPointsRemaining": "Pontos de atributo restantes"
+    },
+    "Roll": {
+      "Add": "Somar",
+      "CriticalHit": "Acerto crítico",
+      "Fortune": "Sorte",
+      "FortuneTitle": "{title} com sorte",
+      "KeepHigher": "Fica o maior",
+      "KeepLower": "Fica o menor",
+      "Misfortune": "Azar",
+      "MisfortuneTitle": "{title} com azar",
+      "Modifier": "Modificador",
+      "None": "Nenhum",
+      "Normal": "Normal",
+      "Roll": "Rolar",
+      "Type": "Origem",
+      "UntypedPenalty": "Sem tipo (penalidade)"
+    },
+    "ModifierTitle": "Modificador",
+    "RollModeLabel": "Quem vê",
+    "Action": {
+      "AttackRoll": "Teste de precisão: {move}",
+      "DamageRoll": "Rolagem de dano: {move}",
+      "damage-roll": "Rolagem de dano",
+      "attack-roll": "Teste de precisão",
+      "AttackOutOfRange": "O alvo está fora de alcance",
+      "MoveWhileFrozen": "Não dá para usar golpes congelado",
+      "MoveWhileSleeping": "Não dá para usar golpes dormindo",
+      "StatusAttackWhileRaging": "Não dá para usar golpes de Status enfurecido",
+      "DisabledMove": "Este golpe está bloqueado",
+      "InsufficientAP": "Faltam Pontos de Ação: precisa de {cost} e tem {available}",
+      "CannotAttack": "Você não pode atacar",
+      "SuppressedMove": "Suprimido, você só pode usar golpes à vontade",
+      "ConfusionFail": "{name} se feriu na própria confusão e levou {damage} de dano.",
+      "Paralyzed": {
+        "Suppressed": {
+          "One": "Os efeitos de",
+          "Two": "não valem nesta rodada."
+        },
+        "Applicable": {
+          "One": "Os efeitos de",
+          "Two": "valem nesta rodada."
+        },
+        "Fail": "{name} está paralisado e não consegue agir!",
+        "Success": "{name} está paralisado, mas conseguiu agir!"
+      },
+      "Hypermode": {
+        "Suppressed": {
+          "One": "Os efeitos de",
+          "Two": "não valem nesta rodada."
+        },
+        "Applicable": {
+          "One": "Os efeitos de",
+          "Two": "valem nesta rodada."
+        },
+        "Fail": "{name} está furioso e só pode usar golpes Sombra!",
+        "Success": "{name} mal consegue conter a fúria!",
+        "Create": "A fúria de {name} saiu do controle: entrou em Hyper Mode!"
+      },
+      "Loafing": "Só o Mestre controla um Pokémon que está fazendo corpo mole!",
+      "DamageSelector": "Aplicar o dano",
+      "Damage": "Rolar dano",
+      "Apply": "Aplicar dano",
+      "CaptureRoll": "Rolagem de captura",
+      "CaptureCheck": "Teste de captura",
+      "CriticalCapture": "Captura crítica",
+      "CaptureNoTarget": "Marque um Pokémon como alvo para capturar",
+      "CaptureWrongTarget": "Marque um Pokémon como alvo para capturar",
+      "NoPokeballs": "As Pokébolas deste tipo acabaram",
+      "Use": "Aplicar efeito",
+      "ApplyEffects": "Aplicar efeitos",
+      "NoTarget": "Marque um alvo antes de usar um golpe"
+    },
+    "Traits": {
+      "Substitution": "{type} ({substitution})"
+    },
+    "DamageLabel": "Dano",
+    "CriticalDamageLabel": "Crítico",
+    "CriticalImmunityLabel": "O crítico virou acerto comum: o alvo é imune a críticos",
+    "Recalc": "Clique para somar os alvos atuais a esta rolagem; com Shift, troca os alvos",
+    "Tags": {
+      "Effect": "Efeito",
+      "Frequency": "Frequência",
+      "Range": "Alcance",
+      "DB": "Base de dano"
+    },
+    "Applicators": {
+      "Hit": "Acertou (clique para trocar)",
+      "Miss": "Errou (clique para trocar)",
+      "Crit": "Crítico (clique para trocar)",
+      "NoCrit": "Sem crítico (clique para trocar)",
+      "Full": "Aplicar normal",
+      "Half": "Aplicar metade",
+      "Weak": "Aplicar com um grau de fraqueza",
+      "Resist": "Aplicar com um grau de resistência",
+      "Flat": "Aplicar dano direto"
+    },
+    "ApplyButtons": {
+      "Apply": "Aplicar dano",
+      "Full": "Inteiro",
+      "Half": "Metade",
+      "Weak": "Fraco",
+      "Resist": "Resiste",
+      "Flat": "Direto"
+    },
+    "Notifications": {
+      "CannotApplyOnMiss": "Não dá para aplicar dano em quem não foi acertado.",
+      "InvalidRoll": "Algo deu errado ao aplicar o dano",
+      "NoEffect": "Este golpe não tem efeito especial."
+    },
+    "UI": {
+      "ShiftModifyDamageTitle": "Ajustar o dano ou a cura",
+      "ShiftModifyDamageLabel": "Somar ao dano ou à cura",
+      "ShiftModifySkipIWRLabel": "Ignorar imunidades, fraquezas e resistências",
+      "MuteUntilEndOfCombat": "Silenciar até o fim do combate",
+      "Muted": "Silenciado"
+    },
+    "Type": {
+      "normal": "Normal",
+      "fighting": "Lutador",
+      "flying": "Voador",
+      "poison": "Venenoso",
+      "ground": "Terrestre",
+      "rock": "Pedra",
+      "bug": "Inseto",
+      "ghost": "Fantasma",
+      "steel": "Aço",
+      "fire": "Fogo",
+      "water": "Água",
+      "grass": "Planta",
+      "electric": "Elétrico",
+      "psychic": "Psíquico",
+      "ice": "Gelo",
+      "dragon": "Dragão",
+      "dark": "Sombrio",
+      "fairy": "Fada",
+      "nuclear": "Nuclear",
+      "untyped": "Sem tipo"
+    },
+    "Modifiers": {
+      "Label": "Modificadores",
+      "Total": "Total",
+      "Defense": "Defesa",
+      "SpecialDefense": "Defesa Especial",
+      "DamageReduction": "Redução de dano",
+      "Effectiveness": "Efetividade escolhida",
+      "Combined": "Efetividade total",
+      "ItemOverwrite": {
+        "hp": "Defesa pelo HP",
+        "atk": "Defesa pelo Ataque",
+        "def": "Defesa pela Defesa",
+        "spatk": "Defesa pelo Ataque Especial",
+        "spdef": "Defesa pela Defesa Especial",
+        "spd": "Defesa pela Velocidade"
+      }
+    },
+    "ApplyDamage": {
+      "AtFullHealth": "<actor>{actor}</actor> já está com a vida cheia.",
+      "DamagedForN": "<actor>{actor}</actor> levou {hpDamage} de dano.",
+      "HealedForN": "<actor>{actor}</actor> recuperou {hpDamage} de HP.",
+      "GainedTempHp": "<actor>{actor}</actor> ganhou {hpDamage} de HP temporário.",
+      "TakesNoDamage": "<actor>{actor}</actor> não levou dano.",
+      "TheTarget": "O alvo",
+      "Revert": "Desfazer",
+      "BossBarBroken": "Uma barra de HP de <actor>{actor}</actor> quebrou! ({bars} restantes)",
+      "MassiveDamageInjury": "<actor>{actor}</actor> ganhou 1 ferimento por dano maciço.",
+      "HpThresholdInjury": "<actor>{actor}</actor> ganhou 1 ferimento ao chegar a {percentage}% do HP.",
+      "BossHalfBarInjury": "<actor>{actor}</actor> ganhou 1 ferimento por perder metade das barras de HP!"
+    },
+    "InitiativeRoll": "Iniciativa de {name}",
+    "SaveCheck": "{name}: resistência contra {save}",
+    "Actor": {
+      "Plural": "Atores",
+      "Singular": "Ator",
+      "Config": {
+        "Theme": {
+          "Label": "Tema",
+          "Hint": "Vazio usa a Pokébola do Pokémon ou o tema padrão. Um tema que não existe vira pergaminho."
+        },
+        "Alliance": {
+          "Label": "Aliança",
+          "Hint": "De que lado este ator está."
+        }
+      }
+    },
+    "Item": {
+      "Plural": "Itens",
+      "Singular": "Item"
+    },
+    "OK": "OK",
+    "UserNeedsToOwnCharacter": "Escolha um personagem para o seu usuário antes de usar isto.",
+    "Check": {
+      "Check": "Teste",
+      "SkillCheck": "Teste de {skill}",
+      "SkillMod": "Bônus da perícia",
+      "SkillDice": "Grau da perícia"
+    },
+    "Configure": "Configurar {name}",
+    "SessionEnd": {
+      "Title": "Fim da sessão",
+      "Submitted": "Prêmios de fim de sessão enviados"
+    },
+    "Contests": {
+      "Dice": "Dados",
+      "Type": "Tipo de concurso",
+      "Stats": "Dos atributos",
+      "Reserve": "Dados de reserva",
+      "Poffins": "De Poffins",
+      "Voltage": "Voltagem",
+      "DiceTotal": "Total de dados",
+      "Appeal": "Apelo",
+      "Cool": "Estiloso",
+      "Tough": "Durão",
+      "Beauty": "Beleza",
+      "Smart": "Esperto",
+      "Cute": "Fofo"
+    },
+    "Spirit": {
+      "Friendship": "Amizade",
+      "Spirit": "Espírito",
+      "Weary": "Exausto",
+      "Effects": "Efeitos passivos"
+    },
+    "Broadcast": {
+      "TempHP": {
+        "PluralNew": "{actor} tem {newQuantity} de HP temporário {wasAt} por {item}.",
+        "SingleNew": "{actor} tem {newQuantity} de HP temporário {wasAt} por {item}.",
+        "WasAt": "(tinha {oldQuantity})"
+      },
+      "ApplyEffect": "<actor>{source}</actor> aplicou {effect} em <actor>{actor}</actor>"
+    },
+    "Dialog": {
+      "CaptureSuccess": {
+        "Title": "Pokémon capturado",
+        "Hint": "Com qual treinador o Pokémon vai ficar?",
+        "Trainer": {
+          "Name": "Treinador",
+          "Hint": "Quem recebe o Pokémon"
+        },
+        "PartyChoice": {
+          "Name": "Vai para",
+          "Hint": "Em que lugar o Pokémon fica guardado",
+          "Party": "Equipe",
+          "Box": "Caixa",
+          "Available": "Sem dono, na pasta do treinador"
+        },
+        "Submit": "Confirmar",
+        "Cancel": "Cancelar",
+        "TrainerNotFound": "Este treinador não existe. Escolha outro.",
+        "UserNotFound": "Nenhum jogador usa este treinador como personagem. Escolha outro ou ligue ele a um jogador.",
+        "LocationNotFound": "Este lugar não existe. Escolha outro.",
+        "PokemonNotFound": "O Pokémon não foi encontrado. Ele foi apagado?",
+        "ChatMessage": "{trainer} capturou {pokemon}! Foi para: {location}."
+      },
+      "ContestedCheck": {
+        "Title": "{name}: teste oposto de {skill}",
+        "Hint": "Escolha a perícia",
+        "Skill": "Perícia",
+        "Submit": "Rolar",
+        "Cancel": "Cancelar"
+      }
+    },
+    "Token": {
+      "Size": {
+        "Dimensions": "Dimensões",
+        "Label": "Tamanho",
+        "LinkToActorSize": {
+          "Link": "Seguir o tamanho do ator",
+          "Unlink": "Não seguir o tamanho do ator"
+        }
+      }
+    },
+    "ExpBudget": "EXP do combate:",
+    "TypeMatrix": {
+      "Title": "Tabela de tipos"
+    },
+    "CompendiumBrowser": {
+      "Enrichment": {
+        "UnknownFilterSetting": "O filtro \"{filterName}\" não existe na aba {tabName}",
+        "UnknownTab": "O navegador não tem a aba \"{tabName}\"",
+        "LikelyMalformedExpressionBrowserCrashed": "A expressão parece errada e fez o navegador falhar ao abrir."
+      },
+      "ProgressBar": {
+        "LoadingComplete": "Pronto",
+        "LoadingPack": "Carregando {pack}"
+      },
+      "Tabs": {
+        "Abilities": "Habilidades",
+        "Capabilities": "Capacidades",
+        "Edges": "Edges",
+        "Effects": "Efeitos",
+        "Feats": "Features",
+        "Items": "Itens",
+        "Moves": "Golpes",
+        "PokeEdges": "Poké Edges",
+        "Species": "Espécies",
+        "Settings": "Ajustes"
+      },
+      "PackNotLoaded": "O compêndio \"{pack}\" não pôde ser carregado.",
+      "Title": "Navegador de compêndios",
+      "Hint": "Escolha uma aba para começar",
+      "CompendiumPacks": "Compêndios do navegador",
+      "FilterOptions": {
+        "Source": "Fonte",
+        "Name": "Nome",
+        "Class": "Classe",
+        "Cost": "Preço",
+        "ItemType": "Tipo de item",
+        "MoveType": "Tipo",
+        "Category": "Categoria",
+        "DamageBase": "Base de dano",
+        "Number": "Número da Pokédex",
+        "HasForm": "Tem outra forma",
+        "LearnableMoves": "Golpes que aprende",
+        "Abilities": "Habilidades que pode ter",
+        "Capabilities": "Capacidades que pode ter",
+        "Keywords": "Palavras-chave",
+        "Habitats": "Habitats",
+        "EggGroups": "Grupos de ovo",
+        "AutomationStatus": "Automação"
+      },
+      "Search": {
+        "Placeholder": "Procurar...",
+        "Title": "Procurar"
+      },
+      "Filter": {
+        "SortBy": "Ordenar por",
+        "ClearFilters": "Limpar filtros",
+        "AndLabel": "Todos os marcados",
+        "OrLabel": "Qualquer um dos marcados"
+      },
+      "ContentSets": {
+        "Title": "Conjuntos de conteúdo",
+        "Hint": "São coleções de Features, golpes e outros itens de cada playtest. Ligue só os que você quer usar no seu jogo.",
+        "EnableFiltering": "Filtrar por conjunto de conteúdo (desligado, um item mudado por vários conjuntos aparece repetido)",
+        "ReloadRequired": "Os conjuntos mudaram. Recarregue a página para aplicar."
+      }
+    },
+    "Alliance": {
+      "Default": "Padrão da permissão ({alliance})",
+      "Neutral": "Neutro",
+      "Opposition": "Oposição",
+      "Party": "Grupo"
+    },
+    "RulebookJournalSheetName": "Livro de regras",
+    "KeywordJournalPageSheet": "Página de palavras-chave",
+    "KeywordRuleElementDialog": {
+      "Title": "Editar regra automática"
+    },
+    "Frequency": {
+      "AtWill": {
+        "label": "À vontade",
+        "short": "À vontade"
+      },
+      "EOT": {
+        "label": "Turnos alternados",
+        "short": "Alternado"
+      },
+      "Scene": {
+        "label": "Cena",
+        "short": "Cena"
+      },
+      "Daily": {
+        "label": "Diário",
+        "short": "Diário"
+      },
+      "Static": {
+        "label": "Passivo",
+        "short": "Passivo"
+      },
+      "Custom": {
+        "label": "Outra",
+        "short": "Outra"
+      }
+    },
+    "ActionCost": {
+      "Standard": {
+        "label": "Padrão",
+        "short": "Pad"
+      },
+      "Rapid": {
+        "label": "Rápida",
+        "short": "Ráp"
+      },
+      "Shift": {
+        "label": "Movimento",
+        "short": "Mov"
+      },
+      "Free": {
+        "label": "Livre",
+        "short": "Liv"
+      },
+      "Extended": {
+        "label": "Estendida",
+        "short": "Est"
+      }
+    },
+    "FrequencyModifier": {
+      "PriorityLimited": "Prioridade (limitada)",
+      "PriorityAdvanced": "Prioridade (avançada)",
+      "Priority": "Prioridade",
+      "Reaction": "Reação",
+      "Interrupt": "Interrupção"
+    },
+    "MassGenerator": {
+      "Title": "Gerar vários Pokémon",
+      "Amount": "Quantos gerar",
+      "Level": "Faixa de nível",
+      "PokemonSelect": "Gerar por espécie ou por tabela?",
+      "Species": "Espécie",
+      "HabitatTable": "Tabela",
+      "FoundSpecies": "Espécie encontrada",
+      "CouldNotFindSpecies": "Espécie não encontrada: {species}",
+      "FoundTable": "Tabela encontrada",
+      "CouldNotFindTable": "Tabela não encontrada: {table}",
+      "Folder": "Pasta dos Pokémon gerados",
+      "InvalidFolder": "A pasta precisa ser de atores",
+      "FoundFolder": "Pasta encontrada",
+      "CouldNotFindFolder": "A pasta {folder} não existe e será criada",
+      "Submit": "Gerar"
+    },
+    "NpcQuickBuild": {
+      "TrainerQuickBuild": "Criar treinador rápido",
+      "Name": "Nome",
+      "Nickname": "Apelido",
+      "Alliance": "Aliança",
+      "TrainerLevel": "Nível do treinador",
+      "Image": "Imagem",
+      "Classes": "Classes",
+      "ClassesRestricted": "Só as classes escolhidas",
+      "Features": "Features",
+      "Edges": "Edges",
+      "Skills": "Perícias",
+      "Stats": "Atributos",
+      "PartyPkmn": "Pokémon da equipe",
+      "PartySize": "Tamanho da equipe",
+      "Level": "Nível",
+      "Lv": "Nv.",
+      "Gender": "Gênero",
+      "Sex": "Sexo",
+      "Shiny": "Shiny",
+      "SpeciesName": "Espécie",
+      "RemovePokemon": "Tirar Pokémon",
+      "RandomizePokemon": "Sortear Pokémon",
+      "Page": {
+        "TrainerInfo": "Treinador",
+        "FeaturesEdges": "Features e Edges",
+        "SkillsStats": "Perícias e atributos",
+        "Party": "Pokémon da equipe"
+      },
+      "ApproximatePointsRemaining": "Pontos restantes, mais ou menos: {points}",
+      "Next": "Próximo",
+      "Submit": "Criar",
+      "DropActorHint": "Solte um treinador aqui para copiar os dados dele",
+      "FeaturesRestricted": "Só Features gerais e das classes escolhidas",
+      "FeaturesSource": "Tabela de Features",
+      "EdgesSource": "Tabela de Edges"
+    },
+    "Settings": {
+      "ResetChanges": "Desfazer mudanças",
+      "AddType": {
+        "ExistsLabel": "Editar tipo",
+        "Label": "Novo tipo",
+        "Hint": "Dê o nome e o ícone do novo tipo.",
+        "Name": {
+          "Name": "Nome do tipo",
+          "Hint": "O nome do tipo."
+        },
+        "IconImg": {
+          "Name": "Ícone do tipo",
+          "Hint": "O ícone do tipo."
+        },
+        "BarImg": {
+          "Name": "Imagem da faixa",
+          "Hint": "A faixa usada para mostrar o tipo no chat."
+        }
+      },
+      "Variant": {
+        "Name": "Regras variantes",
+        "Label": "Regras variantes",
+        "Hint": "Liga e ajusta regras opcionais, como a experiência pela Pokédex.",
+        "UseSessionBasedRecovery": {
+          "Name": "Recuperação por sessão",
+          "Hint": "Em vez de recuperar por tempo, Pokémon e treinadores ganham um descanso estendido no fim de cada sessão e curam todo o dano e os ferimentos."
+        },
+        "UseTutorPoints": {
+          "Name": "Pontos de tutor para Pokémon",
+          "Hint": "Desligado, usa as mudanças sugeridas em \"GM Advice and Suggested Houserules\" (https://pastebin.com/iDt2Mj0d)"
+        },
+        "UseDexExp": {
+          "Name": "EXP da Pokédex para treinadores",
+          "Hint": "Soma à experiência do treinador os Pokémon marcados como capturados na Pokédex dele."
+        },
+        "TrainerRevamp": {
+          "Name": "Trainer Revamp (nível máx. 25)",
+          "Hint": "Usa a progressão alternativa de DataNinja e desliga a EXP da Pokédex (https://shorturl.at/oCDWY)"
+        },
+        "trainerAdvancement": {
+          "Name": "Progressão do treinador",
+          "Hint": "Qual tabela de níveis os treinadores usam.",
+          "Original": "PTU original",
+          "DataRevamp": "Condensada de DataNinja",
+          "ShortTrack": "PTR condensada",
+          "PTRUpdate": "PTR padrão",
+          "LongTrack": "PTR estendida"
+        },
+        "SpiritPlaytest": {
+          "Name": "Amizade e Espírito [playtest]",
+          "Hint": "Liga as regras de Amizade e Espírito. Veja https://ptufvtt.com/Rules/Playtests/Spirit-Friendship"
+        },
+        "ImprovedStatsRework": {
+          "Name": "Atributos revisados",
+          "Hint": "Liga a revisão dos atributos. Veja https://ptufvtt.com/en/Rules/Playing-The-Game/Stats#new-playtest"
+        },
+        "UseContestRules": {
+          "Name": "Regras de concurso",
+          "Hint": "Liga a aba e os itens de Concurso Pokémon."
+        },
+        "PokemonAdvancement": {
+          "Name": "Como os Pokémon sobem de nível",
+          "Hint": "Por pontos de experiência, por marcos da história ou junto com o nível e a amizade do treinador.",
+          "Exp": "Pontos de experiência",
+          "Milestones": "Marcos",
+          "LevelTied": "Junto com o treinador"
+        },
+        "StatCalculation": {
+          "Name": "Cálculo dos atributos",
+          "Hint": "Como calcular os atributos de Pokémon e treinadores.",
+          "Original": "PTU original",
+          "StatRework": "PTR, revisão I",
+          "ImprovedStatRework": "PTR, revisão II"
+        },
+        "ControllabelLevelCapFormula": {
+          "Name": "Teto de nível dos Pokémon",
+          "Hint": "Conta usada para o teto de nível dos Pokémon, a partir do nível do treinador e da amizade.",
+          "None": "Sem teto",
+          "DirectTrainerLevel": "Nível do treinador",
+          "FriendshipSpirit": "Amizade e Espírito",
+          "SimplifiedFriendship": "Amizade simplificada (experimental)"
+        },
+        "LevelCapAffectsLoafing": {
+          "Name": "Passar do teto atrapalha o comando",
+          "Hint": "Cada nível acima do teto soma 1 à dificuldade de comandar o Pokémon em batalha. Precisa da automação de testes de Comando."
+        }
+      },
+      "Automation": {
+        "Name": "Automação",
+        "Label": "Automação",
+        "Hint": "Liga e ajusta automações, como remover efeitos que acabaram.",
+        "LevelUpScreen": {
+          "Name": "Janela de subir de nível",
+          "Hint": "Abre a janela sempre que um Pokémon sobe de nível."
+        },
+        "MaxEvasion": {
+          "Name": "Evasão máxima",
+          "Hint": "A maior evasão possível. O padrão é 9."
+        },
+        "RemoveExpiredEffects": {
+          "Name": "Remover efeitos que acabaram",
+          "Hint": "Tira dos atores os efeitos que já acabaram."
+        },
+        "AutoExpireEffects": {
+          "Name": "Encerrar efeitos sozinho",
+          "Hint": "Encerra os efeitos quando a duração acaba."
+        },
+        "FailAttackIfOutOfRange": {
+          "Name": "Errar se estiver fora de alcance",
+          "Hint": "O ataque erra sozinho quando o alvo está fora de alcance."
+        },
+        "FailAttackIfNoTarget": {
+          "Name": "Errar se não houver alvo",
+          "Hint": "O ataque erra sozinho quando ninguém é o alvo."
+        },
+        "FlankingDetection": {
+          "Name": "Detectar flanco",
+          "Hint": "Aplica o flanco nos ataques sozinho."
+        },
+        "AutoFaint": {
+          "Name": "Desmaiar sozinho",
+          "Hint": "Põe a condição Desmaiado quando o Pokémon chega a 0 de HP."
+        },
+        "AutoFaintRecovery": {
+          "Name": "Acordar do desmaio sozinho",
+          "Hint": "Tira a condição Desmaiado quando o Pokémon é curado acima de 0 de HP."
+        },
+        "MassiveDamageThreshold": {
+          "Name": "Dano maciço (%)",
+          "Hint": "Porcentagem do HP máximo que causa um ferimento por dano maciço. Um valor enorme, como 10000, desliga a regra."
+        },
+        "HpInjuryGateInterval": {
+          "Name": "Intervalo de HP por ferimento (%)",
+          "Hint": "Descendo de 100%, cada intervalo desta porcentagem causa um ferimento. Com 50%, são 50%, 0%, −50% e assim por diante. Um valor enorme, como 10000, desliga a regra."
+        },
+        "XpToTrainerPool": {
+          "Name": "EXP do combate vai para a reserva do treinador",
+          "Hint": "A EXP do fim do combate vai para a reserva do treinador, que depois distribui entre os Pokémon dele."
+        },
+        "DexOnScan": {
+          "Name": "Atualizar a Pokédex ao analisar",
+          "Hint": "Analisar um Pokémon marca ele como visto na Pokédex do treinador e avisa no chat."
+        },
+        "AutoRecovery": {
+          "Name": "Recuperação automática",
+          "Hint": "Cuida da recuperação de fim de cena e de fim de dia.",
+          "Choices": {
+            "None": "Desligada",
+            "Prompt": "Perguntar antes",
+            "Auto": "Aplicar sozinha"
+          }
+        },
+        "CommandChecks": {
+          "Name": "Testes de Comando",
+          "Hint": "Rola os testes de Comando quando o Pokémon tem pouca lealdade ou amizade."
+        }
+      },
+      "Generation": {
+        "Name": "Geração",
+        "Label": "Geração",
+        "Hint": "Ajusta como os Pokémon são gerados, como a pasta das imagens.",
+        "DefaultImageDirectory": {
+          "Name": "Pasta das imagens",
+          "Hint": "Onde procurar as imagens ao gerar um Pokémon."
+        },
+        "DefaultImageExtension": {
+          "Name": "Extensão das imagens",
+          "Hint": "A extensão procurada ao gerar um Pokémon."
+        },
+        "DefaultTokenImageExtension": {
+          "Name": "Extensão das imagens de token",
+          "Hint": "A extensão procurada para o token ao gerar um Pokémon."
+        },
+        "DefaultPokemonImageNameType": {
+          "Name": "Imagens com o nome do Pokémon",
+          "Hint": "Ligado, os arquivos têm o nome da espécie; desligado, o número da Pokédex."
+        },
+        "AlphaMoveUnrestricted": {
+          "Name": "Golpe de Alfa sem restrição",
+          "Hint": "O golpe de Alfa pode vir de fora das listas de ovo e tutor."
+        },
+        "DefaultDexDragInLevelMin": {
+          "Name": "Nível mínimo ao arrastar uma espécie",
+          "Hint": "Menor nível de um Pokémon criado ao arrastar uma espécie para a cena"
+        },
+        "DefaultDexDragInLevelMax": {
+          "Name": "Nível máximo ao arrastar uma espécie",
+          "Hint": "Maior nível de um Pokémon criado ao arrastar uma espécie para a cena"
+        },
+        "DefaultDexDragInShinyChance": {
+          "Name": "Chance de shiny ao arrastar uma espécie (%)",
+          "Hint": "Chance de o Pokémon criado ao arrastar uma espécie ser shiny"
+        },
+        "DefaultDexDragInStatRandomness": {
+          "Name": "Variação dos atributos ao arrastar uma espécie (%)",
+          "Hint": "Quanto os atributos variam no Pokémon criado ao arrastar uma espécie"
+        },
+        "DefaultDexDragInPreventEvolution": {
+          "Name": "Impedir a evolução ao arrastar uma espécie",
+          "Hint": "O Pokémon criado fica na espécie arrastada, mesmo com nível para evoluir."
+        },
+        "DefaultDexDragInAlphaChance": {
+          "Name": "Chance de Alfa ao arrastar uma espécie (%)",
+          "Hint": "Chance de o Pokémon criado ser Alfa. 0 é nunca, 100 é sempre."
+        }
+      },
+      "Metagame": {
+        "Name": "Metajogo",
+        "Label": "Limitar o metajogo",
+        "Hint": "Limita o que os jogadores podem ver fora do personagem.",
+        "DexPermissions": {
+          "Name": "Permissão da Pokédex",
+          "Hint": "A permissão necessária para um jogador ver um registro da Pokédex"
+        },
+        "AlwaysShowCrits": {
+          "Name": "Sempre mostrar o crítico",
+          "Hint": "Mostra o dano crítico no chat mesmo sem um crítico."
+        },
+        "AllowPlayersToEditSpecies": {
+          "Name": "Jogadores podem editar espécies",
+          "Hint": "Permite que os jogadores editem a espécie dos Pokémon deles."
+        },
+        "ShowTypeEffectiveness": {
+          "Name": "Mostrar a efetividade no painel",
+          "Hint": "Mostra em cada golpe do painel se ele é efetivo contra o alvo atual."
+        }
+      },
+      "Homebrew": {
+        "Name": "Regras da casa",
+        "Label": "Regras da casa",
+        "Hint": "Ajusta as regras da casa.",
+        "NuclearType": {
+          "Name": "Tipo Nuclear",
+          "Hint": "Põe no jogo o tipo Nuclear de Pokémon Uranium."
+        },
+        "ShadowType": {
+          "Name": "Tipo Sombra",
+          "Hint": "Põe no jogo o tipo Sombra de Pokémon Colosseum."
+        },
+        "SceneDailyEOT": {
+          "Name": "Cena e Diário em turnos alternados",
+          "Hint": "Golpes de Cena e Diários só podem ser usados em turnos alternados, como na regra original."
+        },
+        "KeywordJournals": {
+          "Name": "Diários de palavras-chave",
+          "Hint": "Usa também outros diários com páginas de palavras-chave, para automações da casa."
+        }
+      },
+      "Type": {
+        "Name": "Editor de tipos",
+        "Label": "Editor de tipos",
+        "Hint": "Muda a efetividade dos tipos e cria tipos novos",
+        "TypeEffectiveness": {
+          "Name": "Efetividade dos tipos",
+          "Hint": "Quanto um tipo é efetivo contra outro"
+        },
+        "Delete": {
+          "Title": "Apagar tipo",
+          "Label": "Apagar",
+          "Content": "Apagar este tipo?"
+        },
+        "Submit": "Salvar",
+        "Reset": {
+          "Title": "Voltar ao padrão",
+          "Content": "Voltar a efetividade dos tipos para os valores padrão?"
+        }
+      },
+      "User": {
+        "AdvancementPendingIndicator": {
+          "Name": "Avisar quando houver nível para subir",
+          "Hint": "Marca na lista de atores os treinadores e Pokémon com algo pendente ao subir de nível."
+        }
+      },
+      "Development": {
+        "Name": "Desenvolvimento",
+        "Label": "Desenvolvimento",
+        "Hint": "Ajustes para desenvolver e investigar erros.",
+        "AllowUnlinkedTokens": {
+          "Name": "Permitir tokens sem vínculo",
+          "Hint": "Cada token pode ter a própria cópia dos dados do ator. É experimental e pode causar erros estranhos: faça uma cópia de segurança do mundo antes de ligar."
+        }
+      }
+    },
+    "ContentSet": {
+      "None": {
+        "label": "PTU original"
+      },
+      "Homebrew": {
+        "label": "Regras da casa"
+      },
+      "ClassRework": {
+        "label": "Classes revisadas"
+      },
+      "WeatherPlaytest": {
+        "label": "Playtest de clima"
+      },
+      "FriendshipSpirit": {
+        "label": "Playtest de Amizade e Espírito"
+      }
+    }
+  },
+  "physical-evasion": "Evasão Física",
+  "special-evasion": "Evasão Especial",
+  "speed-evasion": "Evasão de Velocidade",
+  "vulnerable": "Vulnerável: sem Evasão",
+  "capture-dc": "Dificuldade de captura",
+  "overland": "Terra",
+  "sky": "Voo",
+  "swim": "Nado",
+  "levitate": "Levitação",
+  "burrow": "Escavação",
+  "highJump": "Salto alto",
+  "longJump": "Salto longo",
+  "teleporter": "Teleporte",
+  "power": "Força",
+  "naturewalk": "Terreno natural",
+  "weightClass": "Classe de peso",
+  "throwingRange": "Alcance de arremesso",
+  "party": "Grupo",
+  "neutral": "Neutro",
+  "opposition": "Oposição"
+}

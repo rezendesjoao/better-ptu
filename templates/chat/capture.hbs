@@ -1,0 +1,7 @@
+<section class="bptu-card bptu-card--capture {{#if isCaptured}}is-captured{{/if}}">
+  <div class="bptu-capture__stage"><img class="bptu-capture__mon" src="{{target.img}}" alt=""><img class="bptu-capture__ball" src="{{ball.img}}" alt="{{ball.name}}"></div>
+  <strong class="bptu-capture__title">{{title}}</strong>
+  <div class="bptu-capture__meter" data-tooltip-html="{{roll.details}}">{{#if isKnown}}<span style="width: {{limit}}%"></span>{{/if}}<i style="left: {{marker}}%"></i></div>
+  <p class="bptu-capture__numbers">{{numbers}}</p>
+  <footer class="bptu-card__actions"></footer>
+</section>

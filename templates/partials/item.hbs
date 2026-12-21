@@ -1,0 +1,16 @@
+<li class="bptu-item draggable {{#if isCooling}}is-cooling{{/if}} {{#unless isEnabled}}is-disabled{{/unless}}" data-item-id="{{key}}" data-item-type="{{type}}">
+  <div class="bptu-row">
+    <button type="button" class="plain bptu-use" data-action="useItem" data-tooltip="{{localize 'BPTU.Item.use' name=name}}"><img src="{{img}}" alt=""><i class="fa-solid fa-hand-sparkles" inert></i></button>
+    <button type="button" class="plain bptu-row__name" data-action="toggleItem"><strong>{{name}}{{#if grantedBy}}<i class="fa-solid fa-gift" data-tooltip="{{localize 'BPTU.Item.grantedBy' name=grantedBy}}"></i>{{/if}}{{#if isFree}}<i class="fa-solid fa-ticket" data-tooltip="{{localize 'BPTU.Item.free'}}"></i>{{/if}}</strong>{{#if preview}}<small>{{preview}}</small>{{/if}}</button>
+    <span class="bptu-row__facts">
+      {{#if isClass}}<span class="bptu-tag bptu-tag--class">{{localize "BPTU.Item.class"}}</span>{{/if}}
+      {{#if spiritCost}}<span class="bptu-tag">{{spiritCost}} {{localize "BPTU.Spirit.points"}}</span>{{/if}}
+      {{> "bptu.usage"}}
+      {{#if costs.length}}<span class="bptu-costs">{{> "bptu.costs"}}</span>{{/if}}
+      {{#if (ne quantity null)}}<span class="bptu-quantity"><button type="button" data-action="changeQuantity" data-delta="-1" aria-label="{{localize 'BPTU.Item.less'}}"><i class="fa-solid fa-minus" inert></i></button><input type="text" inputmode="numeric" value="{{quantity}}" data-item-field="system.quantity" data-delta aria-label="{{localize 'BPTU.Item.quantity'}}"><button type="button" data-action="changeQuantity" data-delta="1" aria-label="{{localize 'BPTU.Item.more'}}"><i class="fa-solid fa-plus" inert></i></button></span>{{/if}}
+    </span>
+    {{> "bptu.tools"}}
+  </div>
+  <div class="bptu-row__effect" data-effect></div>
+  {{#if children.length}}<ol class="bptu-rows bptu-rows--nested">{{#each children}}{{> "bptu.item"}}{{/each}}</ol>{{/if}}
+</li>

@@ -1,0 +1,4 @@
+<section class="bptu-status">
+  {{#each view.conditions}}<button type="button" data-action="removeCondition" data-item-id="{{id}}" {{#unless stored}}disabled{{/unless}} data-tooltip="{{localize 'BPTU.Condition.remove' name=name}}"><img src="{{img}}" alt=""> {{name}}{{#if value}} {{value}}{{/if}}</button>{{/each}}
+  <button type="button" class="bptu-link" data-action="tab" data-group="primary" data-tab="effects"><i class="fa-solid fa-plus" inert></i> <span inert>{{localize "BPTU.Condition.add"}}</span></button>
+</section>

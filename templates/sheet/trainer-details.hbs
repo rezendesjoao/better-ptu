@@ -1,0 +1,38 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "PTU.SkillBackground"}}</h3><span class="bptu-muted">{{localize "BPTU.Background.trainerHint"}}</span></header>
+    <div class="bptu-fields">{{#each background}}<label><span>{{label}}</span><select name="{{path}}"><option value="blank">{{localize "PTU.SelectNone"}}</option>{{selectOptions @root.skillChoices selected=value}}</select></label>{{/each}}</div>
+    <details class="bptu-fold" data-sync="ranks">
+      <summary><h3>{{localize "BPTU.Skill.ranks"}}</h3><span>{{localize "BPTU.Skill.ranksHint"}}</span></summary>
+      <div class="bptu-fields bptu-fields--ranks">{{#each skillRanks}}<label><span>{{label}}</span><input type="number" name="system.skills.{{key}}.value.value" value="{{own}}" min="0" max="8"></label>{{/each}}</div>
+    </details>
+  </div>
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Trainer.level"}}</h3></header>
+    <div class="bptu-fields">
+      <label data-tooltip="{{localize 'BPTU.Trainer.milestonesTip'}}"><span>{{localize "PTU.LevelMilestones"}}</span><input type="number" name="system.level.milestones" value="{{system.level.milestones}}" min="0"></label>
+      <label data-tooltip="{{localize 'BPTU.Trainer.miscTip'}}"><span>{{localize "PTU.LevelMiscExp"}}</span><input type="number" name="system.level.miscexp" value="{{system.level.miscexp}}" min="0"></label>
+    </div>
+  </div>
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Trainer.theme"}}</h3><span class="bptu-muted">{{localize "BPTU.Trainer.themeHint"}}</span></header>
+    <ul class="bptu-balls">{{#each balls}}<li><button type="button" class="bptu-slot {{#if isCurrent}}is-current{{/if}}" data-action="pickBall" data-ball="{{id}}" data-tooltip="{{name}}" aria-label="{{name}}"><img src="{{image}}" alt="" inert></button></li>{{/each}}</ul>
+  </div>
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Trainer.bio"}}</h3></header>
+    <div class="bptu-fields">
+      <label><span>{{localize "PTU.Age"}}</span><input type="text" name="system.age" value="{{system.age}}"></label>
+      <label><span>{{localize "PTU.Sex"}}</span><input type="text" name="system.sex" value="{{system.sex}}"></label>
+      <label><span>{{localize "PTU.Height"}}</span><input type="text" name="system.height" value="{{system.height}}"></label>
+      <label><span>{{localize "PTU.Weight"}}</span><input type="text" name="system.weight" value="{{system.weight}}"></label>
+    </div>
+    <div class="bptu-bio">{{#each biography}}<label><span>{{label}}</span><textarea name="system.biography.{{key}}" rows="3">{{value}}</textarea></label>{{/each}}</div>
+  </div>
+  <div class="bptu-section">
+    {{> "bptu.section" title=(localize "ITEM.TypeCapabilityPlural") create="capability" browse="capabilities"}}
+    <ul class="bptu-facts">{{#each capabilities}}<li data-tooltip="{{label}}"><i class="fa-solid {{icon}}" inert></i><span>{{label}}</span><strong>{{value}}</strong></li>{{/each}}</ul>
+    <ol class="bptu-rows">{{#each capabilityItems}}{{> "bptu.item"}}{{/each}}</ol>
+  </div>
+  {{> "bptu.modifiers"}}
+  {{> "bptu.boss"}}
+</section>

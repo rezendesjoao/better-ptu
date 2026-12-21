@@ -1,0 +1,7 @@
+<section class="bptu-card bptu-card--usage" {{#if item.isMove}}data-type="{{item.type.id}}"{{/if}}>
+  {{> "bptu.card-head" title=item.name icon=icon}}
+  {{#if effect}}<p class="bptu-card__effect">{{effect}}</p>{{/if}}
+  {{#if tags.length}}<ul class="bptu-card__tags">{{#each tags}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{> "bptu.card-remaining"}}
+  <footer class="bptu-card__actions"></footer>
+</section>

@@ -1,0 +1,6 @@
+<li><button type="button" class="bptu-command {{#if isCooling}}is-cooling{{/if}}" draggable="true" data-type="{{type.id}}" data-action="use" data-item-id="{{key}}">
+  <img src="{{type.icon}}" alt="{{type.label}}" draggable="false">
+  <strong>{{name}}</strong>
+  <small><img src="{{category.icon}}" alt="{{category.label}}" draggable="false">{{#if damage}}<span>DB {{damage.db}}</span>{{/if}}{{#if accuracy}}<span>AC {{accuracy}}</span>{{/if}}{{#if usage}}<span class="bptu-command__use">{{usage.label}}{{#if usage.pips.length}} {{usage.left}}/{{usage.max}}{{/if}}</span>{{/if}}</small>
+  {{#if effectiveness}}{{#if (ne effectiveness.tier "neutral")}}<span class="bptu-effect" data-tier="{{effectiveness.tier}}">{{#if effectiveness.times}}{{effectiveness.times}}{{else}}?{{/if}}</span>{{/if}}{{/if}}
+</button></li>

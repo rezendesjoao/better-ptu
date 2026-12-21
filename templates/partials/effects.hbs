@@ -1,0 +1,8 @@
+<div class="bptu-section">
+  <header class="bptu-section__head"><h3>{{localize "BPTU.Condition.title"}}</h3><span class="bptu-muted">{{localize "BPTU.Condition.hint"}}</span></header>
+  <ul class="bptu-conditions">{{#each conditions}}<li><button type="button" class="plain {{#if isActive}}is-active{{/if}}" data-action="toggleCondition" data-slug="{{slug}}" aria-pressed="{{#if isActive}}true{{else}}false{{/if}}"><img src="{{img}}" alt=""> {{name}}</button></li>{{/each}}</ul>
+</div>
+<div class="bptu-section">
+  <header class="bptu-section__head"><h3>{{localize "BPTU.EffectList.title"}}</h3><span class="bptu-muted">{{localize "BPTU.EffectList.hint"}}</span></header>
+  {{#if effects.length}}<ol class="bptu-rows">{{#each effects}}<li class="bptu-item" data-item-id="{{id}}"><div class="bptu-row"><img src="{{img}}" alt="" width="34" height="34"><button type="button" class="plain bptu-row__name" data-action="toggleItem"><strong>{{name}}</strong></button><span></span><div class="bptu-tools"><button type="button" class="inline-control icon fa-solid fa-pen-to-square" data-action="editItem" data-tooltip="{{localize 'BPTU.Item.edit'}}"></button><button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem" data-tooltip="{{localize 'BPTU.Item.delete'}}"></button></div></div><div class="bptu-row__effect" data-effect></div></li>{{/each}}</ol>{{else}}<p class="bptu-empty">{{localize "BPTU.Empty.effect"}}</p>{{/if}}
+</div>

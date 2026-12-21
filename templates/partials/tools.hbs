@@ -1,0 +1,6 @@
+<div class="bptu-tools">
+  {{#if hasAutomation}}<button type="button" class="inline-control icon fa-solid {{#if isEnabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}" data-action="toggleItemEnabled" data-tooltip="{{localize 'BPTU.Item.automation'}}" aria-label="{{localize 'BPTU.Item.automation'}}"></button>{{else if isEquippable}}<button type="button" class="inline-control icon fa-solid {{#if isEnabled}}fa-shirt{{else}}fa-shirt-long-sleeve{{/if}}" data-action="toggleItemEnabled" data-tooltip="{{localize 'BPTU.Item.equip'}}" aria-label="{{localize 'BPTU.Item.equip'}}"></button>{{/if}}
+  <button type="button" class="inline-control icon fa-solid fa-comment" data-action="chatItem" data-tooltip="{{localize 'BPTU.Item.chat'}}" aria-label="{{localize 'BPTU.Item.chat'}}"></button>
+  <button type="button" class="inline-control icon fa-solid fa-pen-to-square" data-action="editItem" data-tooltip="{{localize 'BPTU.Item.edit'}}" aria-label="{{localize 'BPTU.Item.edit'}}"></button>
+  {{#unless isPhantom}}<button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem" data-tooltip="{{localize 'BPTU.Item.delete'}}" aria-label="{{localize 'BPTU.Item.delete'}}"></button>{{/unless}}
+</div>

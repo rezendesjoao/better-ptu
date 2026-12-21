@@ -1,0 +1,41 @@
+.bptu-starter > .window-content { padding: 0; }
+
+.bptu-starter__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 16px 16px;
+
+  & > nav.tabs { justify-content: flex-start; gap: 18px; margin-inline: -16px; padding: 0 16px; border-top: 0; border-bottom: 1px solid var(--bptu-line); line-height: 38px; }
+  & > nav a { position: relative; }
+  & > nav a.active::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--bptu-accent); }
+  & > search { display: flex; gap: 8px; align-items: center; padding-inline: 10px; border-radius: 4px; background: var(--input-background-color); color: var(--bptu-muted); }
+  & > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; min-height: 200px; }
+  & > footer { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  & > footer label { display: inline-flex; gap: 8px; align-items: center; color: var(--bptu-muted); font-size: var(--font-size-13); }
+  & > footer button { width: auto; margin-inline-start: auto; padding-inline: 18px; }
+}
+
+.better-ptu .bptu-starter__body search input { border: 0; outline: 0; background: none; }
+.better-ptu .bptu-starter__body footer input { width: 170px; }
+.better-ptu .bptu-starter__body footer input[type="number"] { width: 62px; }
+
+.better-ptu .bptu-starter__card {
+  position: relative;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 10px 13px;
+  overflow: hidden;
+  border: 1px solid var(--bptu-line);
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--type) 20%, transparent), transparent 68%), rgb(0 0 0 / 18%);
+
+  &::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, var(--type) 50%, var(--type-b, var(--type)) 50%); }
+  & > img { width: 120px; height: 120px; object-fit: contain; image-rendering: pixelated; transition: scale .25s var(--bptu-ease); }
+  & > strong { color: var(--bptu-strong); font-size: var(--font-size-16); }
+  &:hover { border-color: var(--color-warm-1); }
+  &:hover > img { scale: 1.06; }
+  &.is-picked { border-color: var(--bptu-accent); outline: 1px solid var(--bptu-accent); background-color: var(--bptu-hover); }
+}

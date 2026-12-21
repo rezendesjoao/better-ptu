@@ -1,0 +1,18 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="bag">
+  <div class="bptu-toolbar">
+    <search><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-filter placeholder="{{localize 'BPTU.Bag.search'}}"></search>
+    <span class="bptu-muted" data-tooltip="{{localize 'BPTU.Bag.wealthTip'}}">{{localize "BPTU.Bag.wealth"}} <strong>₽ {{numberFormat wealth}}</strong></span>
+    <button type="button" class="bptu-link" data-action="browse" data-tab="items"><i class="fa-solid fa-store" inert></i> {{localize "BPTU.Bag.shop"}}</button>
+    <button type="button" class="bptu-link" data-action="createItem" data-type="item"><i class="fa-solid fa-plus" inert></i> {{localize "BPTU.Item.create"}}</button>
+  </div>
+  {{#each pockets}}
+  <div class="bptu-section bptu-pocket" data-category="{{id}}">
+    <header class="bptu-section__head"><h3><i class="fa-solid {{icon}}" inert></i> {{label}} <span class="bptu-count">{{items.length}}</span></h3></header>
+    <ol class="bptu-rows">{{#each items}}{{> "bptu.item"}}{{/each}}</ol>
+  </div>
+  {{else}}<p class="bptu-empty">{{localize "BPTU.Empty.bag"}}</p>{{/each}}
+  <details class="bptu-section bptu-fold" data-sync="recipes">
+    <summary><h3>{{localize "BPTU.Bag.recipes"}}</h3><span class="bptu-count">{{recipes.length}}</span><span>{{localize "BPTU.Bag.recipesHint"}}</span></summary>
+    <ol class="bptu-rows">{{#each recipes}}{{> "bptu.item"}}{{/each}}</ol>
+  </details>
+</section>

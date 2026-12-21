@@ -1,0 +1,7 @@
+<header class="bptu-section__head">
+  <h3>{{title}}{{#if count}} <span class="bptu-count">{{count}}</span>{{/if}}</h3>
+  <div class="bptu-section__tools">
+    {{#if browse}}<button type="button" class="bptu-link" data-action="browse" data-tab="{{browse}}"><i class="fa-solid fa-book-atlas" inert></i> {{localize "BPTU.Item.browse"}}</button>{{/if}}
+    {{#if create}}<button type="button" class="bptu-link" data-action="createItem" data-type="{{create}}" {{#if category}}data-category="{{category}}"{{/if}}><i class="fa-solid fa-plus" inert></i> {{localize "BPTU.Item.create"}}</button>{{/if}}
+  </div>
+</header>

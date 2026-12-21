@@ -1,0 +1,587 @@
+{
+  "BPTU": {
+    "Name": "Name",
+    "Sheet": {
+      "pokemon": "Better PTU: Pokémon",
+      "trainer": "Better PTU: Trainer"
+    },
+    "Tab": {
+      "nav": "Sheet pages",
+      "summary": "Summary",
+      "moves": "Moves",
+      "skills": "Skills",
+      "spirit": "Friendship",
+      "contests": "Contests",
+      "effects": "Effects",
+      "details": "Details",
+      "profile": "Profile",
+      "bag": "Bag",
+      "features": "Features",
+      "combat": "Combat"
+    },
+    "Action": {
+      "training": "Training",
+      "notes": "Notes",
+      "configure": "Theme and alliance",
+      "heal": "Pokémon Center: heal",
+      "portrait": "Change the image",
+      "levelUp": "Level up",
+      "dexShort": "Pokédex"
+    },
+    "Type": {
+      "Normal": "Normal",
+      "Fire": "Fire",
+      "Water": "Water",
+      "Electric": "Electric",
+      "Grass": "Grass",
+      "Ice": "Ice",
+      "Fighting": "Fighting",
+      "Poison": "Poison",
+      "Ground": "Ground",
+      "Flying": "Flying",
+      "Psychic": "Psychic",
+      "Bug": "Bug",
+      "Rock": "Rock",
+      "Ghost": "Ghost",
+      "Dragon": "Dragon",
+      "Dark": "Dark",
+      "Steel": "Steel",
+      "Fairy": "Fairy",
+      "Nuclear": "Nuclear",
+      "Shadow": "Shadow",
+      "Untyped": "Untyped"
+    },
+    "Category": {
+      "Physical": "Physical",
+      "Special": "Special",
+      "Status": "Status"
+    },
+    "Effect": {
+      "super": "Super effective",
+      "ultra": "Ultra effective",
+      "neutral": "Normal damage",
+      "resisted": "Not very effective",
+      "immune": "No effect",
+      "mixed": "Varies by target"
+    },
+    "Stat": {
+      "title": "Stats",
+      "heading": "Stat",
+      "base": "Base",
+      "points": "Points",
+      "bonus": "Bonus",
+      "stage": "Stage",
+      "total": "Total",
+      "hp": "HP",
+      "atk": "Attack",
+      "def": "Defense",
+      "spatk": "Sp. Attack",
+      "spdef": "Sp. Defense",
+      "spd": "Speed",
+      "radar": "Stat chart",
+      "left": {
+        "one": "{count} point to spend",
+        "other": "{count} points to spend"
+      },
+      "over": {
+        "one": "{count} point over the limit",
+        "other": "{count} points over the limit"
+      },
+      "less": "Remove a point from {name}",
+      "more": "Add a point to {name}",
+      "pointsIn": "Points in {name}",
+      "bonusIn": "Bonus to {name}",
+      "stageDown": "Lower {name} by one stage",
+      "stageUp": "Raise {name} by one stage"
+    },
+    "StatShort": {
+      "hp": "HP",
+      "atk": "Atk",
+      "def": "Def",
+      "spatk": "S.Atk",
+      "spdef": "S.Def",
+      "spd": "Spd"
+    },
+    "Nature": {
+      "up": "Raised by the nature",
+      "down": "Lowered by the nature"
+    },
+    "Level": {
+      "short": "Lv."
+    },
+    "Health": {
+      "tag": "HP",
+      "current": "Current HP",
+      "edit": "Type a new value, or -7 for damage and +20 for healing",
+      "temp": "Temporary HP",
+      "lost": "Max HP lost to injuries",
+      "injuries": "Injuries",
+      "injuryN": "{count} injuries",
+      "injuriesTip": "{count} injuries: each one takes 10% of max HP",
+      "tick": "Tick",
+      "tickTip": "A tenth of total HP, used by poison, burns and other effects"
+    },
+    "Exp": {
+      "tag": "EXP",
+      "missing": "{count} EXP to the next level",
+      "apply": "Apply the stored EXP",
+      "levelUp": "Level up to {level}"
+    },
+    "Condition": {
+      "title": "Conditions",
+      "hint": "Click to turn on and off",
+      "add": "Add a condition",
+      "remove": "{name}: click to remove"
+    },
+    "EffectList": {
+      "title": "Active effects",
+      "hint": "Drag effects here from the compendium"
+    },
+    "Gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "Held": {
+      "tip": "Held item: drag an item onto the sheet",
+      "short": "Item"
+    },
+    "Trainer": {
+      "open": "Open the trainer's sheet",
+      "control": "Controls Pokémon up to level {min}, or {max} at full friendship",
+      "ap": "Action Points",
+      "moneyTip": "Money: type +500 to earn or -200 to spend",
+      "pool": "Share {count} EXP",
+      "level": "Level",
+      "milestonesTip": "Each story milestone raises one level",
+      "miscTip": "Every 10 misc EXP raises one level",
+      "theme": "Sheet theme",
+      "themeHint": "Choose the Poké Ball that colors the sheet",
+      "bio": "Story",
+      "apShort": "AP"
+    },
+    "Combat": {
+      "title": "In combat",
+      "save": "Save check",
+      "markActed": "Mark as done this round",
+      "unmarkActed": "Has not acted yet"
+    },
+    "Evasion": {
+      "physical": "Physical Evasion",
+      "special": "Special Evasion",
+      "speed": "Speed Evasion"
+    },
+    "Capability": {
+      "overland": "Overland",
+      "swim": "Swim",
+      "sky": "Sky",
+      "levitate": "Levitate",
+      "burrow": "Burrow",
+      "teleporter": "Teleporter",
+      "highJump": "High Jump",
+      "longJump": "Long Jump",
+      "power": "Power",
+      "throwingRange": "Throwing",
+      "weightClass": "Weight Class",
+      "naturewalk": "Naturewalk"
+    },
+    "Matchup": {
+      "title": "Against each type",
+      "weak": "Weak to",
+      "resist": "Resists",
+      "immune": "Immune to"
+    },
+    "Move": {
+      "Struggle": "Struggle",
+      "db": "DB",
+      "ac": "AC",
+      "damageTip": "Damage Base. Rolls {formula}",
+      "acTip": "Accuracy: the d20 must beat this plus the target's evasion",
+      "use": "Use {name}",
+      "show": "Show {name} in chat",
+      "frequency": "How often it can be used",
+      "cooling": "Used this turn: wait for the next one",
+      "struggles": "Struggles",
+      "strugglesHint": "Basic attacks everyone has",
+      "maneuvers": "Maneuvers",
+      "maneuversHint": "Push, grapple, sprint and other combat actions"
+    },
+    "Learned": {
+      "egg": "Egg move",
+      "tm": "Learned from a TM",
+      "tutor": "Learned from a tutor",
+      "alpha": "Alpha move",
+      "grant": "Granted by another item"
+    },
+    "Item": {
+      "newName": "New {type}",
+      "browse": "Browse",
+      "create": "Create",
+      "use": "Use {name}",
+      "chat": "Show in chat",
+      "edit": "Edit",
+      "delete": "Delete",
+      "automation": "Turn the automation on or off",
+      "equip": "Equip or put away",
+      "less": "Remove one",
+      "more": "Add one",
+      "quantity": "Quantity",
+      "class": "Class",
+      "free": "Does not count towards the limit",
+      "grantedBy": "Granted by {name}",
+      "deleteTitle": "Delete item",
+      "deleteText": "Delete <strong>{name}</strong> from the sheet?",
+      "applied": "{item} applied to {actor}."
+    },
+    "Skill": {
+      "title": "Skills",
+      "hint": "Click to roll",
+      "roll": "Roll {name}: {formula}",
+      "ranks": "Dice of each skill",
+      "ranksHint": "For manual changes; Edges and background add up on their own"
+    },
+    "SkillGroup": {
+      "body": "Body",
+      "mind": "Mind",
+      "spirit": "Spirit"
+    },
+    "Spirit": {
+      "points": "SP",
+      "capTip": "Highest level at which it obeys the trainer",
+      "onTurn": "On its turn",
+      "reaction": "Reactions",
+      "extended": "Out of combat",
+      "level3": "+1 to Accuracy, Evasion and Crit; +2 to Saves and Skills",
+      "level2": "+2 to Saves and Skills",
+      "level1": "+2 to Skills",
+      "level0": "No effect",
+      "levelMinus1": "−2 to Skills",
+      "levelMinus2": "−2 to Saves and Skills",
+      "levelMinus3": "−1 to Accuracy, Evasion and Crit; −2 to Saves and Skills"
+    },
+    "Contest": {
+      "cool": "Cool",
+      "tough": "Tough",
+      "beauty": "Beauty",
+      "smart": "Smart",
+      "cute": "Cute"
+    },
+    "Evolution": {
+      "title": "Evolution line",
+      "level": "Level {level}"
+    },
+    "Details": {
+      "title": "Pokémon data",
+      "species": "{name}, no. {number}"
+    },
+    "Background": {
+      "hint": "Skills this Pokémon has above and below its species",
+      "increased": "Better",
+      "decreased": "Worse",
+      "trainerHint": "One Adept skill, one Novice and three Pathetic"
+    },
+    "Modifier": {
+      "hint": "Manual bonuses; automatic ones are shown in green",
+      "general": "General",
+      "evasion": "Evasion",
+      "damage": "Damage",
+      "baseStats": "Species base",
+      "initiative": "Initiative",
+      "acBonus": "Accuracy",
+      "critRange": "Crit range",
+      "effectRange": "Effect range",
+      "saveChecks": "Saves",
+      "skillBonus": "Skills",
+      "statPoints": "Stat points",
+      "evasion_physical": "Physical",
+      "evasion_special": "Special",
+      "evasion_speed": "Speed",
+      "damageBonus_physical": "Physical damage",
+      "damageBonus_special": "Special damage",
+      "damageReduction_physical": "Physical reduction",
+      "damageReduction_special": "Special reduction",
+      "baseStats_hp": "HP",
+      "baseStats_atk": "Attack",
+      "baseStats_def": "Defense",
+      "baseStats_spatk": "Sp. Attack",
+      "baseStats_spdef": "Sp. Defense",
+      "baseStats_spd": "Speed",
+      "stats": "Stats"
+    },
+    "Boss": {
+      "title": "Boss",
+      "hint": "Only the GM sees this"
+    },
+    "Empty": {
+      "ability": "No abilities. Drag one from the compendium.",
+      "move": "No moves. Drag one from the compendium or click Browse.",
+      "pokeedge": "No Poké Edges.",
+      "contestmove": "No contest moves.",
+      "effect": "No active effects.",
+      "bag": "The bag is empty. Drag items from the compendium or open the catalog.",
+      "feat": "No Features outside the classes.",
+      "edge": "No Edges yet."
+    },
+    "Party": {
+      "open": "Party Box",
+      "full": "The party already has six Pokémon.",
+      "title": "{name}'s Party Box",
+      "trainer": "Trainer",
+      "count": "{count} of {max}",
+      "healAll": "Pokémon Center: heal everyone",
+      "emptySlot": "Free slot",
+      "sendOut": "Send out",
+      "recall": "Return to the Poké Ball",
+      "sheet": "Open the sheet",
+      "heal": "Heal",
+      "toBox": "Store in the box",
+      "toParty": "Add to the party",
+      "release": "Release",
+      "releaseTitle": "Release Pokémon",
+      "releaseText": "<strong>{name}</strong> will no longer belong to this trainer. The sheet is not deleted. Release it anyway?",
+      "mainBox": "Box 1",
+      "boxName": "Box {number}",
+      "loose": "No owner",
+      "boxes": "Boxes",
+      "newBox": "New box",
+      "deleteBox": "Delete box",
+      "boxNotEmpty": "Take the Pokémon out of the box before deleting it.",
+      "nature": "Nature",
+      "ability": "Ability",
+      "nothing": "No Pokémon here yet.",
+      "onlyPokemon": "Only Pokémon from this world can go in the box.",
+      "notYours": "This Pokémon belongs to someone else.",
+      "noTrainer": "Create or select a trainer first.",
+      "team": "Party",
+      "boxLabel": "Name",
+      "boxColor": "Color",
+      "openHint": "Party Box: party and boxes"
+    },
+    "GM": {
+      "missing": "The GM must be connected for this."
+    },
+    "Field": {
+      "noScene": "Open a scene first.",
+      "fainted": "{name} has fainted and cannot battle."
+    },
+    "Heal": {
+      "title": "Pokémon Center",
+      "nothing": "Everyone is already in full health.",
+      "injuries": "{count} injuries left"
+    },
+    "Bag": {
+      "search": "Search the bag",
+      "wealth": "Wealth",
+      "wealthTip": "Money plus the price of everything in the bag",
+      "shop": "Item catalog",
+      "recipes": "Recipes",
+      "recipesHint": "What the trainer can craft",
+      "pokeballs": "Poké Balls",
+      "medical": "Medicine",
+      "food": "Food",
+      "pokemon-items": "Pokémon items",
+      "equipment": "Equipment",
+      "tms": "TMs",
+      "key": "Key items",
+      "misc": "Other",
+      "materials": "Materials",
+      "empty": "You are out of {name}. Change the quantity in the bag to use it again."
+    },
+    "Feature": {
+      "search": "Search Features and Edges",
+      "slotsTip": "Chosen and total allowed by the level"
+    },
+    "Guide": {
+      "title": "To finish the sheet",
+      "hint": "Goes away when everything is ready",
+      "background": {
+        "title": "Choose the skill background",
+        "text": "One skill rises to Adept, one to Novice and three drop to Pathetic.",
+        "button": "Choose"
+      },
+      "edges": {
+        "title": {
+          "one": "Choose {count} more Edge",
+          "other": "Choose {count} more Edges"
+        },
+        "text": "Edges are simple perks, such as improving a skill. Drag them from the browser to the sheet.",
+        "button": "See Edges"
+      },
+      "features": {
+        "title": {
+          "one": "Choose {count} more Feature",
+          "other": "Choose {count} more Features"
+        },
+        "text": "Features are the trainer's talents, and classes come in here. One Training Feature is free.",
+        "button": "See Features"
+      },
+      "stats": {
+        "title": {
+          "one": "Spend {count} stat point",
+          "other": "Spend {count} stat points"
+        },
+        "text": "Use the + buttons in the table below. At level 1, no more than 5 in each."
+      },
+      "starter": {
+        "title": "Choose the starter Pokémon",
+        "text": "It joins your party right away, with moves and stats.",
+        "button": "Choose a starter"
+      }
+    },
+    "Setting": {
+      "joinCombat": {
+        "name": "Join combat when leaving the Poké Ball",
+        "hint": "When the trainer is in a fight, the Pokémon they send out joins the initiative on its own."
+      },
+      "consumeItems": {
+        "name": "Spend single-use items",
+        "hint": "Medicine, berries, food and X-Items lose one unit when used. The chat card has a button to give it back."
+      },
+      "removeDuplicates": {
+        "name": "Remove repeated conditions",
+        "hint": "If the same condition enters the same actor twice, the copy is deleted."
+      },
+      "battlePanel": {
+        "name": "Battle panel",
+        "hint": "Uses the Better PTU panel in the right corner instead of the PTR move panel."
+      },
+      "chatCards": {
+        "name": "Chat cards",
+        "hint": "Shows attacks, damage, captures and items as cards on Foundry's own paper."
+      },
+      "windowTheme": {
+        "name": "PTR windows in Foundry's look",
+        "hint": "Applies the Foundry theme to roll windows, item sheets, training and the compendium browser."
+      },
+      "fieldAnimations": {
+        "name": "Poké Ball animations",
+        "hint": "Shows the Poké Ball on the map when sending out, returning and capturing a Pokémon."
+      }
+    },
+    "Starter": {
+      "title": "Starter Pokémon",
+      "intro": "Who will be {name}'s first partner?",
+      "nickname": "Nickname",
+      "level": "Level",
+      "choose": "Choose a Pokémon",
+      "confirm": "{name}, I choose you!",
+      "search": "Type the name of any Pokémon that has not evolved yet"
+    },
+    "Region": {
+      "kanto": "Kanto",
+      "johto": "Johto",
+      "hoenn": "Hoenn",
+      "sinnoh": "Sinnoh",
+      "unova": "Unova",
+      "kalos": "Kalos",
+      "alola": "Alola",
+      "galar": "Galar",
+      "paldea": "Paldea",
+      "any": "Other"
+    },
+    "Panel": {
+      "moves": "Moves",
+      "maneuvers": "Maneuvers",
+      "bag": "Bag",
+      "talents": "Talents",
+      "skills": "Skills",
+      "stages": "Stages",
+      "move": "Drag to move. Double-click sends it back to the corner.",
+      "endTurn": "End turn",
+      "dex": "Target's Pokédex entry",
+      "expand": "Show the actions",
+      "collapse": "Hide the actions",
+      "targets": "{count} targets",
+      "chanceTip": "Chance to capture if the Poké Ball hits",
+      "emptyBag": "No battle items in the bag.",
+      "emptyTalents": "No talents set to appear here.",
+      "hint": {
+        "select": "Click to select",
+        "sendOut": "Click to send out",
+        "sheet": "Click to open the sheet"
+      }
+    },
+    "Maneuver": {
+      "push": "Push",
+      "sprint": "Sprint",
+      "manipulate": "Manipulate",
+      "disengage": "Disengage",
+      "intercept-melee": "Intercept Melee",
+      "intercept-ranged": "Intercept Ranged",
+      "grapple": "Grapple",
+      "disarm": "Disarm",
+      "attack-of-opportunity": "Attack of Opportunity",
+      "dirty-trick": "Dirty Trick",
+      "trip": "Trip",
+      "hide": "Hide"
+    },
+    "Chat": {
+      "attack": "Attack",
+      "damage": "Damage",
+      "move": "Move",
+      "evasion": "Evasion",
+      "throw": "Throw",
+      "skill": "Skill check",
+      "save": "Save check",
+      "initiative": "Initiative",
+      "critical": "Critical damage",
+      "apply": "Apply damage",
+      "applyAll": "Apply to everyone",
+      "expected": "about {amount}",
+      "expectedTip": "Damage after defense and type",
+      "gmApplies": "The GM applies the damage to this target.",
+      "hurt": "damage",
+      "healed": "HP restored",
+      "unhurt": "No damage",
+      "down": "fainted",
+      "remaining": "{count} left in the bag",
+      "giveBack": "Give back",
+      "captured": "{name} was caught!",
+      "escaped": "{name} broke free!",
+      "captureNumbers": "Rolled {roll}, needed {limit} or less",
+      "outcome": {
+        "hit": "Hit",
+        "miss": "Miss",
+        "crit-hit": "Critical",
+        "crit-miss": "Critical miss",
+        "blocked-crit": "Hit"
+      },
+      "mode": {
+        "half": "Half",
+        "weak": "+ Weak",
+        "resist": "+ Resist",
+        "flat": "Flat"
+      },
+      "modeHint": {
+        "half": "Applies half the damage",
+        "weak": "Applies one extra step of weakness",
+        "resist": "Applies one extra step of resistance",
+        "flat": "Applies without subtracting defense or type"
+      },
+      "kind": {
+        "item": "Item",
+        "pokeball": "Poké Ball",
+        "ability": "Ability",
+        "feat": "Feature",
+        "edge": "Edge",
+        "pokeedge": "Poké Edge",
+        "capability": "Capability",
+        "spiritaction": "Spirit action",
+        "contestmove": "Contest move",
+        "condition": "Condition",
+        "effect": "Effect",
+        "species": "Species"
+      },
+      "returned": "Back in the bag",
+      "captureRoll": "Rolled {roll}",
+      "applyCapture": "Apply capture",
+      "lowHealth": "{name} is low on HP",
+      "lowHealthItems": "Click an item to heal:",
+      "lowHealthEmpty": "No healing items in the bag."
+    },
+    "ItemTab": {
+      "overview": "Overview",
+      "details": "Details",
+      "rules": "Automation"
+    }
+  }
+}

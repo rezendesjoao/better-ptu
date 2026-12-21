@@ -1,0 +1,7 @@
+<svg class="bptu-radar" viewBox="-150 -138 300 276" role="img" aria-label="{{localize 'BPTU.Stat.radar'}}">
+  {{#each radar.rings}}<polygon class="bptu-radar__ring" points="{{this}}"></polygon>{{/each}}
+  {{#each radar.axes}}<polyline class="bptu-radar__axis" points="0,0 {{end}}"></polyline>{{/each}}
+  <polygon class="bptu-radar__total" points="{{radar.total}}"></polygon>
+  <polygon class="bptu-radar__base" points="{{radar.base}}"></polygon>
+  {{#each radar.labels}}<text x="{{x}}" y="{{y}}"><tspan class="bptu-radar__name" x="{{x}}">{{text}}</tspan><tspan class="bptu-radar__value" x="{{x}}" dy="15">{{value}}</tspan></text>{{/each}}
+</svg>

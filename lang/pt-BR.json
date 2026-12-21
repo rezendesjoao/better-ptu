@@ -1,0 +1,609 @@
+{
+  "BPTU": {
+    "Name": "Nome",
+    "Sheet": {
+      "pokemon": "Better PTU: Pokémon",
+      "trainer": "Better PTU: Treinador"
+    },
+    "Tab": {
+      "nav": "Páginas da ficha",
+      "summary": "Resumo",
+      "moves": "Golpes",
+      "skills": "Perícias",
+      "spirit": "Amizade",
+      "contests": "Concursos",
+      "effects": "Efeitos",
+      "details": "Detalhes",
+      "profile": "Perfil",
+      "bag": "Mochila",
+      "features": "Talentos",
+      "combat": "Combate"
+    },
+    "Action": {
+      "training": "Treino",
+      "notes": "Anotações",
+      "configure": "Tema e aliança",
+      "heal": "Centro Pokémon: curar",
+      "portrait": "Trocar a imagem",
+      "levelUp": "Subir de nível",
+      "dexShort": "Pokédex"
+    },
+    "Type": {
+      "Normal": "Normal",
+      "Fire": "Fogo",
+      "Water": "Água",
+      "Electric": "Elétrico",
+      "Grass": "Planta",
+      "Ice": "Gelo",
+      "Fighting": "Lutador",
+      "Poison": "Venenoso",
+      "Ground": "Terrestre",
+      "Flying": "Voador",
+      "Psychic": "Psíquico",
+      "Bug": "Inseto",
+      "Rock": "Pedra",
+      "Ghost": "Fantasma",
+      "Dragon": "Dragão",
+      "Dark": "Sombrio",
+      "Steel": "Aço",
+      "Fairy": "Fada",
+      "Nuclear": "Nuclear",
+      "Shadow": "Sombra",
+      "Untyped": "Sem tipo"
+    },
+    "Category": {
+      "Physical": "Físico",
+      "Special": "Especial",
+      "Status": "Status"
+    },
+    "Effect": {
+      "super": "Superefetivo",
+      "ultra": "Ultraefetivo",
+      "neutral": "Dano normal",
+      "resisted": "Pouco efetivo",
+      "immune": "Sem efeito",
+      "mixed": "Varia por alvo"
+    },
+    "Stat": {
+      "title": "Atributos",
+      "heading": "Atributo",
+      "base": "Base",
+      "points": "Pontos",
+      "bonus": "Bônus",
+      "stage": "Estágio",
+      "total": "Total",
+      "hp": "HP",
+      "atk": "Ataque",
+      "def": "Defesa",
+      "spatk": "Ataque Esp.",
+      "spdef": "Defesa Esp.",
+      "spd": "Velocidade",
+      "radar": "Gráfico dos atributos",
+      "left": {
+        "one": "{count} ponto para distribuir",
+        "other": "{count} pontos para distribuir"
+      },
+      "over": {
+        "one": "{count} ponto além do limite",
+        "other": "{count} pontos além do limite"
+      },
+      "less": "Tirar um ponto de {name}",
+      "more": "Pôr um ponto em {name}",
+      "pointsIn": "Pontos em {name}",
+      "bonusIn": "Bônus em {name}",
+      "stageDown": "Baixar um estágio de {name}",
+      "stageUp": "Subir um estágio de {name}"
+    },
+    "StatShort": {
+      "hp": "HP",
+      "atk": "Atq",
+      "def": "Def",
+      "spatk": "A.Esp",
+      "spdef": "D.Esp",
+      "spd": "Vel"
+    },
+    "Nature": {
+      "up": "A natureza aumenta",
+      "down": "A natureza diminui"
+    },
+    "Level": {
+      "short": "Nv."
+    },
+    "Health": {
+      "tag": "HP",
+      "current": "HP atual",
+      "edit": "Digite o valor novo, ou -7 para dano e +20 para cura",
+      "temp": "HP temporário",
+      "lost": "HP máximo perdido por ferimentos",
+      "injuries": "Ferimentos",
+      "injuryN": "{count} ferimentos",
+      "injuriesTip": "{count} ferimentos: cada um tira 10% do HP máximo",
+      "tick": "Tick",
+      "tickTip": "Um décimo do HP total, usado por veneno, queimadura e outros efeitos"
+    },
+    "Exp": {
+      "tag": "EXP",
+      "missing": "Faltam {count} de EXP para o próximo nível",
+      "apply": "Aplicar a EXP guardada",
+      "levelUp": "Subir para o nível {level}"
+    },
+    "Condition": {
+      "title": "Condições",
+      "hint": "Clique para ligar e desligar",
+      "add": "Adicionar condição",
+      "remove": "{name}: clique para tirar"
+    },
+    "EffectList": {
+      "title": "Efeitos ativos",
+      "hint": "Arraste efeitos do compêndio para cá"
+    },
+    "Gender": {
+      "male": "Macho",
+      "female": "Fêmea"
+    },
+    "Held": {
+      "tip": "Item segurado: arraste um item para a ficha",
+      "short": "Item"
+    },
+    "Trainer": {
+      "open": "Abrir a ficha do treinador",
+      "control": "Controla Pokémon até o nível {min}, ou {max} com amizade máxima",
+      "ap": "Pontos de Ação",
+      "moneyTip": "Dinheiro: digite +500 para ganhar ou -200 para gastar",
+      "pool": "Dividir {count} de EXP",
+      "level": "Nível",
+      "milestonesTip": "Cada marco da história sobe um nível",
+      "miscTip": "A cada 10 de EXP avulsa, sobe um nível",
+      "theme": "Tema da ficha",
+      "themeHint": "Escolha a Pokébola que dá a cor da ficha",
+      "bio": "História",
+      "apShort": "PA"
+    },
+    "Combat": {
+      "title": "Em combate",
+      "save": "Teste de Resistência",
+      "markActed": "Marcar que já agiu",
+      "unmarkActed": "Ainda não agiu"
+    },
+    "Evasion": {
+      "physical": "Evasão Física",
+      "special": "Evasão Esp.",
+      "speed": "Evasão Vel."
+    },
+    "Capability": {
+      "overland": "Terra",
+      "swim": "Nado",
+      "sky": "Voo",
+      "levitate": "Levitar",
+      "burrow": "Escavar",
+      "teleporter": "Teleporte",
+      "highJump": "Salto alto",
+      "longJump": "Salto longo",
+      "power": "Força",
+      "throwingRange": "Arremesso",
+      "weightClass": "Classe de peso",
+      "naturewalk": "Terreno natural"
+    },
+    "Matchup": {
+      "title": "Contra cada tipo",
+      "weak": "Fraco a",
+      "resist": "Resiste a",
+      "immune": "Imune a"
+    },
+    "Move": {
+      "Struggle": "Struggle",
+      "db": "DB",
+      "ac": "AC",
+      "damageTip": "Base de dano. Rola {formula}",
+      "acTip": "Precisão: o d20 precisa passar disto mais a evasão do alvo",
+      "use": "Usar {name}",
+      "show": "Mostrar {name} no chat",
+      "frequency": "Quantas vezes pode usar",
+      "cooling": "Usado neste turno: espere o próximo",
+      "struggles": "Struggles",
+      "strugglesHint": "Ataques básicos que todos têm",
+      "maneuvers": "Manobras",
+      "maneuversHint": "Empurrar, agarrar, correr e outras ações de combate"
+    },
+    "Learned": {
+      "egg": "Golpe de ovo",
+      "tm": "Aprendido por TM",
+      "tutor": "Aprendido com tutor",
+      "alpha": "Golpe de Alfa",
+      "grant": "Dado por outro item"
+    },
+    "Item": {
+      "newName": "Novo: {type}",
+      "browse": "Procurar",
+      "create": "Criar",
+      "use": "Usar {name}",
+      "chat": "Mostrar no chat",
+      "edit": "Editar",
+      "delete": "Apagar",
+      "automation": "Ligar ou desligar a automação",
+      "equip": "Equipar ou guardar",
+      "less": "Tirar um",
+      "more": "Somar um",
+      "quantity": "Quantidade",
+      "class": "Classe",
+      "free": "Não conta no limite",
+      "grantedBy": "Dado por {name}",
+      "deleteTitle": "Apagar item",
+      "deleteText": "Apagar <strong>{name}</strong> da ficha?",
+      "applied": "{item} aplicado em {actor}."
+    },
+    "Skill": {
+      "title": "Perícias",
+      "hint": "Clique para rolar",
+      "roll": "Rolar {name}: {formula}",
+      "ranks": "Dados de cada perícia",
+      "ranksHint": "Para ajustar à mão; Edges e histórico somam sozinhos"
+    },
+    "SkillGroup": {
+      "body": "Corpo",
+      "mind": "Mente",
+      "spirit": "Espírito"
+    },
+    "Spirit": {
+      "points": "SP",
+      "capTip": "Nível máximo em que ele obedece ao treinador",
+      "onTurn": "No próprio turno",
+      "reaction": "Reações",
+      "extended": "Fora de combate",
+      "level3": "+1 em Precisão, Evasão e Crítico; +2 em Resistência e Perícias",
+      "level2": "+2 em Resistência e Perícias",
+      "level1": "+2 em Perícias",
+      "level0": "Sem efeito",
+      "levelMinus1": "−2 em Perícias",
+      "levelMinus2": "−2 em Resistência e Perícias",
+      "levelMinus3": "−1 em Precisão, Evasão e Crítico; −2 em Resistência e Perícias"
+    },
+    "Contest": {
+      "cool": "Estiloso",
+      "tough": "Durão",
+      "beauty": "Belo",
+      "smart": "Esperto",
+      "cute": "Fofo"
+    },
+    "Evolution": {
+      "title": "Linha evolutiva",
+      "level": "Nível {level}"
+    },
+    "Details": {
+      "title": "Dados do Pokémon",
+      "species": "{name}, nº {number}"
+    },
+    "Background": {
+      "hint": "Perícias que este Pokémon tem acima e abaixo da espécie",
+      "increased": "Melhores",
+      "decreased": "Piores",
+      "trainerHint": "Uma perícia Adepta, uma Novata e três Patéticas"
+    },
+    "Modifier": {
+      "hint": "Bônus manuais; os automáticos aparecem em verde",
+      "general": "Gerais",
+      "evasion": "Evasão",
+      "damage": "Dano",
+      "baseStats": "Base da espécie",
+      "initiative": "Iniciativa",
+      "acBonus": "Precisão",
+      "critRange": "Margem de crítico",
+      "effectRange": "Margem de efeito",
+      "saveChecks": "Resistência",
+      "skillBonus": "Perícias",
+      "statPoints": "Pontos de atributo",
+      "evasion_physical": "Física",
+      "evasion_special": "Especial",
+      "evasion_speed": "Velocidade",
+      "damageBonus_physical": "Dano físico",
+      "damageBonus_special": "Dano especial",
+      "damageReduction_physical": "Redução física",
+      "damageReduction_special": "Redução especial",
+      "baseStats_hp": "HP",
+      "baseStats_atk": "Ataque",
+      "baseStats_def": "Defesa",
+      "baseStats_spatk": "Ataque Esp.",
+      "baseStats_spdef": "Defesa Esp.",
+      "baseStats_spd": "Velocidade",
+      "stats": "Atributos"
+    },
+    "Boss": {
+      "title": "Chefe",
+      "hint": "Só o Mestre vê"
+    },
+    "Empty": {
+      "ability": "Nenhuma habilidade. Arraste uma do compêndio.",
+      "move": "Nenhum golpe. Arraste um do compêndio ou clique em Procurar.",
+      "pokeedge": "Nenhum Poké Edge.",
+      "contestmove": "Nenhum golpe de Concurso.",
+      "effect": "Nenhum efeito ativo.",
+      "bag": "A mochila está vazia. Arraste itens do compêndio ou abra o Catálogo.",
+      "feat": "Nenhuma Feature fora das classes.",
+      "edge": "Nenhum Edge ainda."
+    },
+    "Party": {
+      "open": "Party Box",
+      "full": "A equipe já tem seis Pokémon.",
+      "title": "Party Box de {name}",
+      "trainer": "Treinador",
+      "count": "{count} de {max}",
+      "healAll": "Centro Pokémon: curar todos",
+      "emptySlot": "Lugar livre",
+      "sendOut": "Mandar para o campo",
+      "recall": "Recolher para a Pokébola",
+      "sheet": "Abrir a ficha",
+      "heal": "Curar",
+      "toBox": "Guardar na caixa",
+      "toParty": "Pôr na equipe",
+      "release": "Soltar",
+      "releaseTitle": "Soltar Pokémon",
+      "releaseText": "<strong>{name}</strong> deixa de ser deste treinador. A ficha não é apagada. Soltar mesmo assim?",
+      "mainBox": "Caixa 1",
+      "boxName": "Caixa {number}",
+      "loose": "Sem dono",
+      "boxes": "Caixas",
+      "newBox": "Nova caixa",
+      "deleteBox": "Apagar caixa",
+      "boxNotEmpty": "Tire os Pokémon da caixa antes de apagar.",
+      "nature": "Natureza",
+      "ability": "Habilidade",
+      "nothing": "Nenhum Pokémon por aqui ainda.",
+      "onlyPokemon": "Só Pokémon deste mundo entram na caixa.",
+      "notYours": "Este Pokémon é de outra pessoa.",
+      "noTrainer": "Crie ou selecione um treinador primeiro.",
+      "team": "Equipe",
+      "boxLabel": "Nome",
+      "boxColor": "Cor",
+      "openHint": "Party Box: equipe e caixas"
+    },
+    "GM": {
+      "missing": "O Mestre precisa estar conectado para isso."
+    },
+    "Field": {
+      "noScene": "Abra uma cena primeiro.",
+      "fainted": "{name} está desmaiado e não pode lutar."
+    },
+    "Heal": {
+      "title": "Centro Pokémon",
+      "nothing": "Todo mundo já está com a saúde cheia.",
+      "injuries": "restam {count} ferimentos"
+    },
+    "Bag": {
+      "search": "Procurar na mochila",
+      "wealth": "Patrimônio",
+      "wealthTip": "Dinheiro mais o preço de tudo na mochila",
+      "shop": "Catálogo de itens",
+      "recipes": "Receitas",
+      "recipesHint": "O que o treinador sabe fabricar",
+      "pokeballs": "Pokébolas",
+      "medical": "Remédios",
+      "food": "Comida",
+      "pokemon-items": "Itens de Pokémon",
+      "equipment": "Equipamento",
+      "tms": "TMs",
+      "key": "Itens-chave",
+      "misc": "Diversos",
+      "materials": "Materiais",
+      "empty": "{name} acabou. Ajuste a quantidade na mochila para usar de novo."
+    },
+    "Feature": {
+      "search": "Procurar Features e Edges",
+      "slotsTip": "Escolhidos e total que o nível permite"
+    },
+    "Guide": {
+      "title": "Para completar a ficha",
+      "hint": "Some quando estiver tudo pronto",
+      "background": {
+        "title": "Escolha o histórico de perícias",
+        "text": "Uma perícia sobe para Adepta, uma para Novata e três caem para Patéticas.",
+        "button": "Escolher"
+      },
+      "edges": {
+        "title": {
+          "one": "Escolha mais {count} Edge",
+          "other": "Escolha mais {count} Edges"
+        },
+        "text": "Edges são vantagens simples, como melhorar uma perícia. Arraste do navegador para a ficha.",
+        "button": "Ver Edges"
+      },
+      "features": {
+        "title": {
+          "one": "Escolha mais {count} Feature",
+          "other": "Escolha mais {count} Features"
+        },
+        "text": "Features são os talentos do treinador, e as classes entram por aqui. Uma de Treinamento é grátis.",
+        "button": "Ver Features"
+      },
+      "stats": {
+        "title": {
+          "one": "Distribua {count} ponto de atributo",
+          "other": "Distribua {count} pontos de atributo"
+        },
+        "text": "Use os botões + na tabela logo abaixo. No nível 1, no máximo 5 em cada."
+      },
+      "starter": {
+        "title": "Escolha o Pokémon inicial",
+        "text": "Ele entra direto na sua equipe, já com golpes e atributos.",
+        "button": "Escolher inicial"
+      }
+    },
+    "Setting": {
+      "joinCombat": {
+        "name": "Entrar no combate ao sair da Pokébola",
+        "hint": "Quando o treinador está lutando, o Pokémon que ele manda para o campo entra na iniciativa sozinho."
+      },
+      "consumeItems": {
+        "name": "Gastar itens de uso único",
+        "hint": "Remédios, frutas, comidas e X-Items perdem uma unidade ao serem usados. O cartão no chat tem um botão para devolver."
+      },
+      "removeDuplicates": {
+        "name": "Tirar condições repetidas",
+        "hint": "Se a mesma condição entrar duas vezes no mesmo ator, a cópia é apagada."
+      },
+      "battlePanel": {
+        "name": "Painel de batalha",
+        "hint": "Usa o painel do Better PTU no canto direito, no lugar do painel de golpes do PTR."
+      },
+      "chatCards": {
+        "name": "Cartões do chat",
+        "hint": "Mostra ataques, dano, capturas e itens em cartões no papel do Foundry."
+      },
+      "windowTheme": {
+        "name": "Janelas do PTR no visual do Foundry",
+        "hint": "Aplica o tema do Foundry às janelas de rolagem, às fichas de item, ao treino e ao navegador de compêndios."
+      },
+      "fieldAnimations": {
+        "name": "Animações de Pokébola",
+        "hint": "Mostra a Pokébola no mapa ao mandar um Pokémon para o campo, recolher e capturar."
+      }
+    },
+    "Starter": {
+      "title": "Pokémon inicial",
+      "intro": "Qual vai ser o primeiro parceiro de {name}?",
+      "nickname": "Apelido",
+      "level": "Nível",
+      "choose": "Escolha um Pokémon",
+      "confirm": "{name}, eu escolho você!",
+      "search": "Digite o nome de qualquer Pokémon que ainda não evoluiu"
+    },
+    "Region": {
+      "kanto": "Kanto",
+      "johto": "Johto",
+      "hoenn": "Hoenn",
+      "sinnoh": "Sinnoh",
+      "unova": "Unova",
+      "kalos": "Kalos",
+      "alola": "Alola",
+      "galar": "Galar",
+      "paldea": "Paldea",
+      "any": "Outro"
+    },
+    "Panel": {
+      "moves": "Golpes",
+      "maneuvers": "Manobras",
+      "bag": "Mochila",
+      "talents": "Talentos",
+      "skills": "Perícias",
+      "stages": "Estágios",
+      "move": "Arraste para mover. Dois cliques devolvem ao canto.",
+      "endTurn": "Encerrar turno",
+      "dex": "Pokédex do alvo",
+      "expand": "Mostrar as ações",
+      "collapse": "Esconder as ações",
+      "targets": "{count} alvos",
+      "chanceTip": "Chance de capturar se a Pokébola acertar",
+      "emptyBag": "Nenhum item de batalha na mochila.",
+      "emptyTalents": "Nenhum talento marcado para aparecer aqui.",
+      "hint": {
+        "select": "Clique para selecionar",
+        "sendOut": "Clique para mandar para o campo",
+        "sheet": "Clique para abrir a ficha"
+      }
+    },
+    "Maneuver": {
+      "push": "Empurrar",
+      "sprint": "Correr",
+      "manipulate": "Manipular",
+      "disengage": "Recuar",
+      "intercept-melee": "Interceptar corpo a corpo",
+      "intercept-ranged": "Interceptar à distância",
+      "grapple": "Agarrar",
+      "disarm": "Desarmar",
+      "attack-of-opportunity": "Ataque de oportunidade",
+      "dirty-trick": "Truque sujo",
+      "trip": "Derrubar",
+      "hide": "Esconder-se"
+    },
+    "Chat": {
+      "attack": "Ataque",
+      "damage": "Dano",
+      "move": "Golpe",
+      "evasion": "Evasão",
+      "throw": "Arremesso",
+      "skill": "Teste de perícia",
+      "save": "Teste de Resistência",
+      "initiative": "Iniciativa",
+      "critical": "Dano crítico",
+      "apply": "Aplicar dano",
+      "applyAll": "Aplicar em todos",
+      "expected": "cerca de {amount}",
+      "expectedTip": "Dano depois da defesa e do tipo",
+      "gmApplies": "O Mestre aplica o dano neste alvo.",
+      "hurt": "de dano",
+      "healed": "de HP recuperado",
+      "unhurt": "Nenhum dano",
+      "down": "desmaiou",
+      "remaining": "Restam {count} na mochila",
+      "giveBack": "Devolver",
+      "captured": "{name} foi capturado!",
+      "escaped": "{name} escapou!",
+      "captureNumbers": "Tirou {roll}, precisava de {limit} ou menos",
+      "outcome": {
+        "hit": "Acertou",
+        "miss": "Errou",
+        "crit-hit": "Crítico",
+        "crit-miss": "Falha crítica",
+        "blocked-crit": "Acertou"
+      },
+      "mode": {
+        "half": "Metade",
+        "weak": "+ Fraco",
+        "resist": "+ Resiste",
+        "flat": "Direto"
+      },
+      "modeHint": {
+        "half": "Aplica metade do dano",
+        "weak": "Aplica com um grau de fraqueza a mais",
+        "resist": "Aplica com um grau de resistência a mais",
+        "flat": "Aplica sem descontar defesa nem tipo"
+      },
+      "kind": {
+        "item": "Item",
+        "pokeball": "Pokébola",
+        "ability": "Habilidade",
+        "feat": "Feature",
+        "edge": "Edge",
+        "pokeedge": "Poké Edge",
+        "capability": "Capacidade",
+        "spiritaction": "Ação de espírito",
+        "contestmove": "Golpe de concurso",
+        "condition": "Condição",
+        "effect": "Efeito",
+        "species": "Espécie"
+      },
+      "returned": "Devolvido para a mochila",
+      "captureRoll": "Tirou {roll}",
+      "applyCapture": "Aplicar captura",
+      "lowHealth": "{name} está com pouca vida",
+      "lowHealthItems": "Clique num item para curar:",
+      "lowHealthEmpty": "Nenhum item de cura na mochila."
+    },
+    "ItemTab": {
+      "overview": "Resumo",
+      "details": "Detalhes",
+      "rules": "Automação"
+    },
+    "Fixed": {
+      "send-to-chat": "Mostrar no chat",
+      "export-to-rolltable": "Criar tabela rolável",
+      "keywords": "Palavras-chave",
+      "pp-cost": "Custo em PP",
+      "freq": "Frequência",
+      "prereq": "Pré-requisitos",
+      "trigger": "Gatilho",
+      "tier": "Nível",
+      "range": "Alcance",
+      "notes": "Anotações",
+      "free-feat": "Feature grátis",
+      "free-edge": "Edge grátis",
+      "dice": "Dados",
+      "cost": "Preço",
+      "contest": "Concurso",
+      "quantity": "Quantidade",
+      "category": "Categoria",
+      "skill": "Perícia",
+      "max-uses": "Usos",
+      "used": "Usados"
+    }
+  }
+}

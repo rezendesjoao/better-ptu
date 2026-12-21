@@ -1,0 +1,5 @@
+<header class="bptu-card__head">
+  {{#if icon}}<img class="bptu-card__icon" src="{{icon}}" alt="">{{else if faIcon}}<i class="fa-solid {{faIcon}} bptu-card__icon" inert></i>{{/if}}
+  <div><strong>{{title}}</strong><small>{{kind}}</small></div>
+  {{#if roll}}<output class="bptu-card__total {{#if roll.isBest}}is-best{{/if}} {{#if roll.isWorst}}is-worst{{/if}}" data-tooltip-html="{{roll.details}}">{{roll.total}}<small>{{#if roll.natural}}<i class="fa-solid fa-dice-d20" inert></i> {{roll.natural}}{{else}}{{roll.formula}}{{/if}}</small></output>{{/if}}
+</header>

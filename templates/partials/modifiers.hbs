@@ -1,0 +1,4 @@
+<details class="bptu-section bptu-fold" data-sync="modifiers">
+  <summary><h3>{{localize "PTU.Modifiers.Label"}}</h3><span>{{localize "BPTU.Modifier.hint"}}</span></summary>
+  {{#each modifiers}}<fieldset class="bptu-modifiers"><legend>{{label}}</legend>{{#each fields}}<label data-origins="{{origins}}"><span>{{label}}</span><input type="number" name="{{path}}" value="{{value}}">{{#if automatic}}<b>{{automatic}}</b>{{/if}}</label>{{/each}}</fieldset>{{/each}}
+</details>

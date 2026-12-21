@@ -1,0 +1,28 @@
+<table class="bptu-stats">
+  <thead><tr><th scope="col">{{localize "BPTU.Stat.heading"}}</th><th scope="col">{{localize "BPTU.Stat.base"}}</th><th scope="col">{{localize "BPTU.Stat.points"}}</th><th scope="col">{{localize "BPTU.Stat.stage"}}</th><th scope="col">{{localize "BPTU.Stat.total"}}</th></tr></thead>
+  <tbody>
+    {{#each stats}}
+    <tr data-stat="{{key}}">
+      <th scope="row"><i class="fa-solid {{icon}}" inert></i> <span>{{label}}</span>{{#if (eq nature "up")}}<i class="fa-solid fa-caret-up bptu-nature-up" data-tooltip="{{localize 'BPTU.Nature.up'}}"></i>{{/if}}{{#if (eq nature "down")}}<i class="fa-solid fa-caret-down bptu-nature-down" data-tooltip="{{localize 'BPTU.Nature.down'}}"></i>{{/if}}{{#if bonus}}<span class="bptu-stats__bonus" data-tooltip="{{localize 'BPTU.Stat.bonusIn' name=label}}" data-origins="system.stats.{{key}}.mod.mod">{{#if (gt bonus 0)}}+{{/if}}{{bonus}}</span>{{/if}}</th>
+      <td class="bptu-stats__base">{{base}}</td>
+      <td>
+        <div class="bptu-stepper">
+          <button type="button" data-action="step" data-path="system.stats.{{key}}.levelUp" data-delta="-1" data-min="0" aria-label="{{localize 'BPTU.Stat.less' name=label}}"><i class="fa-solid fa-minus" inert></i></button>
+          <input type="text" inputmode="numeric" name="system.stats.{{key}}.levelUp" value="{{levelUp}}" data-dtype="Number" aria-label="{{localize 'BPTU.Stat.pointsIn' name=label}}">
+          <button type="button" data-action="step" data-path="system.stats.{{key}}.levelUp" data-delta="1" aria-label="{{localize 'BPTU.Stat.more' name=label}}"><i class="fa-solid fa-plus" inert></i></button>
+        </div>
+      </td>
+      <td>
+        {{#if hasStage}}
+        <div class="bptu-stepper bptu-stepper--stage" data-stage="{{#if (gt stage 0)}}up{{else if (lt stage 0)}}down{{else}}none{{/if}}">
+          <button type="button" data-action="step" data-path="system.stats.{{key}}.stage.value" data-delta="-1" data-min="-6" data-max="6" aria-label="{{localize 'BPTU.Stat.stageDown' name=label}}"><i class="fa-solid fa-chevron-down" inert></i></button>
+          <output data-origins="system.stats.{{key}}.stage.mod">{{stageText}}</output>
+          <button type="button" data-action="step" data-path="system.stats.{{key}}.stage.value" data-delta="1" data-min="-6" data-max="6" aria-label="{{localize 'BPTU.Stat.stageUp' name=label}}"><i class="fa-solid fa-chevron-up" inert></i></button>
+        </div>
+        {{else}}<span class="bptu-muted">—</span>{{/if}}
+      </td>
+      <td class="bptu-stats__total"><div><span class="bptu-stats__bar" style="--fill: {{percent}}%"></span><strong>{{total}}</strong></div></td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>

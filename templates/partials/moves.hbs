@@ -1,0 +1,13 @@
+<div class="bptu-section">
+  {{> "bptu.section" title=(localize "ITEM.TypeMovePlural") create="move" browse="moves"}}
+  {{#if usesPP}}<label class="bptu-inline-field">PP <input type="text" inputmode="numeric" name="system.pp.value" value="{{pp.value}}" data-delta data-max="{{pp.max}}"> / {{pp.max}}</label>{{/if}}
+  {{#if moves.length}}<ol class="bptu-rows">{{#each moves}}{{> "bptu.move"}}{{/each}}</ol>{{else}}<p class="bptu-empty">{{localize "BPTU.Empty.move"}}</p>{{/if}}
+</div>
+<details class="bptu-section bptu-fold" data-sync="struggles">
+  <summary><h3>{{localize "BPTU.Move.struggles"}}</h3><span class="bptu-count">{{struggles.length}}</span><span>{{localize "BPTU.Move.strugglesHint"}}</span></summary>
+  <ol class="bptu-rows">{{#each struggles}}{{> "bptu.move"}}{{/each}}</ol>
+</details>
+<details class="bptu-section bptu-fold" data-sync="maneuvers">
+  <summary><h3>{{localize "BPTU.Move.maneuvers"}}</h3><span class="bptu-count">{{maneuvers.length}}</span><span>{{localize "BPTU.Move.maneuversHint"}}</span></summary>
+  <ol class="bptu-rows">{{#each maneuvers}}{{> "bptu.move"}}{{/each}}</ol>
+</details>

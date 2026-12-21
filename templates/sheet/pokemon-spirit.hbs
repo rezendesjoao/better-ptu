@@ -1,0 +1,19 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="spirit">
+  <div class="bptu-columns">
+    <div class="bptu-section">
+      <header class="bptu-section__head"><h3>{{localize "PTU.Spirit.Friendship"}}</h3></header>
+      <div class="bptu-hearts" data-path="system.friendship">{{#each hearts}}<button type="button" class="plain {{#if isOn}}is-on{{/if}}" data-action="setPips" data-value="{{value}}" {{#unless @root.isGM}}disabled{{/unless}} aria-label="{{value}}"><i class="fa-solid fa-heart" inert></i></button>{{/each}}</div>
+      <ul class="bptu-facts"><li data-tooltip="{{localize 'BPTU.Spirit.capTip'}}"><i class="fa-solid fa-arrow-up-to-line" inert></i><span>{{localize "PTU.LevelCap"}}</span><strong>{{caps.current}}</strong></li><li><i class="fa-solid fa-dumbbell" inert></i><span>{{localize "PTU.LevelCapTraining"}}</span><strong>{{caps.training}}</strong></li><li><i class="fa-solid fa-chart-line" inert></i><span>{{localize "PTU.ExpCapAmount"}}</span><strong>{{caps.amount}}</strong></li></ul>
+    </div>
+    <div class="bptu-section">
+      <header class="bptu-section__head"><h3>{{localize "PTU.Spirit.Spirit"}}</h3><div class="bptu-stepper"><button type="button" data-action="step" data-path="system.spirit.value" data-delta="-1" data-min="-3" data-max="5" aria-label="−"><i class="fa-solid fa-minus" inert></i></button><output>{{system.spirit.value}}</output><button type="button" data-action="step" data-path="system.spirit.value" data-delta="1" data-min="-3" data-max="5" aria-label="+"><i class="fa-solid fa-plus" inert></i></button></div></header>
+      <ol class="bptu-spirit">{{#each levels}}<li class="{{#if isCurrent}}is-current{{/if}}"><b>{{value}}</b><span>{{text}}</span></li>{{/each}}</ol>
+    </div>
+  </div>
+  {{#each actions}}{{#if items.length}}
+  <details class="bptu-section bptu-fold" data-sync="spirit-{{key}}" {{#if (eq key "onTurn")}}open{{/if}}>
+    <summary><h3>{{label}}</h3><span class="bptu-count">{{items.length}}</span></summary>
+    <ol class="bptu-rows">{{#each items}}{{> "bptu.item"}}{{/each}}</ol>
+  </details>
+  {{/if}}{{/each}}
+</section>

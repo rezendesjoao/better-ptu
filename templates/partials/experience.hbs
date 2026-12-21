@@ -1,0 +1,16 @@
+{{#with view.experience}}
+<section class="bptu-exp" data-mode="{{mode}}">
+  {{#if (eq mode "milestones")}}
+  <label class="bptu-vitals__row"><b>{{localize "PTU.LevelMilestones"}}</b><input type="number" name="system.level.milestones" value="{{milestones}}" min="0" data-dtype="Number"></label>
+  {{else if (eq mode "level-tied")}}
+  {{#if canLevelUp}}<button type="button" class="bptu-button" data-action="levelUp"><i class="fa-solid fa-arrow-up" inert></i> {{localize "BPTU.Exp.levelUp" level=softCap}}</button>{{else}}<p class="bptu-exp__note">{{localize "PTU.LevelAtCap"}}</p>{{/if}}
+  {{else}}
+  <div class="bptu-vitals__row">
+    <b>{{localize "BPTU.Exp.tag"}}</b>
+    <label><input type="text" inputmode="numeric" name="system.level.exp" value="{{value}}" data-delta aria-label="{{localize 'PTU.Experience'}}"> / {{next}}</label>
+    {{#if pending}}<button type="button" class="bptu-exp__pending" data-action="applyExperience" data-tooltip="{{localize 'BPTU.Exp.apply'}}">+{{pending}}</button>{{/if}}
+  </div>
+  <div class="bptu-exp__track" data-tooltip="{{localize 'BPTU.Exp.missing' count=missing}}"><span style="width: {{percent}}%"></span></div>
+  {{/if}}
+</section>
+{{/with}}

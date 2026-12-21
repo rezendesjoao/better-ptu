@@ -1,0 +1,81 @@
+{
+  "id": "better-ptu",
+  "title": "Better PTU",
+  "description": "Fichas, Party Box, painel de batalha, chat e combate para o Pokemon Tabletop Reunited, no visual do próprio Foundry e em português.",
+  "version": "1.0.0",
+  "type": "module",
+  "authors": [
+    {
+      "name": "rezendesjoao",
+      "url": "https://github.com/rezendesjoao"
+    }
+  ],
+  "url": "https://github.com/rezendesjoao/better-ptu",
+  "bugs": "https://github.com/rezendesjoao/better-ptu/issues",
+  "readme": "https://github.com/rezendesjoao/better-ptu#readme",
+  "changelog": "https://github.com/rezendesjoao/better-ptu/blob/main/CHANGELOG.md",
+  "manifest": "https://github.com/rezendesjoao/better-ptu/releases/latest/download/module.json",
+  "download": "https://github.com/rezendesjoao/better-ptu/releases/download/v1.0.0/module.zip",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "ptu",
+        "type": "system",
+        "compatibility": {
+          "minimum": "4.5.0",
+          "verified": "4.5.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/better-ptu.mjs"
+  ],
+  "styles": [
+    "styles/base.css",
+    "styles/sheet.css",
+    "styles/items.css",
+    "styles/trainer.css",
+    "styles/party.css",
+    "styles/panel.css",
+    "styles/chat.css",
+    "styles/combat.css",
+    "styles/interface.css",
+    "styles/extras.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/ptu.pt-BR.json"
+    }
+  ],
+  "flags": {
+    "hotReload": {
+      "extensions": [
+        "css",
+        "hbs",
+        "json"
+      ],
+      "paths": [
+        "styles",
+        "templates",
+        "lang"
+      ]
+    }
+  }
+}

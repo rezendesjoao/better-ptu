@@ -1,0 +1,7 @@
+<section class="bptu-card bptu-card--attack" data-type="{{move.type.id}}">
+  {{> "bptu.card-head" title=move.name icon=move.type.icon}}
+  {{> "bptu.card-duel"}}
+  {{#if effect}}<p class="bptu-card__effect">{{effect}}</p>{{/if}}
+  {{#if tags.length}}<ul class="bptu-card__tags">{{#each tags}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  <footer class="bptu-card__actions"></footer>
+</section>

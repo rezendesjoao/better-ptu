@@ -1,0 +1,6 @@
+<section class="bptu-card bptu-card--reminder">
+  <strong>{{title}}</strong>
+  <div class="bptu-result__bar"><div class="bptu-hp" data-tier="{{health.tier}}"><span class="bptu-hp__fill" style="width: {{health.bar}}%"></span></div><span>{{health.value}}/{{health.max}}</span></div>
+  <p>{{#if hasItems}}{{localize "BPTU.Chat.lowHealthItems"}}{{else}}{{localize "BPTU.Chat.lowHealthEmpty"}}{{/if}}</p>
+  <footer class="bptu-card__actions"></footer>
+</section>

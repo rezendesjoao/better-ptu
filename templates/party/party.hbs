@@ -1,0 +1,25 @@
+<section class="bptu-pc__party" data-area="party">
+  <header class="bptu-pc__trainer">
+    <img src="{{trainer.img}}" alt="">
+    {{#if trainers}}<select name="trainer" aria-label="{{localize 'BPTU.Party.trainer'}}">{{selectOptions trainers selected=trainer.id}}</select>{{else}}<strong>{{trainer.name}}</strong>{{/if}}
+  </header>
+  <div class="bptu-section__head"><h3>{{localize "BPTU.Party.team"}} <span class="bptu-count">{{localize "BPTU.Party.count" count=count max=partySize}}</span></h3>{{#if isEditable}}<button type="button" class="bptu-link" data-action="healParty" data-tooltip="{{localize 'BPTU.Party.healAll'}}"><i class="fa-solid fa-heart-pulse" inert></i> {{localize "BPTU.Party.heal"}}</button>{{/if}}</div>
+  <ol>
+    {{#each party}}
+    <li data-slot="{{slot}}">
+      {{#with mon}}
+      <article class="bptu-mon bptu-mon--party {{#if isSelected}}is-selected{{/if}} {{#if health.fainted}}is-fainted{{/if}}" data-actor-id="{{id}}" data-type="{{primary}}" data-action="select">
+        <img class="bptu-mon__sprite" src="{{img}}" alt="" draggable="false">
+        <div class="bptu-mon__body">
+          <div class="bptu-mon__top"><strong>{{name}}</strong>{{> "bptu.gender" view=this}}{{#if isShiny}}<i class="fa-solid fa-sparkles bptu-shiny"></i>{{/if}}<span class="bptu-level">{{localize "BPTU.Level.short"}} {{level}}</span></div>
+          <div class="bptu-hp" data-tier="{{health.tier}}"><span class="bptu-hp__fill" style="width: {{health.bar}}%"></span>{{#if health.lost}}<span class="bptu-hp__lost" style="width: {{health.lost}}%"></span>{{/if}}</div>
+          <div class="bptu-mon__foot"><span>{{health.value}} / {{health.max}}</span>{{#each conditions}}<img src="{{img}}" alt="{{name}}" data-tooltip="{{name}}">{{/each}}{{#if item}}<img src="{{item}}" alt="" data-tooltip="{{localize 'BPTU.Held.short'}}">{{/if}}</div>
+        </div>
+        {{#if isOwner}}<button type="button" class="bptu-mon__field {{#if isOnField}}is-on{{/if}}" data-action="field" data-actor-id="{{id}}" data-tooltip="{{#if isOnField}}{{localize 'BPTU.Party.recall'}}{{else}}{{localize 'BPTU.Party.sendOut'}}{{/if}}" aria-label="{{#if isOnField}}{{localize 'BPTU.Party.recall'}}{{else}}{{localize 'BPTU.Party.sendOut'}}{{/if}}"><img src="{{ball}}" alt="" inert></button>{{/if}}
+      </article>
+      {{else}}<span class="bptu-mon__empty">{{localize "BPTU.Party.emptySlot"}}</span>{{/with}}
+    </li>
+    {{/each}}
+  </ol>
+  {{#unless count}}{{#if isEditable}}<button type="button" data-action="openStarter"><i class="fa-solid fa-star" inert></i> {{localize "BPTU.Guide.starter.button"}}</button>{{/if}}{{/unless}}
+</section>

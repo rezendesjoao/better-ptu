@@ -1,0 +1,12 @@
+<section class="bptu-vitals">
+  <div class="bptu-vitals__row">
+    <b>{{localize "BPTU.Health.tag"}}</b>
+    <label data-tooltip="{{localize 'BPTU.Health.edit'}}"><input type="text" inputmode="numeric" name="system.health.value" value="{{view.health.value}}" data-delta data-max="{{view.health.max}}" aria-label="{{localize 'BPTU.Health.current'}}"> / {{view.health.max}}</label>
+    <label class="bptu-vitals__temp" data-tooltip="{{localize 'BPTU.Health.temp'}}"><i class="fa-solid fa-shield-plus" inert></i><input type="text" inputmode="numeric" name="system.tempHp.value" value="{{view.health.temp}}" data-delta aria-label="{{localize 'BPTU.Health.temp'}}"></label>
+  </div>
+  <div class="bptu-hp" data-tier="{{view.health.tier}}" role="meter" aria-valuenow="{{view.health.value}}" aria-valuemin="0" aria-valuemax="{{view.health.max}}"><span class="bptu-hp__fill" style="width: {{view.health.bar}}%"></span>{{#if view.health.lost}}<span class="bptu-hp__lost" style="width: {{view.health.lost}}%" data-tooltip="{{localize 'BPTU.Health.lost'}}"></span>{{/if}}</div>
+  <div class="bptu-injuries" data-path="system.health.injuries" data-tooltip="{{localize 'BPTU.Health.injuriesTip' count=view.health.injuries}}">
+    <span>{{localize "BPTU.Health.injuries"}}</span>
+    <span class="bptu-pips">{{#each injuryPips}}<button type="button" class="bptu-pip bptu-pip--injury {{#if on}}is-on{{/if}}" data-action="setPips" data-value="{{value}}" aria-label="{{localize 'BPTU.Health.injuryN' count=value}}"></button>{{/each}}</span>
+  </div>
+</section>

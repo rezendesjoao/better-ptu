@@ -1,0 +1,107 @@
+.better-ptu .bptu-portrait--trainer img { padding: 0; object-fit: cover; object-position: 50% 0; image-rendering: auto; }
+
+.bptu-resources { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: var(--font-size-13); }
+.bptu-ap { display: flex; gap: 7px; align-items: center; color: var(--bptu-muted); }
+.bptu-pip--ap { --pip: var(--color-warm-1); }
+.better-ptu .bptu-ap .bptu-pip { border-radius: 2px; rotate: 45deg; scale: .85; }
+.bptu-money { display: inline-flex; gap: 4px; align-items: center; color: var(--bptu-muted); }
+.better-ptu .bptu-money input { width: 66px; height: 24px; padding: 0 5px; text-align: end; }
+
+/* A equipe usa o mesmo quadrado da barra de macros. */
+.bptu-team { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+
+:is(.better-ptu, .bptu-scope) .bptu-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--bptu-line);
+  border-radius: 6px;
+  background: rgb(0 0 0 / 22%);
+
+  & img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+  &:is(button):hover { border-color: var(--color-warm-1); }
+  &.is-on-field { border-color: var(--bptu-accent); }
+  &.is-fainted img { filter: grayscale(1) brightness(.6); }
+}
+
+.bptu-mini-hp {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: rgb(0 0 0 / 60%);
+
+  --hp: var(--bptu-hp-high);
+  &[data-tier="mid"] { --hp: var(--bptu-hp-mid); }
+  &:is([data-tier="low"], [data-tier="empty"]) { --hp: var(--bptu-hp-low); }
+  & i { display: block; height: 100%; background: var(--hp); }
+}
+
+.bptu-guide li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-block: 8px;
+
+  & > div { flex: 1; }
+  & strong { color: var(--bptu-strong); }
+  & p { color: var(--bptu-muted); font-size: var(--font-size-13); line-height: 1.4; }
+}
+
+.bptu-guide li + li { border-block-start: 1px solid color-mix(in srgb, var(--bptu-line) 55%, transparent); }
+.bptu-facts--wide { margin-block-start: 10px; padding-block-start: 8px; border-block-start: 1px solid var(--bptu-line); }
+
+.bptu-skill-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 22px;
+
+  & .bptu-skills { grid-template-columns: minmax(0, 1fr); }
+}
+
+.better-ptu .bptu-skill-groups h4 { padding-inline-start: 6px; color: var(--bptu-muted); font-family: var(--font-sans); font-size: var(--font-size-13); font-weight: 400; line-height: 26px; }
+
+@container bptu-sheet (max-width: 800px) {
+  .bptu-skill-groups { grid-template-columns: minmax(0, 1fr); }
+  .bptu-skill-groups .bptu-skills { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+}
+
+.bptu-toolbar { display: flex; flex: none; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.bptu-toolbar search { display: flex; flex: 1; gap: 8px; align-items: center; min-width: 170px; height: var(--input-height); padding-inline: 10px; border-radius: 4px; background: var(--input-background-color); color: var(--bptu-muted); }
+.better-ptu .bptu-toolbar search input { padding: 0; border: 0; outline: 0; background: none; }
+.bptu-slots { color: var(--bptu-muted); font-size: var(--font-size-13); }
+.bptu-slots strong { color: var(--bptu-strong); }
+.bptu-slots[data-state="free"] strong { color: var(--color-warm-1); }
+.bptu-slots[data-state="over"] strong { color: var(--bptu-hp-low); }
+.bptu-section__head h3 > i { width: 18px; color: var(--bptu-muted); font-size: var(--font-size-13); text-align: center; }
+
+.bptu-item.is-filtered { display: none; }
+.bptu-pocket:not(:has(.bptu-item:not(.is-filtered))) { display: none; }
+
+.bptu-balls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  & li { width: 42px; }
+  & img { padding: 5px; image-rendering: auto !important; }
+  & .is-current { border-color: var(--bptu-accent) !important; background: var(--bptu-hover) !important; }
+}
+
+.bptu-bio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 10px 14px;
+  margin-block-start: 12px;
+
+  & label { display: flex; flex-direction: column; gap: 3px; color: var(--bptu-muted); font-size: var(--font-size-13); }
+  & textarea { min-height: 72px; line-height: 1.45; resize: vertical; }
+}
+
+.bptu-fields--ranks { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.bptu-section .bptu-fold { margin-block-start: 10px; }

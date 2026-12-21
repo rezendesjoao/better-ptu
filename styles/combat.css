@@ -1,0 +1,17 @@
+.bptu-combatant {
+  & .token-image { object-fit: contain; image-rendering: pixelated; }
+  &.has-acted:not(.active) { opacity: .6; }
+}
+
+.combat-tracker .bptu-combatant .token-name { gap: 3px; }
+
+.bptu-combatant__health {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding-inline-end: 10px;
+
+  & img { width: 14px; height: 14px; border-radius: 50%; }
+  & .bptu-hp { flex: 1; height: 7px; }
+  & small { color: var(--bptu-muted); font-size: var(--font-size-11); font-variant-numeric: tabular-nums; }
+}

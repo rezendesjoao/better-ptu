@@ -1,0 +1,24 @@
+<aside class="bptu-pc__info" {{#if selected}}data-type="{{selected.primary}}" data-type-b="{{selected.secondary}}"{{/if}}>
+  {{#with selected}}
+  <button type="button" class="plain bptu-portrait {{#if health.fainted}}is-fainted{{/if}}" data-action="openSheet" data-actor-id="{{id}}" data-tooltip="{{localize 'BPTU.Party.sheet'}}"><img src="{{img}}" alt=""></button>
+  <div class="bptu-side__names">
+    <h3>{{name}}</h3>
+    <div class="bptu-side__line"><span class="bptu-level">{{localize "BPTU.Level.short"}} <strong>{{level}}</strong></span>{{> "bptu.gender" view=this}}{{#if isShiny}}<i class="fa-solid fa-sparkles bptu-shiny"></i>{{/if}}{{#if (ne species name)}}<span class="bptu-muted">{{species}}</span>{{/if}}</div>
+    <div class="bptu-types">{{#each types}}{{> "bptu.type"}}{{/each}}</div>
+  </div>
+  {{> "bptu.radar"}}
+  <dl>
+    <div><dt>{{localize "BPTU.Party.nature"}}</dt><dd>{{nature.name}}</dd></div>
+    {{#each abilities}}<div><dt>{{localize "BPTU.Party.ability"}}</dt><dd>{{name}}</dd></div>{{/each}}
+    {{#each heldItems}}<div><dt>{{localize "BPTU.Held.short"}}</dt><dd><img src="{{img}}" alt=""> {{name}}</dd></div>{{/each}}
+  </dl>
+  <ul class="bptu-pc__moves">{{#each moves}}<li><img src="{{type.icon}}" alt="{{type.label}}"><span>{{name}}</span>{{#if damage}}<small>DB {{damage.db}}</small>{{/if}}</li>{{/each}}</ul>
+  <footer>
+    <button type="button" data-action="openSheet" data-actor-id="{{id}}"><i class="fa-solid fa-id-card" inert></i> {{localize "BPTU.Party.sheet"}}</button>
+    {{#if isOwner}}
+    {{#if isInParty}}<button type="button" class="bptu-link" data-action="move" data-to="box" data-actor-id="{{id}}"><i class="fa-solid fa-box-archive" inert></i> {{localize "BPTU.Party.toBox"}}</button>{{else}}<button type="button" class="bptu-link" data-action="move" data-to="party" data-actor-id="{{id}}"><i class="fa-solid fa-users" inert></i> {{localize "BPTU.Party.toParty"}}</button>{{/if}}
+    {{#unless isLoose}}<button type="button" class="bptu-link" data-action="release" data-actor-id="{{id}}"><i class="fa-solid fa-dove" inert></i> {{localize "BPTU.Party.release"}}</button>{{/unless}}
+    {{/if}}
+  </footer>
+  {{else}}<p class="bptu-empty">{{localize "BPTU.Party.nothing"}}</p>{{/with}}
+</aside>

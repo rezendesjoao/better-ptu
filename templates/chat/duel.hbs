@@ -1,0 +1,2 @@
+{{#if targets.length}}<ol class="bptu-duel">{{#each targets}}<li data-outcome="{{outcome}}"><img src="{{img}}" alt=""><span><strong>{{name}}</strong><small>{{../difficultyLabel}} {{difficulty}}</small></span>{{#if outcomeLabel}}<b class="bptu-outcome">{{outcomeLabel}}</b>{{/if}}</li>{{/each}}</ol>{{/if}}
+{{#each roll.warnings}}<p class="bptu-card__warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{this}}</p>{{/each}}

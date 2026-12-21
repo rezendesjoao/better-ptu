@@ -1,0 +1,209 @@
+/* Superfícies, textos, botões e campos vêm das variáveis do próprio Foundry; daqui saem só as cores de Pokémon. */
+:root {
+  --bptu-hp-high: #43b068;
+  --bptu-hp-mid: #dba62f;
+  --bptu-hp-low: #d0453a;
+  --bptu-exp: #4a92d8;
+  --bptu-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+.better-ptu,
+.bptu-scope {
+  --bptu-text: var(--color-text-primary);
+  --bptu-strong: var(--color-text-emphatic);
+  --bptu-muted: var(--color-text-subtle);
+  --bptu-accent: var(--color-warm-2);
+  --bptu-line: color-mix(in srgb, var(--color-text-subtle) 38%, transparent);
+  --bptu-fill: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  --bptu-hover: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+[data-type] { --type: #9099a1; --type-deep: #59616a; }
+[data-type="fire"] { --type: #ff9c54; --type-deep: #b5481c; }
+[data-type="water"] { --type: #4d90d5; --type-deep: #265a9c; }
+[data-type="electric"] { --type: #f3d23b; --type-deep: #8f6a06; }
+[data-type="grass"] { --type: #63bb5b; --type-deep: #2b7338; }
+[data-type="ice"] { --type: #74cec0; --type-deep: #27737a; }
+[data-type="fighting"] { --type: #ce4069; --type-deep: #92214a; }
+[data-type="poison"] { --type: #ab6ac8; --type-deep: #6e3790; }
+[data-type="ground"] { --type: #d97746; --type-deep: #8f4320; }
+[data-type="flying"] { --type: #8fa8dd; --type-deep: #475da3; }
+[data-type="psychic"] { --type: #f97176; --type-deep: #ad3157; }
+[data-type="bug"] { --type: #90c12c; --type-deep: #56740f; }
+[data-type="rock"] { --type: #c7b78b; --type-deep: #756539; }
+[data-type="ghost"] { --type: #5269ac; --type-deep: #394687; }
+[data-type="dragon"] { --type: #0a6dc4; --type-deep: #0d4f93; }
+[data-type="dark"] { --type: #5a5366; --type-deep: #443e4e; }
+[data-type="steel"] { --type: #5a8ea1; --type-deep: #356473; }
+[data-type="fairy"] { --type: #ec8fe6; --type-deep: #a1489a; }
+[data-type="nuclear"] { --type: #6fdc3c; --type-deep: #2c7a20; }
+[data-type="shadow"] { --type: #6b4f9e; --type-deep: #4a3376; }
+
+[data-type-b] { --type-b: #9099a1; }
+[data-type-b="fire"] { --type-b: #ff9c54; }
+[data-type-b="water"] { --type-b: #4d90d5; }
+[data-type-b="electric"] { --type-b: #f3d23b; }
+[data-type-b="grass"] { --type-b: #63bb5b; }
+[data-type-b="ice"] { --type-b: #74cec0; }
+[data-type-b="fighting"] { --type-b: #ce4069; }
+[data-type-b="poison"] { --type-b: #ab6ac8; }
+[data-type-b="ground"] { --type-b: #d97746; }
+[data-type-b="flying"] { --type-b: #8fa8dd; }
+[data-type-b="psychic"] { --type-b: #f97176; }
+[data-type-b="bug"] { --type-b: #90c12c; }
+[data-type-b="rock"] { --type-b: #c7b78b; }
+[data-type-b="ghost"] { --type-b: #5269ac; }
+[data-type-b="dragon"] { --type-b: #0a6dc4; }
+[data-type-b="dark"] { --type-b: #5a5366; }
+[data-type-b="steel"] { --type-b: #5a8ea1; }
+[data-type-b="fairy"] { --type-b: #ec8fe6; }
+
+:where(.better-ptu, .bptu-scope) {
+  & :where(ul, ol, dl, menu) { margin: 0; padding: 0; list-style: none; }
+  & :where(h3, h4, p, dd, table) { margin: 0; }
+  & :where(img) { border: 0; }
+  & :where(button.plain) { --button-size: auto; justify-content: flex-start; padding: 0; color: inherit; font-size: inherit; }
+}
+
+.bptu-muted { color: var(--bptu-muted); font-size: var(--font-size-13); }
+.bptu-empty { padding: 6px 2px; color: var(--bptu-muted); font-style: italic; }
+
+/* Etiqueta de tipo: o ícone do PTR e a cor do tipo só na borda e num fundo leve. */
+.bptu-type {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 22px;
+  padding-inline: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--type) 60%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--type) 20%, transparent);
+  color: var(--bptu-strong);
+  font-size: var(--font-size-12);
+
+  & img { width: 16px; height: 16px; border-radius: 50%; }
+}
+
+.bptu-types { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.bptu-gender[data-gender="male"] { color: color-mix(in srgb, #4d9be6 72%, var(--color-text-primary)); }
+.bptu-gender[data-gender="female"] { color: color-mix(in srgb, #e8639a 72%, var(--color-text-primary)); }
+.bptu-shiny { color: var(--color-warm-1); }
+.bptu-level { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.bptu-hp,
+.bptu-exp__track {
+  position: relative;
+  height: 9px;
+  overflow: hidden;
+  border: 1px solid var(--bptu-line);
+  border-radius: 3px;
+  background: rgb(0 0 0 / 45%);
+
+  --hp: var(--bptu-hp-high);
+  &[data-tier="mid"] { --hp: var(--bptu-hp-mid); }
+  &:is([data-tier="low"], [data-tier="empty"]) { --hp: var(--bptu-hp-low); }
+}
+
+.bptu-hp__fill { position: absolute; inset: 0 auto 0 0; background: var(--hp); }
+.bptu-hp__lost { position: absolute; inset: 0 0 0 auto; background: repeating-linear-gradient(135deg, rgb(208 69 58 / 60%) 0 3px, transparent 3px 6px); }
+.bptu-exp__track { height: 6px; }
+.bptu-exp__track span { display: block; height: 100%; background: var(--bptu-exp); }
+
+.bptu-pips { display: inline-flex; gap: 4px; }
+
+:is(.better-ptu, .bptu-scope) .bptu-pip {
+  width: 10px;
+  height: 10px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--bptu-muted);
+  border-radius: 50%;
+  background: none;
+
+  &.is-on { border-color: var(--pip, var(--bptu-accent)); background: var(--pip, var(--bptu-accent)); }
+  &:hover { border-color: var(--bptu-strong); }
+}
+
+.bptu-pip--injury { --pip: var(--bptu-hp-low); }
+
+/* Botão sem moldura para ações secundárias, com o realce de texto das abas do Foundry. */
+:is(.better-ptu, .bptu-scope) .bptu-link {
+  --button-background-color: transparent;
+  --button-border-color: transparent;
+  --button-hover-background-color: transparent;
+  --button-hover-border-color: transparent;
+  --button-hover-text-color: var(--color-text-emphatic);
+  --button-text-color: var(--color-text-subtle);
+  --button-size: 24px;
+  width: auto;
+  padding: 0 6px;
+  font-size: var(--font-size-13);
+
+  &:hover { text-shadow: 0 0 10px var(--color-shadow-primary); }
+}
+
+:is(.better-ptu, .bptu-scope) .bptu-button { --button-size: 28px; width: auto; padding-inline: 12px; white-space: nowrap; }
+
+.bptu-tag { padding: 0 6px; border: 1px solid var(--bptu-line); border-radius: 3px; color: var(--bptu-muted); font-size: var(--font-size-11); line-height: 17px; white-space: nowrap; }
+.bptu-tag--class { border-color: var(--color-warm-1); color: var(--color-warm-1); }
+
+.bptu-effect {
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--bptu-fill);
+  font-size: var(--font-size-12);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 17px;
+  white-space: nowrap;
+
+  &:is([data-tier="super"], [data-tier="ultra"]) { background: #2c7d45; color: #fff; }
+  &[data-tier="resisted"] { background: #9a5a1c; color: #fff; }
+  &[data-tier="immune"] { background: #55525c; color: #fff; }
+}
+
+.bptu-usage {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--bptu-muted);
+  font-size: var(--font-size-12);
+  white-space: nowrap;
+
+  &.is-cooling { color: var(--color-warm-1); }
+}
+
+.bptu-usage__pips {
+  display: inline-flex;
+  gap: 2px;
+
+  & i { width: 7px; height: 7px; border: 1px solid currentcolor; border-radius: 50%; }
+  & i.is-on { background: currentcolor; }
+}
+
+.bptu-costs { display: inline-flex; gap: 2px; }
+.bptu-cost { display: inline-block; width: 16px; height: 16px; background: var(--bptu-muted); mask: var(--icon) center / contain no-repeat; }
+
+.bptu-origins {
+  min-width: 170px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-13);
+
+  & li { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
+  & b { font-variant-numeric: tabular-nums; }
+}
+
+.bptu-stepper {
+  display: inline-flex;
+  align-items: center;
+
+  & button { --button-size: 20px; width: 20px; padding: 0; border: 0; background: none; color: var(--bptu-muted); font-size: 10px; }
+  & button:hover { background: none; color: var(--bptu-strong); }
+  & :is(input, output) { width: 28px; height: 22px; padding: 0; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .better-ptu *, .bptu-scope * { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

@@ -1,0 +1,14 @@
+<li class="bptu-move draggable {{#if isCooling}}is-cooling{{/if}} {{#unless isEnabled}}is-disabled{{/unless}}" data-type="{{type.id}}" data-item-id="{{key}}">
+  <div class="bptu-row">
+    <button type="button" class="plain bptu-use" data-action="useItem" data-tooltip="{{#if isRollable}}{{localize 'BPTU.Move.use' name=name}}{{else}}{{localize 'BPTU.Move.show' name=name}}{{/if}}"><img src="{{type.icon}}" alt="{{type.label}}"><i class="fa-solid {{#if isRollable}}fa-dice-d20{{else}}fa-comment{{/if}}" inert></i></button>
+    <button type="button" class="plain bptu-row__name" data-action="toggleItem">
+      <strong>{{name}}{{#if learnedFrom}}<i class="fa-solid {{learnedFrom.icon}}" data-tooltip="{{learnedFrom.label}}"></i>{{/if}}</strong>
+      <small><img src="{{category.icon}}" alt=""> {{category.label}}{{#each range}} · {{this}}{{/each}}{{#each keywords}} · {{this}}{{/each}}</small>
+    </button>
+    <span class="bptu-number" {{#if damage}}data-tooltip="{{localize 'BPTU.Move.damageTip' formula=damage.formula}}"{{/if}}>{{#if damage}}<b>{{damage.formula}}</b><small>{{localize "BPTU.Move.db"}} {{damage.db}}{{#if damage.isStab}} · STAB{{/if}}</small>{{else if effectiveness}}{{else}}<small>—</small>{{/if}}</span>
+    <span class="bptu-number" data-tooltip="{{localize 'BPTU.Move.acTip'}}">{{#if accuracy}}<b>{{accuracy}}</b><small>{{localize "BPTU.Move.ac"}}</small>{{/if}}</span>
+    <span class="bptu-row__usage">{{> "bptu.usage"}}{{#if effectiveness}}<span class="bptu-effect" data-tier="{{effectiveness.tier}}">{{effectiveness.label}}</span>{{else}}<span class="bptu-costs">{{> "bptu.costs"}}</span>{{/if}}</span>
+    {{> "bptu.tools"}}
+  </div>
+  <div class="bptu-row__effect" data-effect></div>
+</li>

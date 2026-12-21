@@ -1,0 +1,5 @@
+<section class="bptu-card bptu-card--result" data-kind="{{kind}}">
+  <div class="bptu-result__line">{{#if amount}}<strong>{{amount}}</strong>{{/if}}<span>{{text}}{{#if isDown}} · <b>{{localize "BPTU.Chat.down"}}</b>{{/if}}</span><span class="bptu-result__tools"></span></div>
+  {{#if health}}<div class="bptu-result__bar"><div class="bptu-hp" data-tier="{{health.tier}}"><span class="bptu-hp__fill" style="width: {{health.bar}}%"></span></div><span>{{health.value}}/{{health.max}}</span></div>{{/if}}
+  <ul class="bptu-result__notes"></ul>
+</section>

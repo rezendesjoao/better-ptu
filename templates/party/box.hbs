@@ -1,0 +1,18 @@
+<section class="bptu-pc__box" style="--folder: {{box.color}}">
+  <nav class="tabs" aria-label="{{localize 'BPTU.Party.boxes'}}">
+    {{#each boxes}}<a class="{{#if isCurrent}}active{{/if}}" style="--folder: {{color}}" data-tab="{{id}}" data-area="{{area}}" data-box-id="{{id}}" data-action="showBox" data-index="{{index}}"><i class="fa-solid {{#if (eq area 'loose')}}fa-circle-question{{else}}fa-box-archive{{/if}}" inert></i><span>{{name}}</span><small>{{count}}</small></a>{{/each}}
+    {{#if isEditable}}<button type="button" class="bptu-link" data-action="createBox"><i class="fa-solid fa-plus" inert></i> {{localize "BPTU.Party.newBox"}}</button>{{/if}}
+  </nav>
+  <ol class="bptu-pc__grid" data-area="{{box.area}}" data-box-id="{{box.id}}">
+    {{#each box.cells}}
+    <li class="bptu-slot" data-slot="{{slot}}">{{#with mon}}<article class="bptu-mon bptu-mon--box {{#if isSelected}}is-selected{{/if}} {{#if health.fainted}}is-fainted{{/if}}" data-actor-id="{{id}}" data-action="select" data-tooltip="{{name}} · {{localize 'BPTU.Level.short'}} {{level}}"><img class="bptu-mon__sprite" src="{{img}}" alt="{{name}}" draggable="false">{{#if isShiny}}<i class="fa-solid fa-sparkles bptu-shiny"></i>{{/if}}<small>{{level}}</small></article>{{/with}}</li>
+    {{/each}}
+  </ol>
+  {{#if canEditBox}}
+  <footer>
+    {{#if box.isCustom}}<label>{{localize "BPTU.Party.boxLabel"}} <input type="text" name="boxName" value="{{box.name}}" maxlength="24"></label>{{/if}}
+    <label>{{localize "BPTU.Party.boxColor"}} <input type="color" name="boxColor" value="{{box.color}}"></label>
+    {{#if box.isCustom}}<button type="button" class="bptu-link" data-action="deleteBox"><i class="fa-solid fa-trash" inert></i> {{localize "BPTU.Party.deleteBox"}}</button>{{/if}}
+  </footer>
+  {{/if}}
+</section>

@@ -1,0 +1,16 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="skills">
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Skill.title"}}</h3><span class="bptu-muted">{{localize "BPTU.Skill.hint"}}</span></header>
+    <ul class="bptu-skills">{{#each skills}}{{> "bptu.skill"}}{{/each}}</ul>
+  </div>
+  <div class="bptu-section">
+    {{> "bptu.section" title=(localize "ITEM.TypeCapabilityPlural") create="capability" browse="capabilities"}}
+    <ul class="bptu-facts">{{#each capabilities}}<li data-tooltip="{{label}}"><i class="fa-solid {{icon}}" inert></i><span>{{label}}</span><strong>{{value}}</strong></li>{{/each}}{{#each naturewalk}}<li><i class="fa-solid fa-tree" inert></i><span>{{localize "BPTU.Capability.naturewalk"}}</span><strong>{{this}}</strong></li>{{/each}}</ul>
+    <ol class="bptu-rows">{{#each capabilityItems}}{{> "bptu.item"}}{{/each}}</ol>
+  </div>
+  <div class="bptu-section">
+    {{> "bptu.section" title=(localize "ITEM.TypePokeedgePlural") create="pokeedge" browse="pokeEdges"}}
+    <p class="bptu-inline-field">{{localize "PTU.TutorPoints"}} <input type="text" inputmode="numeric" name="system.tp.value" value="{{tutor.value}}" data-dtype="Number"> / {{tutor.max}}</p>
+    {{#if edges.length}}<ol class="bptu-rows">{{#each edges}}{{> "bptu.item"}}{{/each}}</ol>{{else}}<p class="bptu-empty">{{localize "BPTU.Empty.pokeedge"}}</p>{{/if}}
+  </div>
+</section>

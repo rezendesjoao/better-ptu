@@ -1,0 +1,8 @@
+<section class="bptu-card bptu-card--heal">
+  <header><i class="fa-solid fa-heart-pulse" inert></i><strong>{{localize "BPTU.Heal.title"}}</strong></header>
+  <ul>
+    {{#each report}}
+    <li><img src="{{img}}" alt=""><div><strong>{{name}}</strong><div class="bptu-hp" data-tier="{{after.tier}}"><span class="bptu-hp__fill" style="width: {{after.bar}}%"></span>{{#if after.lost}}<span class="bptu-hp__lost" style="width: {{after.lost}}%"></span>{{/if}}</div><small>{{before.value}} → {{after.value}}/{{after.max}}{{#if injuries}} · {{localize "BPTU.Heal.injuries" count=injuries}}{{/if}}</small></div></li>
+    {{/each}}
+  </ul>
+</section>

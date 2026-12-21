@@ -1,0 +1,18 @@
+<section class="bptu-card bptu-card--damage" data-type="{{move.type.id}}">
+  {{> "bptu.card-head" title=move.name icon=move.type.icon}}
+  {{#if critical}}<p class="bptu-card__critical"><i class="fa-solid fa-star" inert></i> {{localize "BPTU.Chat.critical"}} <strong data-tooltip-html="{{critical.details}}">{{critical.total}}</strong></p>{{/if}}
+  {{#if targets.length}}
+  <ol class="bptu-hits">
+    {{#each targets}}
+    <li data-outcome="{{outcome}}" class="{{#unless isHit}}is-missed{{/unless}}">
+      <img src="{{img}}" alt="">
+      <span><strong>{{name}}</strong>{{#if matchup}}<em class="bptu-effect" data-tier="{{matchup.tier}}" data-tooltip="{{matchup.label}}">{{matchup.times}}</em>{{/if}}{{#if expected}}<small data-tooltip="{{localize 'BPTU.Chat.expectedTip'}}">{{expected}}</small>{{/if}}</span>
+      {{#if canEdit}}<span class="bptu-hits__outcome">{{#each choices}}<button type="button" class="{{#if isCurrent}}is-current{{/if}}" data-outcome="{{outcome}}" data-token-id="{{../tokenId}}" data-tooltip="{{label}}" aria-label="{{label}}"><i class="fa-solid {{#if (eq outcome 'miss')}}fa-xmark{{else if (eq outcome 'hit')}}fa-check{{else}}fa-star{{/if}}" inert></i></button>{{/each}}</span>{{/if}}
+      {{#if isApplicable}}<button type="button" class="bptu-hits__apply" data-mode="full" data-uuid="{{uuid}}" data-tooltip="{{localize 'BPTU.Chat.apply'}}" aria-label="{{localize 'BPTU.Chat.apply'}}"><i class="fa-solid fa-heart-crack" inert></i></button>{{/if}}
+    </li>
+    {{/each}}
+  </ol>
+  {{/if}}
+  {{#if isWaiting}}<p class="bptu-card__waiting">{{localize "BPTU.Chat.gmApplies"}}</p>{{/if}}
+  <footer class="bptu-card__actions">{{#if canApply}}<button type="button" class="bptu-button" data-mode="full"><i class="fa-solid fa-heart-crack" inert></i> {{applyLabel}}</button><div class="bptu-card__modes">{{#each modes}}<button type="button" data-mode="{{mode}}" data-tooltip="{{hint}}">{{label}}</button>{{/each}}</div>{{/if}}</footer>
+</section>

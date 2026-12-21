@@ -1,0 +1,52 @@
+<section class="bptu-panel__frame" {{#if theme}}style="{{theme}}"{{/if}}>
+  <header>
+    <i class="fa-solid fa-grip-dots-vertical bptu-panel__grip" data-tooltip="{{localize 'BPTU.Panel.move'}}"></i>
+    {{#each partners}}<button type="button" class="bptu-slot bptu-partner {{#if isActive}}is-active{{/if}} {{#if isOnField}}is-on-field{{/if}} {{#if isTrainer}}is-trainer{{/if}} {{#if health.fainted}}is-fainted{{/if}}" draggable="true" data-action="partner" data-actor-id="{{id}}" data-tooltip-html="<strong>{{name}}</strong> {{health.value}}/{{health.max}}<br>{{hint}}"><img src="{{img}}" alt="{{name}}" draggable="false"><span class="bptu-mini-hp" data-tier="{{health.tier}}"><i style="width: {{health.percent}}%"></i></span></button>{{/each}}
+    {{#if hasTrainer}}<button type="button" class="inline-control icon fa-solid fa-computer-classic" data-action="openParty" data-tooltip="{{localize 'BPTU.Party.open'}}" aria-label="{{localize 'BPTU.Party.open'}}"></button>{{/if}}
+    <span class="bptu-panel__right">
+      {{#if isTurn}}<button type="button" class="bptu-button" data-action="endTurn"><i class="fa-solid fa-forward-step" inert></i> {{localize "BPTU.Panel.endTurn"}}</button>{{/if}}
+      <button type="button" class="inline-control icon fa-solid fa-tablet-screen-button" data-action="dex" data-tooltip="{{localize 'BPTU.Panel.dex'}}" aria-label="{{localize 'BPTU.Panel.dex'}}"></button>
+      <button type="button" class="inline-control icon fa-solid {{#if isMinimized}}fa-chevron-up{{else}}fa-chevron-down{{/if}}" data-action="minimize" data-tooltip="{{#if isMinimized}}{{localize 'BPTU.Panel.expand'}}{{else}}{{localize 'BPTU.Panel.collapse'}}{{/if}}" aria-label="{{localize 'BPTU.Panel.collapse'}}"></button>
+    </span>
+  </header>
+  <div class="bptu-panel__main">
+    <div class="bptu-panel__who">
+      <button type="button" class="plain bptu-portrait {{#unless view.isPokemon}}bptu-portrait--trainer{{/unless}} {{#if view.health.fainted}}is-fainted{{/if}}" data-action="openSheet" data-tooltip="{{localize 'BPTU.Party.sheet'}}"><img src="{{view.img}}" alt="" inert></button>
+      {{#if canRecall}}<button type="button" class="bptu-mon__field bptu-panel__recall" data-action="recall" data-tooltip="{{localize 'BPTU.Party.recall'}}" aria-label="{{localize 'BPTU.Party.recall'}}"><img src="{{view.ball}}" alt="" inert></button>{{/if}}
+      <div class="bptu-mon__top"><strong>{{view.name}}</strong>{{> "bptu.gender"}}<span class="bptu-level">{{localize "BPTU.Level.short"}} {{view.level}}</span></div>
+      <div class="bptu-hp" data-tier="{{view.health.tier}}"><span class="bptu-hp__fill" style="width: {{view.health.bar}}%"></span>{{#if view.health.lost}}<span class="bptu-hp__lost" style="width: {{view.health.lost}}%"></span>{{/if}}</div>
+      <div class="bptu-panel__numbers">
+        <label data-tooltip="{{localize 'BPTU.Health.edit'}}"><input type="text" inputmode="numeric" name="health" value="{{view.health.value}}" data-max="{{view.health.max}}" aria-label="{{localize 'BPTU.Health.current'}}"> / {{view.health.max}}</label>
+        {{#if view.health.temp}}<span data-tooltip="{{localize 'BPTU.Health.temp'}}"><i class="fa-solid fa-shield-plus" inert></i> {{view.health.temp}}</span>{{/if}}
+        {{#if view.health.injuries}}<span data-tooltip="{{localize 'BPTU.Health.injuriesTip' count=view.health.injuries}}"><i class="fa-solid fa-bandage" inert></i> {{view.health.injuries}}</span>{{/if}}
+        {{#if view.ap}}<span data-tooltip="{{localize 'BPTU.Trainer.ap'}}">{{localize "BPTU.Trainer.apShort"}} {{view.ap.value}}/{{view.ap.max}}</span>{{/if}}
+      </div>
+      <ul class="bptu-panel__facts">{{#each movement}}<li data-tooltip="{{label}}"><i class="fa-solid {{icon}}" inert></i> {{value}}</li>{{/each}}</ul>
+      <ul class="bptu-panel__facts">{{#each evasions}}<li data-tooltip="{{label}}"><i class="fa-solid {{#if (eq key 'physical')}}fa-shield{{else if (eq key 'special')}}fa-shield-halved{{else}}fa-wind{{/if}}" inert></i> {{value}}</li>{{/each}}</ul>
+      {{#if view.conditions.length}}<div class="bptu-panel__status">{{#each view.conditions}}<img src="{{img}}" alt="{{name}}" data-tooltip="{{name}}">{{/each}}</div>{{/if}}
+    </div>
+    <div class="bptu-panel__deck">
+      <nav class="tabs">{{#each tabs}}<a class="{{#if isActive}}active{{/if}}" data-action="showTab" data-tab="{{id}}" data-panel-tab="{{id}}">{{label}}</a>{{/each}}</nav>
+      {{#if target}}
+      <div class="bptu-panel__target"><i class="fa-solid fa-crosshairs" inert></i><img src="{{target.img}}" alt=""><strong>{{target.name}}</strong>{{#each target.types}}<img class="bptu-panel__type" src="{{icon}}" alt="{{label}}" data-tooltip="{{label}}">{{/each}}{{#if target.canSeeHealth}}<div class="bptu-hp" data-tier="{{target.health.tier}}"><span class="bptu-hp__fill" style="width: {{target.health.bar}}%"></span></div>{{/if}}</div>
+      {{else if targetCount}}<div class="bptu-panel__target"><i class="fa-solid fa-crosshairs" inert></i><strong>{{localize "BPTU.Panel.targets" count=targetCount}}</strong></div>{{/if}}
+      <div class="bptu-panel__body">
+        {{#if moves}}
+        <ol class="bptu-commands">{{#each moves.main}}{{> "bptu.command"}}{{else}}<li class="bptu-empty">{{localize "BPTU.Empty.move"}}</li>{{/each}}</ol>
+        <ol class="bptu-commands bptu-commands--basic">{{#each moves.basic}}{{> "bptu.command"}}{{/each}}</ol>
+        {{/if}}
+        {{#if maneuvers}}<ol class="bptu-chips">{{#each maneuvers}}<li><button type="button" class="plain bptu-chip {{#if isCooling}}is-cooling{{/if}}" data-action="use" data-item-id="{{key}}"><i class="fa-solid {{icon}}" inert></i><span>{{name}}</span>{{#if accuracy}}<small>AC {{accuracy}}</small>{{/if}}<span class="bptu-costs">{{> "bptu.costs"}}</span></button></li>{{/each}}</ol>{{/if}}
+        {{#if bag}}
+        {{#if bag.balls.length}}<ol class="bptu-chips">{{#each bag.balls}}<li><button type="button" class="plain bptu-chip" data-action="use" data-item-id="{{key}}" {{#unless quantity}}disabled{{/unless}}><img src="{{img}}" alt=""><span>{{name}}</span><small>×{{quantity}}</small>{{#if chance}}<b data-tooltip="{{localize 'BPTU.Panel.chanceTip'}}">{{chance}}%</b>{{/if}}</button></li>{{/each}}</ol>{{/if}}
+        <ol class="bptu-chips">{{#each bag.items}}<li><button type="button" class="plain bptu-chip" data-action="use" data-item-id="{{key}}"><img src="{{img}}" alt=""><span>{{name}}</span>{{#if quantity}}<small>×{{quantity}}</small>{{/if}}</button></li>{{else}}{{#unless bag.balls.length}}<li class="bptu-empty">{{localize "BPTU.Panel.emptyBag"}}</li>{{/unless}}{{/each}}</ol>
+        {{/if}}
+        {{#if talents}}<ol class="bptu-chips">{{#each talents}}<li><button type="button" class="plain bptu-chip {{#if isCooling}}is-cooling{{/if}}" data-action="use" data-item-id="{{key}}"><img src="{{img}}" alt=""><span>{{name}}</span>{{> "bptu.usage"}}</button></li>{{else}}<li class="bptu-empty">{{localize "BPTU.Panel.emptyTalents"}}</li>{{/each}}</ol>{{/if}}
+        {{#if skills}}<ul class="bptu-skills">{{#each skills}}<li class="bptu-skill" data-rank="{{rank}}"><button type="button" class="plain" data-action="skill" data-skill="{{key}}" data-tooltip="{{rankLabel}}"><i class="fa-solid {{icon}}" inert></i><span>{{label}}</span><strong>{{formula}}</strong></button></li>{{/each}}</ul>{{/if}}
+        {{#if stages}}
+        <ul class="bptu-stages">{{#each stages.stats}}<li><i class="fa-solid {{icon}}" inert></i><span>{{label}}</span><span class="bptu-stepper bptu-stepper--stage" data-stage="{{#if (gt stage 0)}}up{{else if (lt stage 0)}}down{{else}}none{{/if}}"><button type="button" data-action="stage" data-stat="{{key}}" data-delta="-1" aria-label="{{localize 'BPTU.Stat.stageDown' name=label}}"><i class="fa-solid fa-minus" inert></i></button><output>{{stageText}}</output><button type="button" data-action="stage" data-stat="{{key}}" data-delta="1" aria-label="{{localize 'BPTU.Stat.stageUp' name=label}}"><i class="fa-solid fa-plus" inert></i></button></span></li>{{/each}}<li><button type="button" class="bptu-link" data-action="save"><i class="fa-solid fa-dice-d20" inert></i> {{localize "BPTU.Combat.save"}}</button></li></ul>
+        <ul class="bptu-panel__conditions">{{#each stages.conditions}}<li><button type="button" class="plain {{#if isActive}}is-active{{/if}}" data-action="condition" data-slug="{{slug}}" data-tooltip="{{name}}" aria-label="{{name}}"><img src="{{img}}" alt="" inert></button></li>{{/each}}</ul>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>

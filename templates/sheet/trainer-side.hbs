@@ -1,0 +1,23 @@
+<aside class="bptu-side bptu-side--trainer" style="{{theme.style}}">
+  <button type="button" class="plain bptu-portrait bptu-portrait--trainer {{#if view.health.fainted}}is-fainted{{/if}}" data-action="editPortrait" data-tooltip="{{localize 'BPTU.Action.portrait'}}"><img src="{{view.img}}" alt="{{view.name}}"></button>
+  <div class="bptu-side__names">
+    <input class="bptu-name" type="text" name="name" value="{{source.name}}" aria-label="{{localize 'BPTU.Name'}}">
+    <div class="bptu-side__line"><img class="bptu-side__ball" src="{{theme.image}}" alt=""><span class="bptu-level">{{localize "BPTU.Level.short"}} <strong>{{view.level}}</strong></span><button type="button" class="bptu-link" data-action="levelUp"><i class="fa-solid fa-arrow-up" inert></i> {{localize "BPTU.Action.levelUp"}}</button></div>
+    <span class="bptu-muted">{{localize "BPTU.Trainer.control" min=system.level.minControlLevel max=system.level.maxControlLevel}}</span>
+  </div>
+  {{> "bptu.health"}}
+  <section class="bptu-resources">
+    <div class="bptu-ap" data-path="system.ap.value" data-origins="system.maxAp"><span data-tooltip="{{localize 'BPTU.Trainer.ap'}}">{{localize "BPTU.Trainer.apShort"}}</span><span class="bptu-pips">{{#each ap.pips}}<button type="button" class="bptu-pip bptu-pip--ap {{#if on}}is-on{{/if}}" data-action="setPips" data-value="{{value}}" aria-label="{{value}}"></button>{{/each}}</span></div>
+    <label class="bptu-money" data-tooltip="{{localize 'BPTU.Trainer.moneyTip'}}">₽ <input type="text" inputmode="numeric" name="system.money" value="{{system.money}}" data-delta aria-label="{{localize 'PTU.Money'}}"></label>
+  </section>
+  {{> "bptu.conditions"}}
+  {{#if system.level.xpPool}}<button type="button" class="bptu-button" data-action="openExperiencePool"><i class="fa-solid fa-star" inert></i> {{localize "BPTU.Trainer.pool" count=system.level.xpPool}}</button>{{/if}}
+  <div class="bptu-team">
+    {{#each party}}{{#if this}}<button type="button" class="bptu-slot draggable {{#if health.fainted}}is-fainted{{/if}} {{#if isOnField}}is-on-field{{/if}}" data-action="openActor" data-actor-id="{{id}}" data-tooltip="{{name}} · {{localize 'BPTU.Level.short'}} {{level}} · {{health.value}}/{{health.max}}"><img src="{{img}}" alt="{{name}}" draggable="false"><span class="bptu-mini-hp" data-tier="{{health.tier}}"><i style="width: {{health.percent}}%"></i></span></button>{{else}}<span class="bptu-slot" aria-hidden="true"></span>{{/if}}{{/each}}
+  </div>
+  <footer class="bptu-side__foot">
+    <button type="button" data-action="openParty"><i class="fa-solid fa-computer-classic" inert></i> {{localize "BPTU.Party.open"}}</button>
+    <button type="button" data-action="openDex"><i class="fa-solid fa-tablet-screen-button" inert></i> {{localize "BPTU.Action.dexShort"}}</button>
+    <button type="button" class="bptu-side__heal icon fa-solid fa-heart-pulse" data-action="heal" data-tooltip="{{localize 'BPTU.Action.heal'}}" aria-label="{{localize 'BPTU.Action.heal'}}"></button>
+  </footer>
+</aside>

@@ -1,0 +1,27 @@
+<section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="features">
+  <div class="bptu-toolbar">
+    <search><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" data-filter placeholder="{{localize 'BPTU.Feature.search'}}"></search>
+    <span class="bptu-slots" data-state="{{featureSlots.state}}" data-tooltip="{{localize 'BPTU.Feature.slotsTip'}}">Features <strong>{{featureSlots.total}}/{{featureSlots.max}}</strong></span>
+    <span class="bptu-slots" data-state="{{edgeSlots.state}}" data-tooltip="{{localize 'BPTU.Feature.slotsTip'}}">Edges <strong>{{edgeSlots.total}}/{{edgeSlots.max}}</strong></span>
+  </div>
+  {{#each classes}}
+  <div class="bptu-section">
+    <header class="bptu-section__head"><h3><i class="fa-solid fa-crown" inert></i> {{name}}</h3></header>
+    <ol class="bptu-rows">{{#each items}}{{> "bptu.item"}}{{/each}}</ol>
+  </div>
+  {{/each}}
+  <div class="bptu-section">
+    {{> "bptu.section" title="Features" create="feat" browse="feats"}}
+    {{#if features.length}}<ol class="bptu-rows">{{#each features}}{{> "bptu.item"}}{{/each}}</ol>{{else}}<p class="bptu-empty">{{localize "BPTU.Empty.feat"}}</p>{{/if}}
+  </div>
+  <div class="bptu-section">
+    {{> "bptu.section" title="Edges" create="edge" browse="edges"}}
+    {{#if edges.length}}<ol class="bptu-rows">{{#each edges}}{{> "bptu.item"}}{{/each}}</ol>{{else}}<p class="bptu-empty">{{localize "BPTU.Empty.edge"}}</p>{{/if}}
+  </div>
+  {{#if abilities.length}}
+  <div class="bptu-section">
+    {{> "bptu.section" title=(localize "ITEM.TypeAbilityPlural") create="ability" browse="abilities"}}
+    <ol class="bptu-rows">{{#each abilities}}{{> "bptu.item"}}{{/each}}</ol>
+  </div>
+  {{/if}}
+</section>

@@ -1,0 +1,10 @@
+{{#if isGM}}
+<div class="bptu-section">
+  <header class="bptu-section__head"><h3>{{localize "BPTU.Boss.title"}}</h3><span class="bptu-muted">{{localize "BPTU.Boss.hint"}}</span></header>
+  <div class="bptu-fields">
+    <label class="bptu-check"><input type="checkbox" name="system.boss.is" {{checked system.boss.is}}> <span>{{localize "PTU.BossIs"}}</span></label>
+    <label><span>{{localize "PTU.BossTurns"}}</span><input type="number" name="system.boss.turns" value="{{system.boss.turns}}" min="1"></label>
+    <label data-tooltip="{{localize 'PTU.BossBarTooltip'}}"><span>{{localize "PTU.BossBars"}}</span><input type="number" name="system.boss.bars" value="{{system.boss.bars}}" min="0"></label>
+  </div>
+</div>
+{{/if}}
