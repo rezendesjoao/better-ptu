@@ -1,0 +1,7 @@
+<div class="bptu-toolbar">
+  <search><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" name="query" value="{{catalog.query}}" placeholder="{{localize 'BPTU.Wizard.search'}}"></search>
+  <button type="button" class="bptu-link" data-action="toggleLocked" aria-pressed="{{#if catalog.showsLocked}}true{{else}}false{{/if}}"><i class="fa-solid {{#if catalog.showsLocked}}fa-eye{{else}}fa-eye-slash{{/if}}" inert></i> {{localize (ifThen catalog.showsLocked "BPTU.Wizard.hideLocked" "BPTU.Wizard.showLocked")}}</button>
+</div>
+{{#if list.isEmpty}}<p class="bptu-empty">{{localize "BPTU.Wizard.nothing"}}</p>{{/if}}
+<ul class="bptu-entries">{{#each list.entries}}{{> "bptu.wizard-entry" action="take" canTake=(and isMet @root.hasRoom) effect=@root.catalog.effect}}{{/each}}</ul>
+{{#if list.hidden}}<p class="bptu-muted">{{localize "BPTU.Wizard.hidden" count=list.hidden}}</p>{{/if}}

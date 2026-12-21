@@ -1,0 +1,5 @@
+<section class="bptu-card bptu-card--evolution">
+  <header><i class="fa-solid {{#if evolution}}fa-sparkles{{else}}fa-angles-up{{/if}}" inert></i><strong>{{#if evolution}}{{localize "BPTU.Evolution.done" name=name form=evolution}}{{else}}{{localize "BPTU.LevelUp.reached" name=name level=level}}{{/if}}</strong></header>
+  <div class="bptu-card__forms">{{#if evolution}}<img src="{{img}}" alt="{{species}}"><i class="fa-solid fa-arrow-right" inert></i>{{/if}}<img src="{{newImg}}" alt=""></div>
+  {{#if (or learned.length forgotten.length)}}<ul>{{#each learned}}<li>{{localize "BPTU.LevelUp.learned" move=this}}</li>{{/each}}{{#each forgotten}}<li class="bptu-muted">{{localize "BPTU.LevelUp.forgot" move=this}}</li>{{/each}}</ul>{{/if}}
+</section>

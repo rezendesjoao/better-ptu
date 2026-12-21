@@ -1,0 +1,12 @@
+{{#each bonuses}}
+<section class="bptu-wizard__bonus">
+  <header class="bptu-section__head"><h3><i class="fa-solid fa-gift" inert></i> {{title}}</h3><span class="bptu-muted">{{text}}</span></header>
+  {{#if options}}<div class="bptu-wizard__filters">{{#each options}}<button type="button" class="bptu-choice {{#if isCurrent}}is-picked{{/if}}" data-action="bonusOption" data-bonus="{{bonus}}" data-option="{{id}}" {{#if isDisabled}}disabled{{/if}}>{{label}}</button>{{/each}}</div>{{/if}}
+  <ul class="bptu-entries">{{#each entries}}{{> "bptu.wizard-entry" action="claim" canTake=isMet effect=@root.catalog.effect}}{{/each}}</ul>
+</section>
+{{/each}}
+<header class="bptu-section__head"><h3>{{localize "BPTU.Wizard.mine"}}</h3><span class="bptu-muted">{{slots.total}}/{{slots.max}}</span></header>
+{{#if owned.length}}{{> "bptu.wizard-owned"}}{{/if}}
+<header class="bptu-section__head"><h3>{{localize "BPTU.Wizard.available"}}</h3></header>
+<div class="bptu-wizard__filters">{{#each filters}}<button type="button" class="bptu-choice {{#if isCurrent}}is-picked{{/if}}" data-action="filter" data-filter="{{id}}">{{label}}</button>{{/each}}</div>
+{{> "bptu.wizard-list"}}

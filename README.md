@@ -7,7 +7,9 @@ Módulo do Foundry VTT 14 para o sistema **Pokemon Tabletop Reunited** (PTR 4.5.
 - **Ficha do Pokémon:** resumo com gráfico de atributos, golpes em lista com dano já somado, perícias, amizade, efeitos e linha evolutiva.
 - **Ficha do treinador:** mochila por bolsos, equipe sempre à vista e um guia do que falta para terminar a ficha.
 - **Party Box** (`Shift+P`): equipe e caixas numa janela só. Arraste para trocar de lugar, solte numa aba para mudar de caixa e use a Pokébola para mandar para o campo ou recolher.
-- **Pokémon inicial:** o jogador escolhe por região, e o Pokémon já entra na equipe com golpes e atributos.
+- **Assistente de ficha:** o jogador monta o treinador em oito passos, do perfil ao Pokémon inicial e às compras, com as regras já conferidas. A mesma janela guia cada subida de nível.
+- **Perícias:** um quadro em que cada clique resolve um lugar do antecedente, com onze antecedentes prontos.
+- **Evolução:** a subida de nível do Pokémon vem preenchida com pontos, golpes, habilidades e a nova forma. É conferir e confirmar.
 - **Painel de batalha:** golpes, manobras, mochila, talentos, perícias e estágios no canto direito, com a efetividade contra o alvo e, para o Mestre, a chance de captura.
 - **Chat:** cartões para ataque, dano, captura, itens, perícias e iniciativa. O dano mostra quanto cada alvo deve levar antes de aplicar.
 - **Combate:** vida e tipos de cada participante no rastreador do Foundry.

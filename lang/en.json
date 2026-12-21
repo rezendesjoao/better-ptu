@@ -266,8 +266,16 @@
       "cute": "Cute"
     },
     "Evolution": {
-      "title": "Evolution line",
-      "level": "Level {level}"
+      "title": "{name}'s evolution",
+      "level": "Level {level}",
+      "choose": "What will it evolve into?",
+      "chooseHint": "If not now, you can evolve it later from the sheet",
+      "stay": "Stay {name}",
+      "confirm": "Evolve into {name}",
+      "closeHint": "Closing leaves everything as it is.",
+      "ready": "Ready to evolve",
+      "starting": "What? {name} is evolving!",
+      "done": "{name} evolved into {form}!"
     },
     "Details": {
       "title": "Pokémon data",
@@ -392,39 +400,43 @@
     },
     "Guide": {
       "title": "To finish the sheet",
-      "hint": "Goes away when everything is ready",
-      "background": {
-        "title": "Choose the skill background",
-        "text": "One skill rises to Adept, one to Novice and three drop to Pathetic.",
-        "button": "Choose"
+      "hint": "Goes away once everything is set",
+      "choose": "Choose",
+      "skills": {
+        "title": {
+          "one": "{count} skill choice left",
+          "other": "{count} skill choices left"
+        },
+        "text": "One Skill becomes Adept, one Novice, and three drop to Pathetic."
       },
       "edges": {
         "title": {
           "one": "Choose {count} more Edge",
           "other": "Choose {count} more Edges"
         },
-        "text": "Edges are simple perks, such as improving a skill. Drag them from the browser to the sheet.",
-        "button": "See Edges"
+        "text": "Simple perks, such as raising a Skill."
       },
       "features": {
         "title": {
           "one": "Choose {count} more Feature",
           "other": "Choose {count} more Features"
         },
-        "text": "Features are the trainer's talents, and classes come in here. One Training Feature is free.",
-        "button": "See Features"
+        "text": "Your Trainer's talents. Classes are picked here."
       },
       "stats": {
         "title": {
           "one": "Spend {count} stat point",
           "other": "Spend {count} stat points"
         },
-        "text": "Use the + buttons in the table below. At level 1, no more than 5 in each."
+        "text": "Your Trainer's HP, attack, defense and speed."
       },
       "starter": {
-        "title": "Choose the starter Pokémon",
-        "text": "It joins your party right away, with moves and stats.",
-        "button": "Choose a starter"
+        "title": {
+          "one": "Choose the starter Pokémon",
+          "other": "Choose the starter Pokémon"
+        },
+        "text": "It joins the party with moves and stats ready.",
+        "button": "Choose starter"
       }
     },
     "Setting": {
@@ -453,13 +465,31 @@
         "hint": "Applies the Foundry theme to roll windows, item sheets, training and the compendium browser."
       },
       "fieldAnimations": {
-        "name": "Poké Ball animations",
+        "name": "Ball and evolution animations",
         "hint": "Shows the Poké Ball on the map when sending out, returning and capturing a Pokémon."
+      },
+      "guidedEvolution": {
+        "name": "Guided level-up and evolution",
+        "hint": "Replaces PTR's level-up window with a filled-in one: points, moves, abilities and evolution, ready to confirm in one click."
+      },
+      "offerCreation": {
+        "name": "Invite players without a sheet",
+        "hint": "Players without a Trainer are offered the creation assistant when they join. The GM must be connected."
+      },
+      "startingMoney": {
+        "name": "Starting money",
+        "hint": "What each new Trainer gets in the assistant."
+      },
+      "starterLevel": {
+        "name": "Starter Pokémon level",
+        "hint": "Level of the starter players pick in the assistant. The book suggests 5 or 10."
+      },
+      "guidedTrainerLevel": {
+        "name": "Open the assistant on level up",
+        "hint": "When your Trainer levels up, the window opens on what is left to choose."
       }
     },
     "Starter": {
-      "title": "Starter Pokémon",
-      "intro": "Who will be {name}'s first partner?",
       "nickname": "Nickname",
       "level": "Level",
       "choose": "Choose a Pokémon",
@@ -584,7 +614,217 @@
       "rules": "Automation"
     },
     "LevelUp": {
-      "title": "{name}: level {levels}"
-    }
+      "title": "{name}: level {levels}",
+      "trainer": "Level up: {name}",
+      "suggest": "Spread for me",
+      "suggestTip": "Follows how you have been spending and the species' strengths",
+      "newMoves": "New moves",
+      "knownMoves": "Known moves",
+      "learn": "Learn",
+      "learning": "Learning",
+      "forget": "Forget",
+      "forgetting": "Forgetting",
+      "full": "All six slots are full. To learn another, have it forget one.",
+      "confirm": "Confirm",
+      "closeHint": "Closing levels up without spending points or learning moves.",
+      "reached": "{name} reached level {level}!",
+      "learned": "Learned {move}",
+      "forgot": "Forgot {move}"
+    },
+    "Or": "or",
+    "RankIn": "{rank}",
+    "Wizard": {
+      "title": "Create Trainer: {name}",
+      "levelTitle": "{name}, level {level}",
+      "newTrainer": "New Trainer",
+      "create": "Create a Trainer with the assistant",
+      "resume": "Continue my sheet",
+      "open": "Open the assistant",
+      "openSkills": "Choose on the board",
+      "offerTitle": "You don't have a sheet yet",
+      "offerText": "The assistant builds your Trainer step by step, checking the rules for you, and you pick your starter Pokémon at the end.",
+      "offerYes": "Create now",
+      "offerNo": "Later",
+      "loading": "Loading classes and talents",
+      "back": "Back",
+      "next": "Next",
+      "finish": "Finish",
+      "step": {
+        "profile": "Profile",
+        "skills": "Skills",
+        "edges": "Edges",
+        "features": "Features",
+        "stats": "Stats",
+        "starter": "Starter",
+        "shop": "Shop",
+        "review": "Review"
+      },
+      "intro": {
+        "profile": "Who is your Trainer? Only the name matters now; the rest can wait.",
+        "skills": "Your background says what you grew up good and bad at. After that, each Edge can raise one Skill by a rank.",
+        "edges": "Edges are simple perks. Click one to read it. The ones that only raise a Skill live in the previous step.",
+        "features": "Start with a class: it sets your style and unlocks other Features. Click any of them to read it.",
+        "stats": "These are the Trainer's stats, not the Pokémon's. HP and defenses keep you standing when an attack comes your way.",
+        "starter": "Pick your first partner. It arrives with moves, nature and stats ready.",
+        "shop": "Spend your starting money. Balls and potions matter most, and you keep the change. The Pokédex is free.",
+        "review": "Check everything. You can go back to any step, and the sheet stays editable afterwards."
+      },
+      "portrait": "Change picture",
+      "imageLink": "Picture address",
+      "concept": "Concept and story",
+      "conceptHint": "E.g. the Ball smith's daughter, leaving home for the first time",
+      "look": "Looks",
+      "owner": "Player",
+      "noOwner": "None, stays with the GM",
+      "pick": {
+        "adept": "Click the Skill you are great at",
+        "novice": "Now, one you are good at",
+        "pathetic": "Now, the three you are bad at",
+        "edges": "Done. Use + to raise Skills with Edges if you like",
+        "done": "Skills are set"
+      },
+      "emptySlot": "Choose",
+      "clearSlot": "Click to change",
+      "edgesLeft": "Edges left: {count}",
+      "raise": {
+        "spend": "Raise one rank for 1 Edge",
+        "none": "You have no Edges left",
+        "blocked": "Skills lowered by your background can't be raised during creation",
+        "level": "Only from level {level}",
+        "undo": "Undo and get the Edge back"
+      },
+      "presets": "Ready-made backgrounds",
+      "presetsHint": "One click fills all five; adjust as you like",
+      "mine": "Chosen",
+      "available": "Available",
+      "search": "Search by name",
+      "showLocked": "Show the ones I can't take yet",
+      "hideLocked": "Hide the ones I can't take",
+      "nothing": "Nothing here meets your prerequisites. Show the locked ones to see what is missing.",
+      "hidden": "{count} more are hidden. Type a name to find them.",
+      "needs": "Needs: {text}",
+      "take": "Take",
+      "drop": "Remove",
+      "beginner": "Good first pick",
+      "skillEdges": {
+        "one": "{count} Edge spent on Skills.",
+        "other": "{count} Edges spent on Skills."
+      },
+      "seeSkills": "See Skills",
+      "filter": {
+        "classes": "Classes",
+        "mine": "From my classes",
+        "general": "General",
+        "all": "All"
+      },
+      "bonus": "Level {level} bonus",
+      "bonusKind": {
+        "feature": {
+          "one": "{count} free Feature {group}",
+          "other": "{count} free Features {group}"
+        },
+        "edge": {
+          "one": "{count} free Edge {group}",
+          "other": "{count} free Edges {group}"
+        }
+      },
+      "statLimit": "At level 1, up to {limit} in each",
+      "pointsLeft": "Points left: {count}",
+      "missing": "Still missing",
+      "best": "Best Skills",
+      "weak": "Worst Skills"
+    },
+    "Shop": {
+      "less": "Remove {name}",
+      "more": "Add {name}",
+      "balls": "Balls",
+      "medicine": "Medicine",
+      "travel": "Travel",
+      "money": "Money",
+      "total": "Cart",
+      "buy": "Buy",
+      "bag": "In the bag"
+    },
+    "Preset": {
+      "pretty": {
+        "name": "Pretty Face",
+        "text": "A smile gets you almost anything, except out of a fight."
+      },
+      "bookworm": {
+        "name": "Bookworm",
+        "text": "Has read about everything and lived little of it."
+      },
+      "hermit": {
+        "name": "Hermit",
+        "text": "Lives apart and notices what nobody else does."
+      },
+      "fitness": {
+        "name": "Athlete's Life",
+        "text": "Trains the body daily; patience is another matter."
+      },
+      "oldTimer": {
+        "name": "Old Timer",
+        "text": "Has seen it all, and the knees complain."
+      },
+      "quick": {
+        "name": "Small and Quick",
+        "text": "Gone before anyone notices."
+      },
+      "rough": {
+        "name": "Tough Customer",
+        "text": "Settles things by hand and earns nicknames for it."
+      },
+      "silver": {
+        "name": "Smooth Talker",
+        "text": "Can convince anyone, as long as no sweat is involved."
+      },
+      "street": {
+        "name": "Street Kid",
+        "text": "Learned early to get by unseen."
+      },
+      "nerd": {
+        "name": "Workshop Genius",
+        "text": "Gets machines better than people."
+      },
+      "wild": {
+        "name": "Raised in the Wild",
+        "text": "The forest was school."
+      }
+    },
+    "SkillHint": {
+      "acrobatics": "Jump, balance and slip out of grabs",
+      "athletics": "Run, swim, climb and lift",
+      "charm": "Be likeable and win over people and Pokémon",
+      "combat": "Fight with your hands or with weapons",
+      "command": "Lead and give orders that are followed",
+      "generalEd": "History, science and general knowledge",
+      "medicineEd": "Treat wounds and illness",
+      "occultEd": "Legends, spirits and strange powers",
+      "pokemonEd": "Know species, habits and types",
+      "techEd": "Use and fix machines and Balls",
+      "focus": "Keep your concentration under pressure",
+      "guile": "Lie, disguise and trick",
+      "intimidate": "Scare and demand respect",
+      "intuition": "Read people and sense intentions",
+      "perception": "Notice details, sounds and danger",
+      "stealth": "Hide and move unseen",
+      "survival": "Camp, track and find food"
+    },
+    "StatHint": {
+      "hp": "How much you take before falling",
+      "atk": "Power of your physical attacks",
+      "def": "Resists physical attacks",
+      "spatk": "Power of your special attacks",
+      "spdef": "Resists special attacks",
+      "spd": "Who acts first and who dodges"
+    },
+    "AbilityTier": {
+      "basic": "Basic Ability",
+      "advanced": "Advanced Ability",
+      "high": "High Ability"
+    },
+    "EducationSkill": "An Education Skill",
+    "CountOf": "{count} of",
+    "AtRank": "at {rank}"
   }
 }

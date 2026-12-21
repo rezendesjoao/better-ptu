@@ -1,0 +1,224 @@
+/* O Foundry só define as cores de botão em <button>, e o PTR usa <input> em algumas janelas. */
+.bptu-window:is(.generator, .drag-in) input[type="submit"],
+.bptu-tool.npc-quick-build .footer-controls input {
+  --button-background-color: var(--bptu-fill);
+  --button-border-color: var(--color-text-subtle);
+  --button-text-color: var(--color-text-secondary);
+  --button-hover-background-color: var(--bptu-hover);
+  --button-hover-text-color: var(--color-text-emphatic);
+}
+
+/* Botões que o PTR deixou com o fundo claro antigo */
+.bptu-window:is(.dialog, .generator, .drag-in, .choice-set-prompt, .ptu-settings-menu, #type-matrix, #migration-summary) :is(button, input[type="submit"]) {
+  border: 1px solid var(--button-border-color);
+  border-radius: 4px;
+  background: var(--button-background-color);
+  color: var(--button-text-color);
+
+  &:hover { background: var(--button-hover-background-color); color: var(--button-hover-text-color); }
+}
+
+/* Gerar Pokémon: um campo por linha, com o rótulo à esquerda */
+.bptu-window:is(.generator, .drag-in) {
+  & section.window-content { padding: 14px 16px; background: none; }
+  & input:not([type="checkbox"], [type="submit"]) { flex: 1; max-width: none; text-align: center; }
+  & input[type="text"]::placeholder { opacity: 1; color: var(--bptu-muted); }
+  & input[type="submit"] { flex: 1; width: 100%; max-width: none; height: var(--button-size, 32px); padding: 0; font-size: var(--font-size-14); font-weight: 400; }
+}
+
+.bptu-window.generator form {
+  & > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 8px 12px; align-items: center; }
+  & > div:first-child > div { grid-column: 2; justify-content: flex-start; margin: 0; }
+  & > div:first-child > .header-bar { grid-column: 1; padding: 0; }
+  & .header-bar { padding: 0; background: none; }
+  & .header-bar h3 { color: var(--bptu-text); font-family: var(--font-sans); font-size: var(--font-size-14); font-weight: 400; text-align: start; }
+  & > div:first-child > .flex-column { display: grid; gap: 6px; }
+  & .flex-column .header-bar > div { flex: 1; gap: 6px; max-width: none; }
+  & .flex-column .header-bar .fb-50 { flex: 1; max-width: none; margin: 0; }
+  & .tab-button { width: 100%; height: 28px; margin: 0; }
+  & .flex-column:has(#tableSelect) .tab-button[data-tab="table"],
+  & .flex-column:not(:has(#tableSelect)) .tab-button[data-tab="species"] { border-color: var(--bptu-accent); color: var(--bptu-strong); }
+  & .flex-column > div:not(.header-bar), & .flex-column > div:not(.header-bar) > div { flex: 1; max-width: none; margin: 0; }
+  & select { width: 100%; }
+  & .species { padding: 0; border-radius: 0; background: none; color: var(--bptu-muted); font-size: var(--font-size-12); text-align: start; }
+  & > div:last-child { margin-block: 14px 0; }
+}
+
+.bptu-window.drag-in form {
+  & > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 8px 12px; align-items: center; }
+  & > div:first-child > div { justify-content: flex-start; margin: 0; }
+  & > div:first-child > div:first-child { grid-column: 1 / -1; margin-block-end: 6px; border-block-end: 1px solid var(--bptu-line); }
+  & > div:first-child > div:has(> label + input) { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
+  & label { text-align: start; }
+  & h3 { margin: 0; color: var(--bptu-muted); font-family: var(--font-sans); font-size: var(--font-size-12); font-weight: 400; }
+  & h1 { margin: 0; padding: 0 0 8px; border: 0; color: var(--bptu-strong); font-size: var(--font-size-20); }
+  & > div:last-child { margin-block-start: 14px; }
+}
+
+/* Escolha de um efeito */
+.bptu-window.choice-set-prompt section.window-content {
+  min-width: 300px;
+  padding: 14px 16px;
+  background: none;
+
+  & h3 { color: var(--bptu-strong); font-family: var(--font-sans); font-size: var(--font-size-14); font-weight: 700; }
+  & h3 { margin: 0 0 10px; }
+  & .choices { display: grid; gap: 6px; width: 100%; max-width: none; }
+  & .choices :is(button, .drop-zone) { width: 100%; max-width: none; margin: 0; }
+  & .choices .drop-zone { border: 1px dashed var(--bptu-line); background: none; color: var(--bptu-muted); }
+  & .choices .drop-zone span { color: inherit; }
+  & .choices :is(button, .drop-zone).with-image img { border: 0; }
+}
+
+/* Organizar a mochila */
+.bptu-window.inventory.config {
+  & form > .element { display: none; }
+  & .window-content { padding: 12px 16px; }
+  & .swsh-header { border-block-end: 1px solid var(--bptu-line); color: var(--bptu-strong); }
+  & .item-list { margin: 0; padding: 0; }
+  & .item-list .item { border-radius: 4px; background: none; color: var(--bptu-text); }
+  & .item-list .item:hover { background: var(--bptu-hover); }
+  & .item-list h4 { margin: 0; color: inherit; font-family: var(--font-sans); font-size: var(--font-size-14); font-weight: 400; }
+}
+
+/* Ajustes e tabela de tipos */
+.bptu-window:is(.ptu-settings-menu, #type-matrix) {
+  & .window-content { padding: 14px 16px; }
+  & :is(.notes, .instructions, .hint) { color: var(--bptu-muted); }
+}
+
+.bptu-window .type-grid .type {
+  border-color: var(--bptu-line);
+  background: none;
+  color: var(--bptu-muted);
+
+  &:hover { box-shadow: inset 0 0 0 1px var(--bptu-accent); }
+  &[data-modifier="0"] { background-color: rgb(0 0 0 / 55%); color: var(--color-light-1); }
+  &[data-modifier="0.5"] { background-color: color-mix(in srgb, var(--bptu-hp-low) 32%, transparent); color: var(--bptu-strong); }
+  &[data-modifier="2"] { background-color: color-mix(in srgb, var(--bptu-hp-high) 32%, transparent); color: var(--bptu-strong); }
+  &.highlight-x { border-block-color: var(--bptu-accent); }
+  &.highlight-y { border-inline-color: var(--bptu-accent); }
+}
+
+/* Janelas atuais do PTR */
+.bptu-tool {
+  & .window-content :is(h3, h4) { margin: 0; padding: 0; border: 0; color: var(--bptu-strong); font-family: var(--font-sans); font-size: var(--font-size-14); font-weight: 700; text-align: start; }
+  & .tagify { --tags-border-color: transparent; --tags-hover-border-color: var(--bptu-line); --tags-focus-border-color: var(--bptu-accent); --tag-bg: var(--bptu-fill); --tag-hover: var(--bptu-hover); --tag-text-color: var(--bptu-text); --tag-text-color--edit: var(--bptu-text); --input-color: var(--bptu-text); --placeholder-color: var(--bptu-muted); min-height: 32px; border: 1px solid transparent; border-radius: 4px; background: var(--bptu-hover); }
+  & .tagify:is(:hover, .tagify--focus) { border-color: var(--bptu-line); }
+  & .tagify__tag > div { color: var(--bptu-text); }
+  & .tagify__tag .tagify__tag__removeBtn, & .tagify__input { color: var(--bptu-text); }
+}
+
+/* Treinador rápido */
+.bptu-tool.npc-quick-build .window-content {
+  & .header-bar { margin: 0 0 14px; padding: 0; border-bottom: 1px solid var(--bptu-line); }
+  & .header-bar .title { display: none; }
+  & .header-bar .drop-hint { margin: 0 0 4px; opacity: 1; color: var(--bptu-muted); font-size: var(--font-size-12); font-style: normal; }
+  & .header-bar nav { justify-content: flex-start; gap: 18px; }
+  & .header-bar nav a { margin-block-end: -1px; border-bottom: 2px solid transparent; color: var(--color-text-secondary); line-height: 34px; }
+  & .header-bar nav a:hover { color: var(--bptu-strong); }
+  & .header-bar nav a.current { border-color: var(--bptu-accent); color: var(--bptu-strong); text-shadow: none; }
+
+  & .warning-box { inset: auto; margin-block-end: 12px; padding: 8px 12px; border: 1px solid var(--color-level-warning); border-radius: 6px; background: none; }
+  & .warning-box .warning-title { color: var(--color-level-warning); font-size: var(--font-size-14); text-shadow: none; }
+  & .warning-box .warnings { text-align: start; }
+  & .warning-box p { margin: 4px 0 0; }
+
+  & .trainer-info { gap: 8px 24px; align-items: center; }
+  & .trainer-info .profile-img { max-height: 84px; border: 0; object-fit: contain; }
+  & .trainer-info input[type="checkbox"] { justify-self: start; }
+  & :is(.selected-features, .selected-edges) { display: grid; gap: 6px; margin-block-start: 12px; }
+  & .generation-source-row { margin: 8px 0; opacity: 1; color: var(--bptu-muted); font-size: var(--font-size-13); }
+  & .computed-links { justify-content: flex-start; }
+
+  & .sub-choices .options { justify-content: flex-start; margin-block-start: 6px; }
+  & .sub-choices .options .sub-choice { padding: 3px 10px; border: 1px solid var(--bptu-line); border-radius: 4px; background: none; color: var(--bptu-text); }
+  & .sub-choices .options .sub-choice:not(.disabled):hover { background: var(--bptu-hover); }
+  & .sub-choices .options .sub-choice.checked { border-color: var(--bptu-accent); background: var(--bptu-hover); color: var(--bptu-strong); }
+  & .sub-choices .options .sub-choice.disabled { background: none; opacity: .45; }
+
+  & :is(.skills, .stats) { gap: 0 32px; margin: 4px 0 0; }
+  & .stats-box { margin-block-start: 16px; }
+  & :is(.skill, .stat) { display: grid; grid-template: 32px / minmax(0, 1fr) 26px 92px 26px; align-items: center; border-radius: 0; border-block-end: 1px solid color-mix(in srgb, var(--bptu-line) 55%, transparent); background: none; color: var(--bptu-text); }
+  & :is(.skill-name, .stat-name) { grid-area: 1 / 1; justify-self: start; }
+  & :is(.skill-rank, .stat-value) { grid-area: 1 / 3; width: 100%; text-align: center; }
+  & :is(.skill-prev-rank, .stat-prev) { grid-area: 1 / 2; }
+  & :is(.skill-next-rank, .stat-next) { grid-area: 1 / 4; }
+  & :is(.skill-prev-rank, .stat-prev, .skill-next-rank, .stat-next) { justify-self: center; color: var(--bptu-muted); font-size: var(--font-size-12); }
+  & .skills-box .skill .skill-prev-rank-clickarea, & .stats-box .stat .stat-prev-clickarea { position: static; grid-area: 1 / 2; }
+  & .skills-box .skill .skill-next-rank-clickarea, & .stats-box .stat .stat-next-clickarea { position: static; grid-area: 1 / 4; }
+  & :is(.skill, .stat) :is(.skill-prev-rank-clickarea, .stat-prev-clickarea, .skill-next-rank-clickarea, .stat-next-clickarea) { width: 24px; height: 24px; justify-self: center; border-radius: 4px; background: none; }
+  & :is(.skill, .stat) :is(.skill-prev-rank-clickarea, .stat-prev-clickarea, .skill-next-rank-clickarea, .stat-next-clickarea):not(.disabled):hover { background: var(--bptu-hover); }
+  & .skill :is(.skill-rank) { color: var(--bptu-strong); }
+  & .skill.skill-untrained .skill-rank { color: var(--bptu-muted); }
+  & .skill.skill-pathetic .skill-rank { color: var(--bptu-hp-low); }
+  & .stat .stat-value, & .stat .stat-value:hover { height: 24px; padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
+  & :is(.skill-points-remaining, .stat-points-remaining) { margin: 8px 0 0; color: var(--bptu-muted); font-size: var(--font-size-12); font-style: normal; text-align: end; }
+
+  & .pokemon-box .pokemon-party-settings { gap: 16px; margin: 8px 0 12px; align-items: center; }
+  & .pokemon-box .all-party-pokemon { gap: 8px; padding: 0; }
+  & .pokemon-box .all-party-pokemon .party-pokemon { inset: auto; border: 1px solid var(--bptu-line); border-radius: 6px; background: var(--bptu-fill); color: var(--bptu-text); font-size: var(--font-size-14); text-shadow: none; }
+  & .pokemon-box .all-party-pokemon .party-pokemon input { color: var(--bptu-text); text-shadow: none; }
+  & .pokemon-box .all-party-pokemon .party-pokemon input::placeholder { color: var(--bptu-strong); text-shadow: none; }
+  & .pokemon-box .all-party-pokemon .party-pokemon input:hover { padding: 0; border: 0; background: var(--bptu-hover); }
+  & .pokemon-box .all-party-pokemon .party-pokemon .pokemon-name { font-size: var(--font-size-16); font-weight: 700; }
+  & .pokemon-box .all-party-pokemon .party-pokemon .pokemon-gender i { text-shadow: none; }
+  & .pokemon-box .all-party-pokemon .party-pokemon .pokemon-img { object-fit: contain; image-rendering: pixelated; }
+  & .pokemon-box .all-party-pokemon .party-pokemon :is(.pokemon-remove, .pokemon-randomize) { color: var(--bptu-muted); }
+  & .pokemon-box .all-party-pokemon .party-pokemon :is(.pokemon-remove, .pokemon-randomize):hover { color: var(--bptu-strong); }
+  & .pokemon-box .all-party-pokemon .party-pokemon.species-unset { grid-template: 52px / minmax(0, 1fr) 40px; border-style: dashed; background: none; }
+  & .party-pokemon.species-unset .pokemon-species { display: grid; grid-area: 1 / 1; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; justify-self: stretch; padding-inline-start: 12px; }
+  & .party-pokemon.species-unset .pokemon-randomize { grid-area: 1 / 2; }
+
+  & .footer-controls input { height: var(--button-size, 32px); padding: 0 16px; border: 1px solid var(--button-border-color); border-radius: 4px; background: var(--button-background-color); color: var(--button-text-color); }
+  & .footer-controls input:hover { background: var(--button-hover-background-color); color: var(--button-hover-text-color); }
+}
+
+/* Nível do treinador */
+.bptu-tool.trainer-level-up {
+  --color-bg-option: transparent;
+  --color-bg-btn: transparent;
+  --color-border-light-primary: var(--bptu-line);
+  --color-text-light-7: var(--bptu-muted);
+
+  & .disclaimer { margin: 12px 16px !important; color: var(--bptu-muted); font-size: var(--font-size-12); }
+  & .tlu-summary-bar { padding: 8px 16px; background: var(--background, var(--color-cool-5)); }
+  & .tlu-summary-bar .tlu-badge { border: 1px solid var(--bptu-line); background: none; color: var(--bptu-text); font-weight: 400; }
+  & .tlu-section { border: 0; border-radius: 0; }
+  & .tlu-section summary.tlu-section-title { color: var(--bptu-strong); }
+  & :is(.tlu-bg-select, .tlu-search) { border-color: var(--input-border-color); background: var(--input-background-color); color: var(--input-text-color); }
+  & .tlu-bonus-level { color: var(--bptu-strong); }
+  & .tlu-item:hover { background: var(--bptu-hover); }
+  & .tlu-skill-row .tlu-skill-maxed { color: var(--bptu-accent); }
+  & :is(.tlu-all-done i, .tlu-bonus-done) { color: var(--bptu-good); }
+}
+
+/* Fim da sessão, painel do Mestre e detalhes da rolagem */
+.bptu-tool.session-end {
+  & table.pokemon-awards { border: 0; background: none; }
+  & table.pokemon-awards :is(thead, tr, tbody tr:nth-child(even)) { background: none; }
+  & table.pokemon-awards th { color: var(--bptu-muted); font-size: var(--font-size-12); font-weight: 400; text-transform: none; letter-spacing: 0; }
+  & table.pokemon-awards tr.pokemon-row:hover { background: var(--bptu-hover); }
+  & .pkmn-img { border-radius: 0; background: none; image-rendering: pixelated; }
+  & .trainer-header .trainer-img { border: 0; border-radius: 4px; background: none; }
+  & .award-summary { background: none; color: var(--bptu-muted); }
+  & table.pokemon-awards .fp-display { color: var(--bptu-muted); }
+  & :is(.award-summary .award-warning, table.pokemon-awards .award-stepper .per-award-warning) { color: var(--bptu-accent); }
+  & .add-pokemon-section { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; }
+  & .form-footer { background: none; }
+}
+
+.bptu-tool.gm-control-panel {
+  & .gm-control-panel-content { display: grid; gap: 16px; }
+  & .control-group { display: grid; gap: 6px; }
+  & .control-group button { justify-content: flex-start; width: 100%; margin: 0; }
+  & .group-header i { display: none; }
+}
+
+.bptu-tool.roll-inspector {
+  & .domain-item { border-color: var(--bptu-line); background: none; color: var(--bptu-text); }
+  & .inspector-section { padding: 0 12px 8px; }
+  & .window-content .inspector-section-title { margin: 10px 0 6px; padding-block-end: 4px; border-block-end: 1px solid var(--bptu-line); letter-spacing: 0; text-transform: none; }
+  & :is(.roll-inspector-header, .inspector-section, .inspector-section-title, .option-group) { border-color: var(--bptu-line); }
+  & .option-group-header:hover { background: var(--bptu-hover); }
+}

@@ -1,0 +1,23 @@
+<div class="bptu-board__slots">
+  {{#each slots}}<button type="button" class="bptu-choice {{#if isCurrent}}is-picked{{/if}} {{#if skill}}is-filled{{/if}}" data-rank="{{rank}}" data-action="pickSlot" data-slot="{{id}}" {{#if skill}}data-tooltip="{{localize 'BPTU.Wizard.clearSlot'}}"{{/if}}><small>{{rankLabel}}</small><span>{{#if skillLabel}}{{skillLabel}}{{else}}{{localize "BPTU.Wizard.emptySlot"}}{{/if}}</span></button>{{/each}}
+</div>
+<p class="bptu-board__prompt" role="status"><i class="fa-solid fa-hand-pointer" inert></i> <span>{{prompt}}</span>{{#if edgesLeft}}<span class="bptu-points" data-state="free">{{localize "BPTU.Wizard.edgesLeft" count=edgesLeft}}</span>{{/if}}</p>
+<div class="bptu-board {{#if isAssigning}}is-assigning{{/if}}">
+  {{#each groups}}
+  <section>
+    <h4>{{label}}</h4>
+    <ul>
+      {{#each skills}}
+      <li class="bptu-board__skill" {{#if slot}}data-slot="{{slot}}"{{/if}} data-rank="{{rank}}">
+        <button type="button" class="plain" data-action="pickSkill" data-skill="{{key}}" data-tooltip="{{hint}}"><i class="fa-solid {{icon}}" inert></i><span>{{label}}<small>{{rankLabel}} · {{formula}}</small></span><span class="bptu-board__pips" aria-hidden="true">{{#each pips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span></button>
+        <span class="bptu-board__steps"><button type="button" class="bptu-link" data-action="lowerSkill" data-skill="{{key}}" {{#unless canLower}}disabled{{/unless}} data-tooltip="{{localize 'BPTU.Wizard.raise.undo'}}" aria-label="{{localize 'BPTU.Stat.less' name=label}}"><i class="fa-solid fa-minus" inert></i></button><button type="button" class="bptu-link" data-action="raiseSkill" data-skill="{{key}}" {{#unless canRaise}}disabled{{/unless}} data-tooltip="{{raiseTip}}" aria-label="{{localize 'BPTU.Stat.more' name=label}}"><i class="fa-solid fa-plus" inert></i></button></span>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/each}}
+</div>
+<details class="bptu-fold" data-sync="presets" {{#if isAssigning}}open{{/if}}>
+  <summary><h3>{{localize "BPTU.Wizard.presets"}}</h3><span>{{localize "BPTU.Wizard.presetsHint"}}</span></summary>
+  <ul class="bptu-board__presets">{{#each presets}}<li><button type="button" class="bptu-choice {{#if isCurrent}}is-picked{{/if}}" data-action="background" data-id="{{id}}"><strong>{{name}}</strong><span>{{text}}</span><small><i class="fa-solid fa-caret-up bptu-nature-up" inert></i> {{up}}</small><small><i class="fa-solid fa-caret-down bptu-nature-down" inert></i> {{down}}</small></button></li>{{/each}}</ul>
+</details>

@@ -266,8 +266,16 @@
       "cute": "Fofo"
     },
     "Evolution": {
-      "title": "Linha evolutiva",
-      "level": "Nível {level}"
+      "title": "Evolução de {name}",
+      "level": "Nível {level}",
+      "choose": "Em que ele vai evoluir?",
+      "chooseHint": "Se não quiser agora, dá para evoluir depois pela ficha",
+      "stay": "Continuar {name}",
+      "confirm": "Evoluir para {name}",
+      "closeHint": "Fechar deixa tudo como está.",
+      "ready": "Pode evoluir",
+      "starting": "O quê? {name} está evoluindo!",
+      "done": "{name} evoluiu para {form}!"
     },
     "Details": {
       "title": "Dados do Pokémon",
@@ -393,37 +401,41 @@
     "Guide": {
       "title": "Para completar a ficha",
       "hint": "Some quando estiver tudo pronto",
-      "background": {
-        "title": "Escolha o histórico de perícias",
-        "text": "Uma perícia sobe para Adepta, uma para Novata e três caem para Patéticas.",
-        "button": "Escolher"
+      "choose": "Escolher",
+      "skills": {
+        "title": {
+          "one": "Falta {count} escolha de perícia",
+          "other": "Faltam {count} escolhas de perícia"
+        },
+        "text": "Uma perícia sobe para Adepta, uma para Novata e três caem para Patéticas."
       },
       "edges": {
         "title": {
           "one": "Escolha mais {count} Edge",
           "other": "Escolha mais {count} Edges"
         },
-        "text": "Edges são vantagens simples, como melhorar uma perícia. Arraste do navegador para a ficha.",
-        "button": "Ver Edges"
+        "text": "Vantagens simples, como melhorar uma perícia."
       },
       "features": {
         "title": {
           "one": "Escolha mais {count} Feature",
           "other": "Escolha mais {count} Features"
         },
-        "text": "Features são os talentos do treinador, e as classes entram por aqui. Uma de Treinamento é grátis.",
-        "button": "Ver Features"
+        "text": "Os talentos do treinador. As classes entram por aqui."
       },
       "stats": {
         "title": {
           "one": "Distribua {count} ponto de atributo",
           "other": "Distribua {count} pontos de atributo"
         },
-        "text": "Use os botões + na tabela logo abaixo. No nível 1, no máximo 5 em cada."
+        "text": "HP, ataque, defesa e velocidade do treinador."
       },
       "starter": {
-        "title": "Escolha o Pokémon inicial",
-        "text": "Ele entra direto na sua equipe, já com golpes e atributos.",
+        "title": {
+          "one": "Escolha o Pokémon inicial",
+          "other": "Escolha o Pokémon inicial"
+        },
+        "text": "Ele entra direto na equipe, já com golpes e atributos.",
         "button": "Escolher inicial"
       }
     },
@@ -453,13 +465,31 @@
         "hint": "Aplica o tema do Foundry às janelas de rolagem, às fichas de item, ao treino e ao navegador de compêndios."
       },
       "fieldAnimations": {
-        "name": "Animações de Pokébola",
+        "name": "Animações de Pokébola e evolução",
         "hint": "Mostra a Pokébola no mapa ao mandar um Pokémon para o campo, recolher e capturar."
+      },
+      "guidedEvolution": {
+        "name": "Subida de nível e evolução guiadas",
+        "hint": "Troca a janela de nível do PTR por uma já preenchida: pontos, golpes, habilidades e evolução, para confirmar num clique."
+      },
+      "offerCreation": {
+        "name": "Convidar quem não tem ficha",
+        "hint": "Ao entrar, o jogador sem treinador recebe o convite para criar um com o assistente. O Mestre precisa estar conectado."
+      },
+      "startingMoney": {
+        "name": "Dinheiro inicial",
+        "hint": "Quanto cada treinador novo recebe no assistente."
+      },
+      "starterLevel": {
+        "name": "Nível do Pokémon inicial",
+        "hint": "O nível do inicial que o jogador escolhe no assistente. O livro sugere 5 ou 10."
+      },
+      "guidedTrainerLevel": {
+        "name": "Abrir o assistente ao subir de nível",
+        "hint": "Quando o seu treinador sobe de nível, a janela abre sozinha no que falta escolher."
       }
     },
     "Starter": {
-      "title": "Pokémon inicial",
-      "intro": "Qual vai ser o primeiro parceiro de {name}?",
       "nickname": "Apelido",
       "level": "Nível",
       "choose": "Escolha um Pokémon",
@@ -615,10 +645,341 @@
       "you-can-left-click-a-pokemon-to-mark-it-from-unknown-to-seen-or-seen-to-owned": "Clique marca um Pokémon como visto e depois como capturado.",
       "you-can-right-click-a-pokemon-to-mark-it-from-owned-to-seen-or-seen-to-unknown": "Clique direito volta de capturado para visto e depois para desconhecido.",
       "level-up-menu": "Subir de nível",
-      "weather": "Clima"
+      "weather": "Clima",
+      "species-mass-generator": "Gerar vários Pokémon",
+      "species-drag-in": "Gerar Pokémon",
+      "npc-quick-build": "Criar treinador rápido",
+      "pokemon-species": "Espécie",
+      "folder-name": "Nome da pasta",
+      "inventory-configuration": "Organizar a mochila",
+      "left-column": "Coluna da esquerda",
+      "available": "Fora da ficha",
+      "right-column": "Coluna da direita",
+      "decline": "Não escolher",
+      "key": "Itens-chave",
+      "medical": "Cura",
+      "misc": "Diversos",
+      "equipment": "Equipamento",
+      "food": "Comida",
+      "pokemon-items": "Itens de Pokémon",
+      "pokeballs": "Poké Bolas",
+      "tms": "TMs",
+      "money": "Dinheiro",
+      "double-click-a-type-to-edit-its-settings-left-click-on-an-effectiveness-to-increase-it-right-click-an-effectiveness-to-decrease-it": "Clique duplo num tipo abre os ajustes dele. Num número, clique aumenta e clique direito diminui.",
+      "gm-controls": "Painel do Mestre",
+      "frequency-resets": "Usos dos golpes",
+      "reset-scene-uses": "Zerar os usos por cena",
+      "reset-daily-uses": "Zerar os usos diários",
+      "reset-custom-frequency-uses": "Zerar os usos personalizados",
+      "actor-management": "Personagens",
+      "heal-all-actors": "Curar todos",
+      "rest": "Descanso",
+      "session-end-friendship": "Fim da sessão (Amizade)",
+      "friendship": "Amizade",
+      "fp-progress": "Pontos de Amizade",
+      "award": "Dar",
+      "max-friendship": "Amizade no máximo",
+      "add-pokemon-manually": "Outro Pokémon",
+      "award-friendship-and-end-session": "Dar a Amizade e encerrar",
+      "award-friendship-end-session": "Dar a Amizade e encerrar",
+      "no-pokemon-interacted-with-this-session": "Nenhum Pokémon participou desta sessão.",
+      "no-player-characters-found": "Nenhum personagem de jogador encontrado.",
+      "over-the-suggested-n-fp-limit": "Passa do limite sugerido de {n}",
+      "roll-inspector": "Detalhes da rolagem",
+      "roll-options": "Opções da rolagem",
+      "domains-selectors": "Domínios",
+      "this-level-up-form-is-not-complete-certain-features-and-edges-may-not-appear-in-the-following-lists-as-their-prerequisites-cant-yet-be-parsed": "Algumas Features e Edges podem faltar nestas listas, porque o sistema ainda não lê todos os pré-requisitos.",
+      "skill-background": "Antecedente",
+      "not-yet-configured": "ainda não escolhido",
+      "save-background": "Salvar antecedente",
+      "choose-skill": "Escolha a perícia",
+      "choose": "Escolha",
+      "adept": "Adepto",
+      "novice": "Novato",
+      "pathetic": "Patético",
+      "stat-points": "Pontos de atributo",
+      "n-remaining": "{n} para usar",
+      "n-slot-remaining": "{n} para escolher",
+      "n-slots-remaining": "{n} para escolher",
+      "n-unclaimed": "{n} para escolher",
+      "skills": "Perícias",
+      "rank-up-using-edge-slots": "subir gasta uma Edge",
+      "bonus-items": "Bônus",
+      "claim": "Pegar",
+      "add": "Adicionar",
+      "search-features": "Procurar Features",
+      "search-edges": "Procurar Edges",
+      "background": "antecedente",
+      "n-stat-pts": "{n} de atributo",
+      "n-feat": "{n} Feature",
+      "n-feats": "{n} Features",
+      "n-edge": "{n} Edge",
+      "n-edges": "{n} Edges",
+      "n-bonus": "{n} bônus",
+      "level-n": "Nível {n}",
+      "no-available-features-meet-your-prerequisites": "Nenhuma Feature disponível com os seus pré-requisitos.",
+      "no-available-edges-meet-your-prerequisites": "Nenhuma Edge disponível com os seus pré-requisitos.",
+      "no-matching-items-found": "Nada encontrado.",
+      "validation-warnings": "Avisos",
+      "search-for-a-pokemon": "Procurar Pokémon",
+      "search-domains-and-roll-options": "Procurar",
+      "search-domains-roll-options": "Procurar",
+      "all-caught-up-nothing-outstanding-at-level-n": "Tudo em dia no nível {n}.",
+      "n-each-choose-3": "(−1 cada, escolha 3)",
+      "awarding": "Dando",
+      "fp-this-session": "pontos de Amizade nesta sessão",
+      "compendium-browser-settings": "Ajustes do navegador de compêndios",
+      "acrobatics": "Acrobacia",
+      "athletics": "Atletismo",
+      "charm": "Charme",
+      "command": "Comando",
+      "focus": "Foco",
+      "guile": "Malícia",
+      "intimidate": "Intimidação",
+      "intuition": "Intuição",
+      "perception": "Percepção",
+      "stealth": "Furtividade",
+      "survival": "Sobrevivência",
+      "combat": "Combate",
+      "general-education": "Educação Geral",
+      "medicine-education": "Medicina",
+      "occult-education": "Ocultismo",
+      "pokemon-education": "Educação Pokémon",
+      "tech-education": "Tecnologia",
+      "make-a-selection": "Escolha uma opção",
+      "normal": "Normal",
+      "fire": "Fogo",
+      "water": "Água",
+      "electric": "Elétrico",
+      "grass": "Planta",
+      "ice": "Gelo",
+      "fighting": "Lutador",
+      "poison": "Venenoso",
+      "ground": "Terrestre",
+      "flying": "Voador",
+      "psychic": "Psíquico",
+      "bug": "Inseto",
+      "rock": "Pedra",
+      "ghost": "Fantasma",
+      "dragon": "Dragão",
+      "dark": "Sombrio",
+      "steel": "Aço",
+      "fairy": "Fada",
+      "nuclear": "Nuclear",
+      "shadow": "Sombra"
     },
     "LevelUp": {
-      "title": "{name}: nível {levels}"
-    }
+      "title": "{name}: nível {levels}",
+      "trainer": "Subir de nível: {name}",
+      "suggest": "Distribuir sozinho",
+      "suggestTip": "Segue o jeito como você já vinha distribuindo e os pontos fortes da espécie",
+      "newMoves": "Golpes novos",
+      "knownMoves": "Golpes que já sabe",
+      "learn": "Aprender",
+      "learning": "Vai aprender",
+      "forget": "Esquecer",
+      "forgetting": "Vai esquecer",
+      "full": "Os seis lugares estão cheios. Para aprender outro, faça ele esquecer um.",
+      "confirm": "Confirmar",
+      "closeHint": "Fechar sobe o nível sem distribuir pontos nem aprender golpes.",
+      "reached": "{name} chegou ao nível {level}!",
+      "learned": "Aprendeu {move}",
+      "forgot": "Esqueceu {move}"
+    },
+    "Or": "ou",
+    "RankIn": "{rank} em",
+    "Wizard": {
+      "title": "Criar treinador: {name}",
+      "levelTitle": "{name}, nível {level}",
+      "newTrainer": "Novo treinador",
+      "create": "Criar treinador com o assistente",
+      "resume": "Continuar minha ficha",
+      "open": "Abrir o assistente",
+      "openSkills": "Escolher no quadro",
+      "offerTitle": "Você ainda não tem uma ficha",
+      "offerText": "O assistente monta o seu treinador passo a passo, com as regras já conferidas, e você escolhe seu Pokémon inicial no fim.",
+      "offerYes": "Criar agora",
+      "offerNo": "Depois",
+      "loading": "Carregando classes e talentos",
+      "back": "Voltar",
+      "next": "Avançar",
+      "finish": "Concluir",
+      "step": {
+        "profile": "Perfil",
+        "skills": "Perícias",
+        "edges": "Edges",
+        "features": "Features",
+        "stats": "Atributos",
+        "starter": "Inicial",
+        "shop": "Compras",
+        "review": "Conferir"
+      },
+      "intro": {
+        "profile": "Quem é o seu treinador? Só o nome importa agora; o resto dá para completar depois.",
+        "skills": "O antecedente diz no que você cresceu bom e no que é ruim. Depois, cada Edge pode subir uma perícia em um nível.",
+        "edges": "Edges são vantagens simples. Clique em uma para ler o que faz. As que só sobem perícia ficam no passo anterior.",
+        "features": "Comece por uma classe: ela define o seu estilo e abre as outras Features. Clique em qualquer uma para ler.",
+        "stats": "Estes são os atributos do treinador, não dos Pokémon. HP e defesas ajudam a sobreviver se um golpe sobrar para você.",
+        "starter": "Escolha o seu primeiro parceiro. Ele chega com golpes, natureza e atributos prontos.",
+        "shop": "Gaste o dinheiro inicial. Pokébolas e poções são o mais importante, e o que sobrar continua com você. A Pokédex vem de graça.",
+        "review": "Confira tudo. Dá para voltar a qualquer passo, e a ficha continua editável depois."
+      },
+      "portrait": "Trocar imagem",
+      "imageLink": "Endereço de uma imagem",
+      "concept": "Conceito e história",
+      "conceptHint": "Ex.: filha do ferreiro que faz Pokébolas, saindo de casa pela primeira vez",
+      "look": "Aparência",
+      "owner": "Jogador",
+      "noOwner": "Nenhum, fica com o Mestre",
+      "pick": {
+        "adept": "Clique na perícia em que você é muito bom",
+        "novice": "Agora, uma em que você é bom",
+        "pathetic": "Agora, as três em que você é ruim",
+        "edges": "Pronto. Se quiser, use o + para subir perícias com Edges",
+        "done": "Perícias prontas"
+      },
+      "emptySlot": "Escolha",
+      "clearSlot": "Clique para trocar",
+      "edgesLeft": "Edges livres: {count}",
+      "raise": {
+        "spend": "Subir um nível, gastando 1 Edge",
+        "none": "Você não tem Edges livres",
+        "blocked": "Perícias baixadas pelo antecedente não sobem na criação",
+        "level": "Só a partir do nível {level}",
+        "undo": "Desfazer e devolver a Edge"
+      },
+      "presets": "Antecedentes prontos",
+      "presetsHint": "Um clique preenche os cinco lugares; depois é só ajustar",
+      "mine": "Escolhidas",
+      "available": "Disponíveis",
+      "search": "Procurar pelo nome",
+      "showLocked": "Mostrar as que ainda não posso pegar",
+      "hideLocked": "Esconder as que não posso pegar",
+      "nothing": "Nada aqui com os seus pré-requisitos. Mostre as que ainda não pode pegar para ver o que falta.",
+      "hidden": "Mais {count} não aparecem. Digite um nome para achar.",
+      "needs": "Pede: {text}",
+      "take": "Pegar",
+      "drop": "Tirar",
+      "beginner": "Boa para começar",
+      "skillEdges": {
+        "one": "{count} Edge usada para subir perícia.",
+        "other": "{count} Edges usadas para subir perícias."
+      },
+      "seeSkills": "Ver perícias",
+      "filter": {
+        "classes": "Classes",
+        "mine": "Das minhas classes",
+        "general": "Gerais",
+        "all": "Todas"
+      },
+      "bonus": "Bônus do nível {level}",
+      "bonusKind": {
+        "feature": {
+          "one": "{count} Feature grátis {group}",
+          "other": "{count} Features grátis {group}"
+        },
+        "edge": {
+          "one": "{count} Edge grátis {group}",
+          "other": "{count} Edges grátis {group}"
+        }
+      },
+      "statLimit": "No nível 1, até {limit} em cada",
+      "pointsLeft": "Pontos livres: {count}",
+      "missing": "Ainda falta",
+      "best": "Melhores perícias",
+      "weak": "Piores perícias"
+    },
+    "Shop": {
+      "less": "Tirar {name}",
+      "more": "Pôr {name}",
+      "balls": "Pokébolas",
+      "medicine": "Remédios",
+      "travel": "Viagem",
+      "money": "Dinheiro",
+      "total": "Carrinho",
+      "buy": "Comprar",
+      "bag": "Na mochila"
+    },
+    "Preset": {
+      "pretty": {
+        "name": "Rosto bonito",
+        "text": "Consegue quase tudo com um sorriso, menos briga."
+      },
+      "bookworm": {
+        "name": "Rato de biblioteca",
+        "text": "Leu sobre tudo e viveu pouco disso."
+      },
+      "hermit": {
+        "name": "Eremita",
+        "text": "Vive longe de todos e nota o que ninguém nota."
+      },
+      "fitness": {
+        "name": "Vida de atleta",
+        "text": "Treina o corpo todo dia; paciência é outra história."
+      },
+      "oldTimer": {
+        "name": "Veterano",
+        "text": "Já viu de tudo, e os joelhos reclamam."
+      },
+      "quick": {
+        "name": "Pequeno e ligeiro",
+        "text": "Escapa antes que alguém perceba."
+      },
+      "rough": {
+        "name": "Casca-grossa",
+        "text": "Resolve no braço e ganha apelidos por isso."
+      },
+      "silver": {
+        "name": "Boa lábia",
+        "text": "Convence qualquer um, desde que não precise suar."
+      },
+      "street": {
+        "name": "Cria da rua",
+        "text": "Aprendeu cedo a se virar sem ser visto."
+      },
+      "nerd": {
+        "name": "Gênio da oficina",
+        "text": "Entende de máquinas melhor que de gente."
+      },
+      "wild": {
+        "name": "Criado no mato",
+        "text": "A floresta foi a escola."
+      }
+    },
+    "SkillHint": {
+      "acrobatics": "Saltar, equilibrar-se e escapar de quem agarra",
+      "athletics": "Correr, nadar, escalar e fazer força",
+      "charm": "Ser simpático e conquistar pessoas e Pokémon",
+      "combat": "Lutar com as próprias mãos ou com armas",
+      "command": "Liderar e dar ordens que são obedecidas",
+      "generalEd": "História, ciência e conhecimentos gerais",
+      "medicineEd": "Tratar ferimentos e doenças",
+      "occultEd": "Lendas, espíritos e poderes estranhos",
+      "pokemonEd": "Reconhecer espécies, hábitos e tipos",
+      "techEd": "Usar e consertar máquinas e Pokébolas",
+      "focus": "Manter a concentração sob pressão",
+      "guile": "Mentir, disfarçar e enganar",
+      "intimidate": "Assustar e impor respeito",
+      "intuition": "Ler pessoas e perceber intenções",
+      "perception": "Notar detalhes, sons e perigos",
+      "stealth": "Esconder-se e andar sem ser visto",
+      "survival": "Acampar, rastrear e achar comida"
+    },
+    "StatHint": {
+      "hp": "Quanto você aguenta antes de cair",
+      "atk": "Força dos seus golpes físicos",
+      "def": "Resiste a golpes físicos",
+      "spatk": "Força dos seus golpes especiais",
+      "spdef": "Resiste a golpes especiais",
+      "spd": "Quem age antes e quem se esquiva"
+    },
+    "AbilityTier": {
+      "basic": "Habilidade básica",
+      "advanced": "Habilidade avançada",
+      "high": "Habilidade superior"
+    },
+    "EducationSkill": "Uma perícia de Educação",
+    "CountOf": "{count} entre",
+    "AtRank": "no nível {rank}"
   }
 }

@@ -1,12 +1,12 @@
 <section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="profile">
   {{#if steps.length}}
   <div class="bptu-section bptu-guide">
-    <header class="bptu-section__head"><h3>{{localize "BPTU.Guide.title"}}</h3><span class="bptu-muted">{{localize "BPTU.Guide.hint"}}</span></header>
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Guide.title"}}</h3><span class="bptu-muted">{{localize "BPTU.Guide.hint"}}</span><button type="button" class="bptu-button" data-action="openWizard"><i class="fa-solid fa-wand-magic-sparkles" inert></i> {{localize "BPTU.Wizard.open"}}</button></header>
     <ol>
       {{#each steps}}
       <li>
         <div><strong>{{title}}</strong><p>{{text}}</p></div>
-        {{#if button}}<button type="button" class="bptu-button" data-action="{{action}}" {{#if tab}}data-tab="{{tab}}"{{/if}} {{#if (eq action "tab")}}data-group="primary"{{/if}}>{{button}}</button>{{/if}}
+        <button type="button" class="bptu-button" data-action="openWizard" data-step="{{id}}">{{localize "BPTU.Guide.choose"}}</button>
       </li>
       {{/each}}
     </ol>

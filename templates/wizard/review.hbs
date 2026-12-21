@@ -1,0 +1,15 @@
+{{#if missing.length}}
+<div class="bptu-wizard__missing"><strong>{{localize "BPTU.Wizard.missing"}}</strong><ul>{{#each missing}}<li><a data-action="goStep" data-step="{{id}}">{{text}}</a></li>{{/each}}</ul></div>
+{{/if}}
+<div class="bptu-wizard__review">
+  <figure><img src="{{img}}" alt=""><figcaption>{{name}}</figcaption></figure>
+  <dl>
+    <div><dt>{{localize "BPTU.Stat.title"}}</dt><dd>{{#each stats}}<span class="bptu-tag">{{label}} <b>{{total}}</b></span>{{/each}}</dd></div>
+    <div><dt>{{localize "BPTU.Wizard.best"}}</dt><dd>{{#each best}}<span class="bptu-tag">{{label}} <b>{{formula}}</b></span>{{/each}}</dd></div>
+    <div><dt>{{localize "BPTU.Wizard.weak"}}</dt><dd>{{#each weak}}<span class="bptu-tag">{{label}}</span>{{/each}}</dd></div>
+    <div><dt>{{localize "BPTU.Wizard.step.features"}}</dt><dd>{{#each features}}<span class="bptu-tag">{{name}}</span>{{/each}}</dd></div>
+    <div><dt>{{localize "BPTU.Wizard.step.edges"}}</dt><dd>{{#each edges}}<span class="bptu-tag">{{name}}</span>{{/each}}</dd></div>
+    <div><dt>{{localize "BPTU.Wizard.step.starter"}}</dt><dd>{{#each party}}<span class="bptu-wizard__mate"><img src="{{img}}" alt=""> {{name}} · {{localize "BPTU.Level.short"}} {{level}}</span>{{/each}}</dd></div>
+    <div><dt>{{localize "BPTU.Shop.money"}}</dt><dd>₽ {{money}}</dd></div>
+  </dl>
+</div>

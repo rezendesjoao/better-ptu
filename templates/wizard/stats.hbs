@@ -1,0 +1,11 @@
+<div class="bptu-wizard__stats">
+  {{> "bptu.radar"}}
+  <div>
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Stat.title"}}</h3>{{#if limit}}<span class="bptu-muted">{{localize "BPTU.Wizard.statLimit" limit=limit}}</span>{{/if}}{{#if pointsLeft}}<span class="bptu-points" data-state="free">{{localize "BPTU.Wizard.pointsLeft" count=pointsLeft}}</span>{{/if}}</header>
+    <ul>
+      {{#each stats}}
+      <li><i class="fa-solid {{icon}}" inert></i><span>{{label}}<small>{{hint}}</small></span><div class="bptu-stepper"><button type="button" data-action="point" data-stat="{{key}}" data-delta="-1" {{#unless canRemove}}disabled{{/unless}} aria-label="{{localize 'BPTU.Stat.less' name=label}}"><i class="fa-solid fa-minus" inert></i></button><output>{{levelUp}}</output><button type="button" data-action="point" data-stat="{{key}}" data-delta="1" {{#unless canAdd}}disabled{{/unless}} aria-label="{{localize 'BPTU.Stat.more' name=label}}"><i class="fa-solid fa-plus" inert></i></button></div><strong>{{total}}</strong></li>
+      {{/each}}
+    </ul>
+  </div>
+</div>

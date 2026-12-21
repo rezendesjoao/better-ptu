@@ -1,0 +1,12 @@
+{{#if party.length}}
+<ul class="bptu-wizard__party">{{#each party}}<li><img src="{{img}}" alt=""><strong>{{name}}</strong><span class="bptu-muted">{{localize "BPTU.Level.short"}} {{level}}</span><span class="bptu-types">{{#each types}}{{> "bptu.type"}}{{/each}}</span></li>{{/each}}</ul>
+{{else}}
+<div class="bptu-wizard__filters">{{#each regions}}<button type="button" class="bptu-choice {{#if isCurrent}}is-picked{{/if}}" data-action="region" data-region="{{id}}">{{label}}</button>{{/each}}</div>
+{{#if isSearching}}<div class="bptu-toolbar"><search><i class="fa-solid fa-magnifying-glass" inert></i><input type="search" name="species" value="{{query}}" placeholder="{{localize 'BPTU.Starter.search'}}"></search></div>{{/if}}
+<ul class="bptu-wizard__starters">{{#each choices}}<li><button type="button" class="plain bptu-starter__card {{#if isPicked}}is-picked{{/if}}" data-action="pickStarter" data-uuid="{{uuid}}" aria-pressed="{{#if isPicked}}true{{else}}false{{/if}}"><img src="{{img}}" alt=""><strong>{{name}}</strong><span class="bptu-types">{{#each types}}{{> "bptu.type"}}{{/each}}</span></button></li>{{/each}}</ul>
+<div class="bptu-wizard__confirm">
+  <label>{{localize "BPTU.Starter.nickname"}} <input type="text" name="nickname" value="{{nickname}}" maxlength="24" placeholder="{{picked}}"></label>
+  <label>{{localize "BPTU.Starter.level"}} <input type="number" name="level" value="{{level}}" min="1" max="100" {{#unless isGM}}disabled{{/unless}}></label>
+  <button type="button" class="bptu-button" data-action="confirmStarter" {{#unless picked}}disabled{{/unless}}><i class="fa-solid fa-star" inert></i> {{#if picked}}{{localize "BPTU.Starter.confirm" name=picked}}{{else}}{{localize "BPTU.Starter.choose"}}{{/if}}</button>
+</div>
+{{/if}}

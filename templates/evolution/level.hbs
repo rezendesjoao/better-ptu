@@ -1,0 +1,43 @@
+<section class="bptu-level__body">
+  <div class="bptu-level__scroll">
+  <header class="bptu-level__stage {{#if isEvolving}}is-evolving{{/if}}">
+    <figure><img src="{{img}}" alt=""><figcaption>{{name}}</figcaption></figure>
+    {{#if evolution}}<i class="fa-solid fa-angles-right" inert></i><figure><img src="{{evolution.img}}" alt=""><figcaption>{{evolution.name}} <span class="bptu-types">{{#each evolution.types}}{{> "bptu.type"}}{{/each}}</span></figcaption></figure>{{/if}}
+  </header>
+  {{#if stages.length}}
+  <section>
+    <header class="bptu-section__head"><h3>{{localize "BPTU.Evolution.choose"}}</h3><span class="bptu-muted">{{localize "BPTU.Evolution.chooseHint"}}</span></header>
+    <ul class="bptu-level__stages">{{#each stages}}<li><button type="button" class="bptu-choice {{#if isPicked}}is-picked{{/if}}" data-action="stage" data-slug="{{slug}}" aria-pressed="{{#if isPicked}}true{{else}}false{{/if}}"><img src="{{img}}" alt=""><span>{{name}}</span></button></li>{{/each}}</ul>
+  </section>
+  {{/if}}
+  <div class="bptu-level__columns">
+    <section>
+      <header class="bptu-section__head"><h3>{{localize "BPTU.Stat.title"}}</h3>{{#if pointsText}}<span class="bptu-points" data-state="free">{{pointsText}}</span>{{/if}}<button type="button" class="bptu-link" data-action="suggest" data-tooltip="{{localize 'BPTU.LevelUp.suggestTip'}}"><i class="fa-solid fa-wand-magic-sparkles" inert></i> {{localize "BPTU.LevelUp.suggest"}}</button></header>
+      <ul class="bptu-level__stats">
+        {{#each stats}}
+        <li>
+          <span><i class="fa-solid {{icon}}" inert></i> {{label}}{{#if nature}} <i class="fa-solid fa-caret-{{nature}} bptu-nature-{{nature}}" data-tooltip="{{localize (concat 'BPTU.Nature.' nature)}}"></i>{{/if}}</span>
+          <div class="bptu-stepper"><button type="button" data-action="point" data-stat="{{key}}" data-delta="-1" {{#unless canRemove}}disabled{{/unless}} aria-label="{{localize 'BPTU.Stat.less' name=label}}"><i class="fa-solid fa-minus" inert></i></button><output>{{points}}</output><button type="button" data-action="point" data-stat="{{key}}" data-delta="1" {{#unless canAdd}}disabled{{/unless}} aria-label="{{localize 'BPTU.Stat.more' name=label}}"><i class="fa-solid fa-plus" inert></i></button></div>
+          <span class="bptu-level__bar"><i style="width: {{percent}}%"></i></span>
+          <strong>{{total}}</strong>
+          <small data-change="{{#if (gt change 0)}}up{{else if (lt change 0)}}down{{else}}none{{/if}}">{{#if (gt change 0)}}+{{/if}}{{#if change}}{{change}}{{else}}={{/if}}</small>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    <section>
+      <header class="bptu-section__head"><h3>{{localize "BPTU.Tab.moves"}}</h3><span class="bptu-muted">{{moves.count}}/{{moves.max}}</span></header>
+      {{#if moves.learnable.length}}<h4>{{localize "BPTU.LevelUp.newMoves"}}</h4>
+      <ul class="bptu-level__moves">{{#each moves.learnable}}<li><button type="button" class="bptu-choice {{#if isOn}}is-picked{{/if}}" data-action="learn" data-uuid="{{uuid}}" data-tooltip="{{tip}}" {{#unless isOn}}{{#if @root.moves.isFull}}disabled{{/if}}{{/unless}}><img src="{{type.icon}}" alt="{{type.label}}"><span>{{name}}</span><small>{{category}}{{#if db}} · DB {{db}}{{/if}}</small><em>{{localize (ifThen isOn "BPTU.LevelUp.learning" "BPTU.LevelUp.learn")}}</em></button></li>{{/each}}</ul>{{/if}}
+      <h4>{{localize "BPTU.LevelUp.knownMoves"}}</h4>
+      <ul class="bptu-level__moves">{{#each moves.known}}<li><button type="button" class="bptu-choice {{#unless isOn}}is-forgotten{{/unless}}" data-action="forget" data-id="{{id}}" data-tooltip="{{tip}}"><img src="{{type.icon}}" alt="{{type.label}}"><span>{{name}}</span><small>{{category}}{{#if db}} · DB {{db}}{{/if}}</small><em>{{localize (ifThen isOn "BPTU.LevelUp.forget" "BPTU.LevelUp.forgetting")}}</em></button></li>{{/each}}</ul>
+      {{#if moves.isFull}}<p class="bptu-muted">{{localize "BPTU.LevelUp.full"}}</p>{{/if}}
+      {{#each abilities}}
+      <header class="bptu-section__head"><h3>{{label}}</h3></header>
+      <div class="bptu-level__abilities">{{#each options}}<button type="button" class="bptu-choice {{#if isPicked}}is-picked{{/if}}" data-action="ability" data-tier="{{../id}}" data-slug="{{slug}}" data-tooltip="{{tip}}" {{#if isTaken}}disabled{{/if}}><span>{{name}}</span></button>{{/each}}</div>
+      {{/each}}
+    </section>
+  </div>
+  </div>
+  <footer><span class="bptu-muted">{{localize (ifThen isOnlyEvolution "BPTU.Evolution.closeHint" "BPTU.LevelUp.closeHint")}}</span><button type="button" data-action="confirm" {{#if isOnlyEvolution}}{{#unless isEvolving}}disabled{{/unless}}{{/if}}><i class="fa-solid {{#if isEvolving}}fa-sparkles{{else}}fa-check{{/if}}" inert></i> {{#if isEvolving}}{{localize "BPTU.Evolution.confirm" name=evolution.name}}{{else}}{{localize "BPTU.LevelUp.confirm"}}{{/if}}</button></footer>
+</section>

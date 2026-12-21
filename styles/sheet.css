@@ -204,10 +204,10 @@
   & .bptu-stats__total { width: 30%; min-width: 96px; }
 }
 
-.bptu-nature-up { margin-inline-start: 5px; color: var(--color-level-success); }
+.bptu-nature-up { margin-inline-start: 5px; color: var(--bptu-good); }
 .bptu-nature-down { margin-inline-start: 5px; color: var(--bptu-hp-low); }
-.bptu-stats__bonus { margin-inline-start: 6px; color: var(--color-level-success); font-size: var(--font-size-12); }
-.bptu-stepper--stage[data-stage="up"] output { color: var(--color-level-success); }
+.bptu-stats__bonus { margin-inline-start: 6px; color: var(--bptu-good); font-size: var(--font-size-12); }
+.bptu-stepper--stage[data-stage="up"] output { color: var(--bptu-good); }
 .bptu-stepper--stage[data-stage="down"] output { color: var(--bptu-hp-low); }
 
 .bptu-stats__total > div { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 8px; align-items: center; }
@@ -215,7 +215,7 @@
 .bptu-stats__bar { height: 5px; border-radius: 2px; background: var(--bptu-fill); }
 .bptu-stats__bar::before { content: ""; display: block; width: var(--fill); height: 100%; border-radius: 2px; background: var(--bptu-muted); }
 
-.bptu-points { color: var(--color-warm-1); font-size: var(--font-size-13); }
+.bptu-points { color: var(--bptu-warn); font-size: var(--font-size-13); }
 .bptu-points[data-state="over"] { color: var(--bptu-hp-low); }
 .bptu-inline-field { display: inline-flex; gap: 7px; align-items: center; color: var(--bptu-muted); font-size: var(--font-size-13); }
 .better-ptu .bptu-inline-field :is(select, input) { width: auto; max-width: 210px; height: 24px; line-height: 22px; font-size: var(--font-size-13); }

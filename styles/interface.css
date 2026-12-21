@@ -164,9 +164,9 @@
   & .stats { padding: 3px 0; border-block-end-color: color-mix(in srgb, var(--bptu-line) 55%, transparent); background: none; font-variant-numeric: tabular-nums; }
   & .stats input { height: 26px; text-align: center; }
   & .stats-keys.key { font-weight: 400; text-align: start; text-transform: none; }
-  & .stats-keys.nature-up { color: var(--color-level-success); }
+  & .stats-keys.nature-up { color: var(--bptu-good); }
   & .stats-keys.nature-down { color: var(--bptu-hp-low); }
-  & .tapped-stat .tapped-warning { color: var(--color-warm-1); text-shadow: none; }
+  & .tapped-stat .tapped-warning { color: var(--bptu-warn); text-shadow: none; }
   & .abilities .ability-header { background: none; }
   & .abilities .ability-header .border { border: 1px solid var(--bptu-line); border-radius: 4px; }
   & .abilities .ability-header .border.locked { background: none; filter: none; opacity: .7; }

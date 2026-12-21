@@ -1,0 +1,16 @@
+<div class="bptu-wizard__profile">
+  <div>
+    <img src="{{img}}" alt="">
+    {{#if canBrowse}}<button type="button" class="bptu-button" data-action="portrait"><i class="fa-solid fa-image" inert></i> {{localize "BPTU.Wizard.portrait"}}</button>{{else}}<label><span>{{localize "BPTU.Wizard.imageLink"}}</span><input type="text" name="img" data-field="img" value="" placeholder="https://"></label>{{/if}}
+  </div>
+  <div class="bptu-wizard__form">
+    <label class="is-wide"><span>{{localize "BPTU.Name"}}</span><input type="text" name="name" data-field="name" value="{{source.name}}" maxlength="60"></label>
+    <label><span>{{localize "PTU.Age"}}</span><input type="text" name="age" data-field="system.age" value="{{system.age}}"></label>
+    <label><span>{{localize "PTU.Sex"}}</span><input type="text" name="sex" data-field="system.sex" value="{{system.sex}}"></label>
+    <label><span>{{localize "PTU.Height"}}</span><input type="text" name="height" data-field="system.height" value="{{system.height}}"></label>
+    <label><span>{{localize "PTU.Weight"}}</span><input type="text" name="weight" data-field="system.weight" value="{{system.weight}}"></label>
+    <label class="is-wide"><span>{{localize "BPTU.Wizard.concept"}}</span><textarea name="background" data-field="system.biography.background" rows="3" placeholder="{{localize 'BPTU.Wizard.conceptHint'}}">{{source.system.biography.background}}</textarea></label>
+    <label class="is-wide"><span>{{localize "BPTU.Wizard.look"}}</span><textarea name="look" data-field="system.biography.physicalDescription" rows="2">{{source.system.biography.physicalDescription}}</textarea></label>
+    {{#if owners}}<label class="is-wide"><span>{{localize "BPTU.Wizard.owner"}}</span><select name="owner"><option value="">{{localize "BPTU.Wizard.noOwner"}}</option>{{#each owners}}<option value="{{id}}" {{#if isOwner}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}
+  </div>
+</div>

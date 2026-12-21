@@ -1,0 +1,5 @@
+<li class="bptu-entry {{#unless isMet}}is-locked{{/unless}} {{#if isOpen}}is-open{{/if}}">
+  <button type="button" class="plain" data-action="showEntry" data-uuid="{{uuid}}" aria-expanded="{{#if isOpen}}true{{else}}false{{/if}}">{{#if img}}<img src="{{img}}" alt="">{{/if}}<span><strong>{{name}}</strong>{{#if isBeginner}}<b class="bptu-tag bptu-tag--class">{{localize "BPTU.Wizard.beginner"}}</b>{{/if}}{{#if stat}}<b class="bptu-tag">{{stat}}</b>{{/if}}{{#if requirements}}<small>{{localize "BPTU.Wizard.needs" text=requirements}}</small>{{/if}}</span></button>
+  <button type="button" class="bptu-button" data-action="{{action}}" data-uuid="{{uuid}}" data-bonus="{{bonus}}" data-option="{{option}}" {{#unless canTake}}disabled{{/unless}}>{{localize "BPTU.Wizard.take"}}</button>
+  {{#if isOpen}}<div class="bptu-entry__effect">{{{effect}}}</div>{{/if}}
+</li>

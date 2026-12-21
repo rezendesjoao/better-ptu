@@ -13,6 +13,9 @@
   --bptu-strong: var(--color-text-emphatic);
   --bptu-muted: var(--color-text-subtle);
   --bptu-accent: var(--color-warm-2);
+  /* Verde e laranja de aviso, puxados para a cor do texto para se lerem nos dois temas. */
+  --bptu-good: color-mix(in srgb, var(--color-level-success) 58%, var(--color-text-primary));
+  --bptu-warn: color-mix(in srgb, var(--color-warm-1) 50%, var(--color-text-primary));
   --bptu-line: color-mix(in srgb, var(--color-text-subtle) 38%, transparent);
   --bptu-fill: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
   --bptu-hover: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
@@ -87,7 +90,7 @@
 .bptu-types { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
 .bptu-gender[data-gender="male"] { color: color-mix(in srgb, #4d9be6 72%, var(--color-text-primary)); }
 .bptu-gender[data-gender="female"] { color: color-mix(in srgb, #e8639a 72%, var(--color-text-primary)); }
-.bptu-shiny { color: var(--color-warm-1); }
+.bptu-shiny { color: var(--bptu-warn); }
 .bptu-level { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .bptu-hp,
@@ -145,7 +148,7 @@
 :is(.better-ptu, .bptu-scope) .bptu-button { --button-size: 28px; width: auto; padding-inline: 12px; white-space: nowrap; }
 
 .bptu-tag { padding: 0 6px; border: 1px solid var(--bptu-line); border-radius: 3px; color: var(--bptu-muted); font-size: var(--font-size-11); line-height: 17px; white-space: nowrap; }
-.bptu-tag--class { border-color: var(--color-warm-1); color: var(--color-warm-1); }
+.bptu-tag--class { border-color: var(--color-warm-1); color: var(--bptu-warn); }
 
 .bptu-effect {
   padding: 0 5px;
@@ -170,7 +173,7 @@
   font-size: var(--font-size-12);
   white-space: nowrap;
 
-  &.is-cooling { color: var(--color-warm-1); }
+  &.is-cooling { color: var(--bptu-warn); }
 }
 
 .bptu-usage__pips {
@@ -201,6 +204,7 @@
 
   & button { --button-size: 20px; width: 20px; padding: 0; border: 0; background: none; color: var(--bptu-muted); font-size: 10px; }
   & button:hover { background: none; color: var(--bptu-strong); }
+  & button:disabled { opacity: .3; }
   & :is(input, output) { width: 28px; height: 22px; padding: 0; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
 }
 

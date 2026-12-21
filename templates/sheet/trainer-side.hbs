@@ -2,7 +2,7 @@
   <button type="button" class="plain bptu-portrait bptu-portrait--trainer {{#if view.health.fainted}}is-fainted{{/if}}" data-action="editPortrait" data-tooltip="{{localize 'BPTU.Action.portrait'}}"><img src="{{view.img}}" alt="{{view.name}}"></button>
   <div class="bptu-side__names">
     <input class="bptu-name" type="text" name="name" value="{{source.name}}" aria-label="{{localize 'BPTU.Name'}}">
-    <div class="bptu-side__line"><img class="bptu-side__ball" src="{{theme.image}}" alt=""><span class="bptu-level">{{localize "BPTU.Level.short"}} <strong>{{view.level}}</strong></span><button type="button" class="bptu-link" data-action="levelUp"><i class="fa-solid fa-arrow-up" inert></i> {{localize "BPTU.Action.levelUp"}}</button></div>
+    <div class="bptu-side__line"><img class="bptu-side__ball" src="{{theme.image}}" alt=""><span class="bptu-level">{{localize "BPTU.Level.short"}} <strong>{{view.level}}</strong></span><button type="button" class="bptu-link" data-action="openWizard"><i class="fa-solid fa-arrow-up" inert></i> {{localize "BPTU.Action.levelUp"}}</button></div>
     <span class="bptu-muted">{{localize "BPTU.Trainer.control" min=system.level.minControlLevel max=system.level.maxControlLevel}}</span>
   </div>
   {{> "bptu.health"}}

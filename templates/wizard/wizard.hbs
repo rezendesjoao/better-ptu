@@ -1,0 +1,12 @@
+<section class="bptu-wizard__frame">
+  <nav class="tabs">{{#each steps}}<a class="{{#if isCurrent}}active{{/if}}" data-action="goStep" data-step="{{id}}"><i class="fa-solid {{icon}}" inert></i> <span>{{label}}</span>{{#if count}}<b class="bptu-wizard__count">{{count}}</b>{{else if isDone}}<i class="fa-solid fa-check bptu-wizard__done" inert></i>{{/if}}</a>{{/each}}</nav>
+  <div class="bptu-wizard__body">
+    <p class="bptu-wizard__intro">{{intro}}</p>
+    {{#if isLoading}}<p class="bptu-empty"><i class="fa-solid fa-spinner fa-spin" inert></i> {{localize "BPTU.Wizard.loading"}}</p>{{else}}{{> (concat "bptu.wizard-" step)}}{{/if}}
+  </div>
+  <footer>
+    <button type="button" class="bptu-button" data-action="goStep" data-delta="-1" {{#if isFirst}}disabled{{/if}}><i class="fa-solid fa-arrow-left" inert></i> {{localize "BPTU.Wizard.back"}}</button>
+    <span class="bptu-muted">{{#if left}}{{left}}{{/if}}</span>
+    {{#if isLast}}<button type="button" class="bptu-button" data-action="finish"><i class="fa-solid fa-check" inert></i> {{localize "BPTU.Wizard.finish"}}</button>{{else}}<button type="button" class="bptu-button" data-action="goStep" data-delta="1">{{localize "BPTU.Wizard.next"}} <i class="fa-solid fa-arrow-right" inert></i></button>{{/if}}
+  </footer>
+</section>

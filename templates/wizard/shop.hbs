@@ -1,0 +1,11 @@
+<div class="bptu-shop">
+  {{#each shelves}}
+  <section>
+    <header class="bptu-section__head"><h3>{{label}}</h3></header>
+    <ul>{{#each items}}<li><img src="{{img}}" alt=""><span>{{name}}</span><small>₽ {{cost}}</small><div class="bptu-stepper"><button type="button" data-action="cart" data-uuid="{{uuid}}" data-delta="-1" {{#unless count}}disabled{{/unless}} aria-label="{{localize 'BPTU.Shop.less' name=name}}"><i class="fa-solid fa-minus" inert></i></button><output>{{count}}</output><button type="button" data-action="cart" data-uuid="{{uuid}}" data-delta="1" {{#unless canAdd}}disabled{{/unless}} aria-label="{{localize 'BPTU.Shop.more' name=name}}"><i class="fa-solid fa-plus" inert></i></button></div></li>{{/each}}</ul>
+  </section>
+  {{/each}}
+</div>
+<div class="bptu-wizard__confirm"><span>{{localize "BPTU.Shop.money"}} <strong>₽ {{money}}</strong></span><span>{{localize "BPTU.Shop.total"}} <strong>₽ {{total}}</strong></span><button type="button" class="bptu-button" data-action="buy" {{#unless total}}disabled{{/unless}}><i class="fa-solid fa-bag-shopping" inert></i> {{localize "BPTU.Shop.buy"}}</button></div>
+{{#if bag.length}}<header class="bptu-section__head"><h3>{{localize "BPTU.Shop.bag"}}</h3></header>
+<ul class="bptu-wizard__owned">{{#each bag}}<li><img src="{{img}}" alt=""><span>{{name}} ×{{quantity}}</span></li>{{/each}}</ul>{{/if}}

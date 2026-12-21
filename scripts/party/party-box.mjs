@@ -277,7 +277,7 @@ export class PartyBox extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onOpenStarter() {
-    return game.modules.get(MODULE_ID).api.openStarterPicker(this.#trainer);
+    return game.modules.get(MODULE_ID).api.openWizard(this.#trainer, { step: "starter" });
   }
 
   static async #onRelease(_event, target) {

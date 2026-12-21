@@ -1,5 +1,6 @@
 import { conditionChoices } from "../conditions.mjs";
-import { CAPABILITY_ICONS, templatePath } from "../constants.mjs";
+import { CAPABILITY_ICONS, MODULE_ID, templatePath } from "../constants.mjs";
+import { evolutionStages } from "../evolution/plan.mjs";
 import { actorView, effectViews, evasionViews, movementViews, natureView, radarView, statViews } from "../view/actor.mjs";
 import { itemView, moveView } from "../view/items.mjs";
 import { skillViews } from "../view/skills.mjs";
@@ -24,7 +25,7 @@ export class BetterPokemonSheet extends BetterActorSheet {
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     classes: ["bptu-sheet--pokemon"],
-    actions: { levelUp: BetterPokemonSheet.#onLevelUp, applyExperience: BetterPokemonSheet.#onApplyExperience }
+    actions: { levelUp: BetterPokemonSheet.#onLevelUp, applyExperience: BetterPokemonSheet.#onApplyExperience, evolve: BetterPokemonSheet.#onEvolve }
   };
 
   /** @override */
@@ -57,6 +58,7 @@ export class BetterPokemonSheet extends BetterActorSheet {
     const { trainer } = actor;
     return Object.assign(context, {
       view: actorView(actor),
+      canEvolve: actor.isOwner && evolutionStages(actor).length > 0,
       stats: statViews(actor),
       radar: radarView(actor),
       nature: natureView(actor),
@@ -82,6 +84,10 @@ export class BetterPokemonSheet extends BetterActorSheet {
     const target = CONFIG.PTU.data.levelProgression[softCap] ?? exp;
     if (current >= softCap || target <= exp) return;
     return this.actor.update({ "system.level.exp": target, "system.level.pendingExp": 0 });
+  }
+
+  static #onEvolve() {
+    return game.modules.get(MODULE_ID).api.evolve(this.actor);
   }
 
   /** Aplica a experiência guardada, sem passar do nível que o treinador controla. */

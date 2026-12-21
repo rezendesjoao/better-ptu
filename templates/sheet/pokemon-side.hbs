@@ -7,6 +7,7 @@
   </div>
   {{> "bptu.health"}}
   {{> "bptu.experience"}}
+  {{#if canEvolve}}<button type="button" class="bptu-evolve" data-action="evolve"><i class="fa-solid fa-sparkles" inert></i> {{localize "BPTU.Evolution.ready"}}</button>{{/if}}
   {{> "bptu.conditions"}}
   <div class="bptu-side__links">
     {{#each heldItems}}<button type="button" class="plain bptu-side__link" data-item-id="{{key}}" data-action="editItem" data-tooltip="{{localize 'BPTU.Held.tip'}}"><img src="{{img}}" alt=""><span>{{name}}</span></button>{{/each}}

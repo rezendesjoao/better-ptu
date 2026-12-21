@@ -2,6 +2,28 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [1.1.0] — 2026-12-21
+
+### Adicionado
+- **Assistente de criação de ficha.** O jogador sem treinador recebe o convite ao entrar, ou usa o botão da aba de Atores, e monta a ficha em oito passos: perfil, perícias, Edges, Features, atributos, Pokémon inicial, compras e conferência. As regras são as do livro do PTR.
+- **Quadro de perícias.** Um clique põe a perícia no antecedente, + e − gastam e devolvem Edges, e há onze antecedentes prontos.
+- **Subida de nível do treinador** na mesma janela, só com o que falta escolher. Ela abre sozinha para o jogador quando o Mestre dá o nível.
+- **Nível e evolução do Pokémon** numa tela já preenchida: pontos no estilo que o jogador vinha usando, golpes novos, habilidades equivalentes e forma evoluída, para confirmar num clique.
+- Quem recusou a evolução, ou já tinha o nível, evolui pelo botão "Pode evoluir" da ficha.
+- A evolução aparece na tela de todos e no chat.
+- Configurações novas: evolução guiada, convite a quem não tem ficha, dinheiro inicial, nível do inicial e janela de nível automática.
+
+### Alterado
+- O resto das janelas do PTR segue o tema do Foundry: gerar Pokémon, criar treinador rápido, tabela e editor de tipos, escolha de efeito, organizar a mochila, ajustes do sistema, configurar personagem, painel do Mestre, fim da sessão, detalhes da rolagem e caixas de confirmação.
+- Perícias e atributos do treinador rápido ficam numa linha cada, com os botões ao lado do valor.
+- O jogador só recebe um Pokémon inicial, no nível definido pelo Mestre.
+- Mais textos fixos do PTR em português.
+
+### Corrigido
+- **Pré-requisitos de perícia davam sempre "não"** com o Foundry em português, e a janela de nível escondia quase todas as classes.
+- Ao evoluir, o Pokémon aprende os golpes que só a nova forma conhece, como manda o livro.
+- Verdes e laranjas de aviso ficam legíveis no tema claro.
+
 ## [1.0.2] — 2026-12-21
 
 ### Corrigido

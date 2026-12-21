@@ -1,0 +1,5 @@
+<header class="bptu-section__head"><h3>{{localize "BPTU.Wizard.mine"}}</h3><span class="bptu-muted">{{slots.total}}/{{slots.max}}</span></header>
+{{#if skillEdges}}<p class="bptu-muted">{{skillEdges}} <a data-action="goStep" data-step="skills">{{localize "BPTU.Wizard.seeSkills"}}</a></p>{{/if}}
+{{#if owned.length}}{{> "bptu.wizard-owned"}}{{/if}}
+<header class="bptu-section__head"><h3>{{localize "BPTU.Wizard.available"}}</h3></header>
+{{> "bptu.wizard-list"}}

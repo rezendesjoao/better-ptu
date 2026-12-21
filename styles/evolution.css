@@ -1,0 +1,147 @@
+/* Opção que se escolhe com um clique, igual nas janelas de nível e no assistente. */
+:is(.better-ptu, .bptu-scope) .bptu-choice {
+  --button-size: auto;
+  --button-background-color: transparent;
+  --button-border-color: var(--bptu-line);
+  --button-text-color: var(--bptu-text);
+  --button-hover-background-color: var(--bptu-hover);
+  --button-hover-border-color: var(--color-warm-1);
+  --button-hover-text-color: var(--bptu-strong);
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: var(--font-size-13);
+  text-align: start;
+
+  &.is-picked { --button-border-color: var(--bptu-accent); --button-background-color: var(--bptu-hover); --button-text-color: var(--bptu-strong); }
+  &:disabled { opacity: .45; }
+}
+
+.bptu-level__body {
+  display: flex;
+  flex-direction: column;
+
+  & > footer { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 12px 16px; border-block-start: 1px solid var(--bptu-line); }
+  & > footer button { flex: none; width: auto; padding-inline: 18px; }
+  & h4 { padding-block: 6px 4px; color: var(--bptu-muted); font-family: var(--font-sans); font-size: var(--font-size-12); font-weight: 400; }
+}
+
+.bptu-level > .window-content { padding: 0; overflow: hidden; }
+.bptu-level__scroll { display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 150px); padding: 14px 16px; overflow: hidden auto; }
+.bptu-level__scroll > * { flex: none; }
+
+.bptu-level__stage {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  justify-content: center;
+
+  & figure { margin: 0; text-align: center; }
+  & figure > img { width: 104px; height: 104px; object-fit: contain; image-rendering: pixelated; }
+  & figcaption { display: grid; gap: 4px; justify-items: center; color: var(--bptu-strong); font-style: normal; font-weight: 700; }
+  & > i { color: var(--bptu-accent); font-size: var(--font-size-24); }
+}
+
+.bptu-level__stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 6px;
+  margin-block-start: 8px;
+
+  & .bptu-choice { flex-direction: column; justify-content: center; height: 100%; line-height: 1.2; text-align: center; white-space: normal; }
+  & img { width: 60px; height: 60px; object-fit: contain; image-rendering: pixelated; }
+}
+
+.bptu-level__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.bptu-level__columns p { padding-block: 6px; white-space: normal; }
+
+.bptu-level__stats li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 56px 30px 30px;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  border-block-end: 1px solid color-mix(in srgb, var(--bptu-line) 55%, transparent);
+  font-variant-numeric: tabular-nums;
+
+  & i { width: 16px; text-align: center; }
+  & span > i:first-child { color: var(--bptu-muted); }
+  & strong { color: var(--bptu-strong); text-align: end; }
+  & small { color: var(--bptu-muted); }
+  & small[data-change="up"] { color: var(--bptu-good); }
+  & small[data-change="down"] { color: var(--bptu-hp-low); }
+}
+
+.bptu-level__bar { height: 5px; border-radius: 3px; background: var(--bptu-fill); overflow: hidden; }
+.bptu-level__stats .bptu-level__bar i { display: block; height: 100%; background: var(--bptu-accent); transition: width .25s var(--bptu-ease); }
+
+.bptu-level__moves {
+  display: grid;
+  gap: 4px;
+
+  & .bptu-choice { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 74px; gap: 8px; align-items: center; }
+  & img { width: 18px; height: 18px; border-radius: 50%; }
+  & small { color: var(--bptu-muted); }
+  & em { color: var(--bptu-muted); font-size: var(--font-size-12); font-style: normal; text-align: end; }
+  & .is-picked em { color: var(--bptu-accent); }
+  & .is-forgotten span { text-decoration: line-through; }
+  & .is-forgotten em { color: var(--bptu-hp-low); }
+}
+
+.bptu-level__abilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-block-start: 6px; }
+
+/* Evolução na tela, na mesma faixa do "jogo pausado" */
+.bptu-evolution {
+  position: fixed;
+  z-index: 9000;
+  inset: calc(50% - 130px) 0 auto;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  height: 260px;
+  padding-block: 26px;
+  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 82%) 25% 75%, transparent);
+  color: var(--color-light-1);
+  cursor: pointer;
+  animation: bptu-evolution-band 6.2s both;
+
+  & div { position: relative; width: 150px; height: 150px; }
+  & img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; image-rendering: pixelated; }
+  & p { grid-area: 2 / 1; margin: 0; font-size: var(--font-size-20); text-align: center; text-shadow: 0 1px 4px #000; }
+  & .bptu-evolution__from { animation: bptu-evolution-from 4s both; }
+  & .bptu-evolution__to { animation: bptu-evolution-to 6.2s both; }
+  & p:nth-of-type(1) { animation: bptu-evolution-first 4s both; }
+  & p:nth-of-type(2) { animation: bptu-evolution-last 6.2s both; }
+
+  &.is-calm { animation: none; }
+  &.is-calm :is(.bptu-evolution__from, p:nth-of-type(1)) { display: none; }
+  &.is-calm :is(.bptu-evolution__to, p:nth-of-type(2)) { animation: none; }
+}
+
+@keyframes bptu-evolution-band { 0%, 100% { opacity: 0; } 6%, 92% { opacity: 1; } }
+@keyframes bptu-evolution-first { 0%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes bptu-evolution-last { 0%, 60% { opacity: 0; } 68%, 100% { opacity: 1; } }
+
+/* A silhueta clara cresce e encolhe, cada vez mais depressa, trocando de forma. */
+@keyframes bptu-evolution-from {
+  0%, 15% { opacity: 1; filter: none; scale: 1; }
+  30% { opacity: 1; filter: brightness(0) invert(1); scale: 1; }
+  45% { opacity: 1; scale: .7; }
+  52% { opacity: 0; scale: .7; }
+  62% { opacity: 1; scale: 1; }
+  70%, 100% { opacity: 0; filter: brightness(0) invert(1); scale: .6; }
+}
+
+@keyframes bptu-evolution-to {
+  0%, 29% { opacity: 0; filter: brightness(0) invert(1); scale: .7; }
+  35% { opacity: 1; scale: 1; }
+  41% { opacity: 0; scale: .7; }
+  48% { opacity: 1; scale: .9; }
+  58% { opacity: 1; filter: brightness(0) invert(1); scale: 1.08; }
+  68%, 100% { opacity: 1; filter: none; scale: 1; }
+}
+
+.bptu-card__forms { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.bptu-card__forms img { width: 68px; height: 68px; border: 0; object-fit: contain; image-rendering: pixelated; }
+.bptu-card__forms i { color: var(--bptu-accent); }

@@ -1,6 +1,6 @@
 <section class="tab bptu-page {{tab.cssClass}}" data-group="primary" data-tab="details">
   <div class="bptu-section">
-    <header class="bptu-section__head"><h3>{{localize "PTU.SkillBackground"}}</h3><span class="bptu-muted">{{localize "BPTU.Background.trainerHint"}}</span></header>
+    <header class="bptu-section__head"><h3>{{localize "PTU.SkillBackground"}}</h3><span class="bptu-muted">{{localize "BPTU.Background.trainerHint"}}</span><button type="button" class="bptu-link" data-action="openWizard" data-step="skills"><i class="fa-solid fa-dice-d6" inert></i> {{localize "BPTU.Wizard.openSkills"}}</button></header>
     <div class="bptu-fields">{{#each background}}<label><span>{{label}}</span><select name="{{path}}"><option value="blank">{{localize "PTU.SelectNone"}}</option>{{selectOptions @root.skillChoices selected=value}}</select></label>{{/each}}</div>
     <details class="bptu-fold" data-sync="ranks">
       <summary><h3>{{localize "BPTU.Skill.ranks"}}</h3><span>{{localize "BPTU.Skill.ranksHint"}}</span></summary>

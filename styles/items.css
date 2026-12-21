@@ -145,7 +145,7 @@
 
   & legend { padding-inline: 6px; font-weight: 700; }
   & label { position: relative; display: flex; flex-direction: column; gap: 3px; color: var(--bptu-muted); font-size: var(--font-size-13); }
-  & b { position: absolute; inset: auto 9px 7px auto; color: var(--color-level-success); font-size: var(--font-size-12); }
+  & b { position: absolute; inset: auto 9px 7px auto; color: var(--bptu-good); font-size: var(--font-size-12); }
 }
 
 .bptu-conditions {

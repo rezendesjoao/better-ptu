@@ -35,11 +35,10 @@ export class BetterTrainerSheet extends BetterActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["bptu-sheet--trainer"],
     actions: {
-      levelUp: BetterTrainerSheet.#onLevelUp,
+      openWizard: BetterTrainerSheet.#onOpenWizard,
       openDex: BetterTrainerSheet.#onOpenDex,
       openExperiencePool: BetterTrainerSheet.#onOpenExperiencePool,
       pickBall: BetterTrainerSheet.#onPickBall,
-      pickStarter: BetterTrainerSheet.#onPickStarter,
       sendOut: BetterTrainerSheet.#onSendOut
     }
   };
@@ -125,8 +124,8 @@ export class BetterTrainerSheet extends BetterActorSheet {
     return pokemon;
   }
 
-  static #onLevelUp() {
-    return new CONFIG.PTU.ui.trainerLevelUp.sheetClass(this.actor).render(true);
+  static #onOpenWizard(_event, target) {
+    return game.modules.get(MODULE_ID).api.openWizard(this.actor, { step: target.dataset.step });
   }
 
   static async #onOpenDex() {
@@ -140,10 +139,6 @@ export class BetterTrainerSheet extends BetterActorSheet {
 
   static #onPickBall(_event, target) {
     return this.actor.update({ "flags.ptu.theme": target.dataset.ball });
-  }
-
-  static #onPickStarter() {
-    return game.modules.get(MODULE_ID).api.openStarterPicker(this.actor);
   }
 
   static async #onSendOut(_event, target) {
