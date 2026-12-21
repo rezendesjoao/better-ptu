@@ -582,6 +582,9 @@
       "overview": "Overview",
       "details": "Details",
       "rules": "Automation"
+    },
+    "LevelUp": {
+      "title": "{name}: level {levels}"
     }
   }
 }

@@ -79,6 +79,7 @@
 .bptu-window.sheet.item.theme-dark form.item-sheet .sheet-body .avatar img[src$=".svg"] { filter: none; }
 .bptu-window.theme-dark img.icon-svg { filter: invert(.8); }
 .bptu-window a.pokedollar { border: 0; background: none; }
+.bptu-window.theme-dark a.content-link:not(.pokedollar) { border-color: var(--bptu-line); background: rgb(0 0 0 / 30%); color: var(--bptu-text); }
 
 .bptu-window .tagify {
   border-color: var(--bptu-line);
@@ -113,6 +114,12 @@
   & ul.item-list li.item .tags .tag { padding: 0 6px; border: 1px solid var(--bptu-line); border-radius: 3px; background: none; color: var(--bptu-muted); font-size: var(--font-size-12); line-height: 18px; }
 }
 
+/* Caixas que o PTR repete em várias janelas */
+.bptu-window :is(.swsh-box, .swsh-header, .swsh-body) { border-color: transparent; background: none; box-shadow: none; color: inherit; }
+.bptu-window .swsh-box .swsh-header:has(h3) { border-block-end: 1px solid var(--bptu-line); }
+.bptu-window :is(.hint, small, span.help-text) { color: var(--bptu-muted); }
+.bptu-window :is(.swsh-header, .header-bar) h3 { border: 0; color: var(--bptu-strong); font-family: var(--font-sans); font-size: var(--font-size-15); font-weight: 700; }
+
 /* Treino e grupo */
 .bptu-window.sheet.party {
   & .window-content { background: none; }
@@ -121,3 +128,63 @@
   & .party-list .party-item:hover { border-color: var(--color-warm-1); background: var(--bptu-hover); }
   & .party-list.dragover { border-radius: 4px; background: var(--bptu-hover); }
 }
+
+.xp-pool-pokemon-row { border-bottom-color: var(--bptu-line) !important; }
+/* O nível ocupava a linha inteira e espremia o nome do Pokémon até sumir. */
+.xp-pool-pokemon-row small { flex: none; }
+
+/* EXP do combate */
+.bptu-window.combat-xp {
+  & .window-content { overflow: hidden auto; }
+  & table { background: none; }
+  & table thead { border: 0; border-block-end: 1px solid var(--bptu-line); background: none; color: var(--bptu-muted); font-weight: 400; }
+  & table tbody tr { background: none; }
+  & table tbody tr + tr { border-block-start: 1px solid color-mix(in srgb, var(--bptu-line) 55%, transparent); }
+}
+
+/* Subir de nível */
+.bptu-window.level-up {
+  & .window-content { padding: 0 16px 14px; overflow: hidden auto; }
+  & form { padding: 0; background: none; }
+  & .header-bar { margin: 0 !important; border-block-end: 1px solid var(--bptu-line); }
+  & .header-bar h3 { padding: 12px 0 6px; }
+  & .avatar { padding: 8px; }
+  & .avatar img { height: 110px; border: 0; border-radius: 0; background: none; object-fit: contain; image-rendering: pixelated; }
+  & .image-divider::before { border-left-color: var(--bptu-muted); }
+  & .stats-bar { padding: 4px 0; color: var(--bptu-muted); font-size: var(--font-size-12); font-weight: 400; }
+  & .stats { padding: 3px 0; border-block-end-color: color-mix(in srgb, var(--bptu-line) 55%, transparent); background: none; font-variant-numeric: tabular-nums; }
+  & .stats input { height: 26px; text-align: center; }
+  & .stats-keys.key { font-weight: 400; text-align: start; text-transform: none; }
+  & .stats-keys.nature-up { color: var(--color-level-success); }
+  & .stats-keys.nature-down { color: var(--bptu-hp-low); }
+  & .tapped-stat .tapped-warning { color: var(--color-warm-1); text-shadow: none; }
+  & .abilities .ability-header { background: none; }
+  & .abilities .ability-header .border { border: 1px solid var(--bptu-line); border-radius: 4px; }
+  & .abilities .ability-header .border.locked { background: none; filter: none; opacity: .7; }
+  & .abilities .ability-header .border.select { border-color: var(--color-warm-1); box-shadow: none; }
+  & .moves .moves-dropzone.dragover { border-radius: 4px; background: var(--bptu-hover); }
+}
+
+/* Pokédex */
+.bptu-window.dex {
+  & .window-content { background: none; }
+  & .header.swsh-box { margin: 0; padding: 12px 16px; border: 0; border-block-end: 1px solid var(--bptu-line); }
+  & .header .header-label { color: var(--bptu-muted); font-size: var(--font-size-13); font-weight: 400; white-space: nowrap; word-break: normal; }
+  & .header .header-item { display: flex; align-items: center; }
+  & .header .header-item input[type="text"] { height: 26px; }
+  & .dex-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 98px; gap: 6px; padding: 12px 16px; }
+  & .dex-item { max-height: none; padding: 4px; border: 1px solid var(--bptu-line); border-radius: 6px; background: rgb(0 0 0 / 18%); cursor: var(--cursor-pointer); }
+  & .dex-item:hover { border-color: var(--color-warm-1); }
+  & .dex-item.owned { border-color: var(--bptu-accent); }
+  & .dex-item .dex-item-img { width: 100%; height: 68px; border-radius: 0; background: none; text-align: center; }
+  & .dex-item .dex-item-img img { height: 100%; object-fit: contain; image-rendering: pixelated; }
+  & .dex-item:not(.seen, .owned) .dex-item-img img { filter: brightness(0) invert(.34); }
+  & .dex-item .dex-item-name { overflow: hidden; color: var(--bptu-muted); font-size: var(--font-size-12); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+  & .dex-item:is(.seen, .owned) .dex-item-name { color: var(--bptu-strong); }
+}
+
+/* Clima */
+.bptu-window.weather { --weather-border-divider: 1px solid var(--bptu-line); }
+.bptu-window.weather .window-content { background: none; }
+.bptu-window.weather :is(h2, h3, h4, p) { margin-block-end: 8px; }
+.bptu-window.weather :is(h2, h3, h4) { border-color: var(--bptu-line); color: var(--bptu-strong); font-family: var(--font-sans); font-size: var(--font-size-15); font-weight: 700; }

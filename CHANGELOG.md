@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [1.0.1] — 2026-12-21
+
+### Corrigido
+- **A Pokédex do treinador ficava parada em "Loading dex"** nos mundos em que ninguém tinha salvado os ajustes do navegador de compêndios. O erro é do PTR; agora o Mestre grava esses ajustes ao entrar no mundo.
+- Na janela de distribuir EXP, o nome dos Pokémon sumia.
+
+### Alterado
+- As janelas de subir de nível, dar a EXP do combate, Pokédex e clima também seguem o tema do Foundry.
+
 ## [1.0.0] — 2026-12-21
 
 Primeira versão: fichas, Party Box, painel de batalha, chat e combate para o Pokemon Tabletop Reunited, no visual do próprio Foundry e em português.

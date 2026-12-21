@@ -5,6 +5,7 @@ import { registerCombatTracker } from "./combat/tracker.mjs";
 import { MODULE_ID } from "./constants.mjs";
 import { registerConsumables } from "./fixes/consumables.mjs";
 import { registerDuplicateGuard } from "./fixes/duplicates.mjs";
+import { preparePokedex } from "./fixes/pokedex.mjs";
 import { registerGMActions } from "./gm-actions.mjs";
 import { registerKeybindings, registerShortcuts } from "./interface/shortcuts.mjs";
 import { registerWindowTheme } from "./interface/windows.mjs";
@@ -37,3 +38,5 @@ Hooks.once("setup", () => {
   registerBallAnimations();
   registerAfterCapture();
 });
+
+Hooks.once("ready", preparePokedex);

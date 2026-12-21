@@ -603,7 +603,22 @@
       "category": "Categoria",
       "skill": "Perícia",
       "max-uses": "Usos",
-      "used": "Usados"
+      "used": "Usados",
+      "search": "Procurar",
+      "hide-unknown": "Sem desconhecidos",
+      "hide-seen": "Sem vistos",
+      "hide-owned": "Sem capturados",
+      "loading-dex": "Carregando a Pokédex",
+      "item-rewards": "Itens de recompensa",
+      "no-items-yet": "Nenhum item ainda.",
+      "drop-items-from-a-compendium-here-to-add-them": "Solte aqui itens de um compêndio para dar aos jogadores",
+      "you-can-left-click-a-pokemon-to-mark-it-from-unknown-to-seen-or-seen-to-owned": "Clique marca um Pokémon como visto e depois como capturado.",
+      "you-can-right-click-a-pokemon-to-mark-it-from-owned-to-seen-or-seen-to-unknown": "Clique direito volta de capturado para visto e depois para desconhecido.",
+      "level-up-menu": "Subir de nível",
+      "weather": "Clima"
+    },
+    "LevelUp": {
+      "title": "{name}: nível {levels}"
     }
   }
 }

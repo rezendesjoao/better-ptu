@@ -11,7 +11,7 @@ Módulo do Foundry VTT 14 para o sistema **Pokemon Tabletop Reunited** (PTR 4.5.
 - **Painel de batalha:** golpes, manobras, mochila, talentos, perícias e estágios no canto direito, com a efetividade contra o alvo e, para o Mestre, a chance de captura.
 - **Chat:** cartões para ataque, dano, captura, itens, perícias e iniciativa. O dano mostra quanto cada alvo deve levar antes de aplicar.
 - **Combate:** vida e tipos de cada participante no rastreador do Foundry.
-- **Janelas do PTR:** rolagens, fichas de item, treino e navegador de compêndios seguem o tema do Foundry.
+- **Janelas do PTR:** rolagens, fichas de item, Pokédex, subida de nível, EXP, treino e navegador de compêndios seguem o tema do Foundry.
 - **Português:** os textos do PTR aparecem traduzidos. O conteúdo dos compêndios, como nomes e efeitos de golpes, continua em inglês.
 
 ## Correções de uso
@@ -21,6 +21,7 @@ Módulo do Foundry VTT 14 para o sistema **Pokemon Tabletop Reunited** (PTR 4.5.
 - O Pokémon que sai da Pokébola no meio de uma luta entra na iniciativa sozinho.
 - Depois da captura, o token volta para a Pokébola.
 - Trocar um erro por acerto no cartão de dano vale na hora de aplicar.
+- A Pokédex carrega também nos mundos em que ninguém salvou os ajustes do navegador de compêndios.
 
 ## Instalar
 
