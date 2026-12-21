@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [1.0.2] — 2026-12-21
+
+### Corrigido
+- As abas do navegador de compêndios piscavam em branco e vermelho a cada clique, com o texto ilegível.
+- Os links para efeitos, golpes e outros itens usam as cores de link do Foundry no tema escuro.
+- O botão de salvar os ajustes do navegador tinha texto branco sobre fundo claro.
+
 ## [1.0.1] — 2026-12-21
 
 ### Corrigido

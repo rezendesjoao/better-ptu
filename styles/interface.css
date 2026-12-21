@@ -79,7 +79,14 @@
 .bptu-window.sheet.item.theme-dark form.item-sheet .sheet-body .avatar img[src$=".svg"] { filter: none; }
 .bptu-window.theme-dark img.icon-svg { filter: invert(.8); }
 .bptu-window a.pokedollar { border: 0; background: none; }
-.bptu-window.theme-dark a.content-link:not(.pokedollar) { border-color: var(--bptu-line); background: rgb(0 0 0 / 30%); color: var(--bptu-text); }
+/* As janelas antigas têm um fundo cinza fixo nos links; estas são as cores de link do tema escuro do Foundry. */
+.bptu-window.theme-dark :is(a.content-link, a.inline-roll):not(.pokedollar) {
+  border-color: var(--color-light-6);
+  background: var(--color-cool-5-90);
+  color: var(--color-light-2);
+
+  & > i { color: var(--color-light-4); }
+}
 
 .bptu-window .tagify {
   border-color: var(--bptu-line);
@@ -95,15 +102,17 @@
 /* Navegador de compêndios */
 .bptu-window#compendium-browser section.window-content .content-box {
   & > nav { flex: 0 0 38px; justify-content: flex-start; gap: 16px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--bptu-line); background: none; }
-  & > nav a { width: auto; padding: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--color-text-secondary); font-weight: 400; line-height: 36px; }
+  /* Sem transição: a janela é redesenhada a cada clique e as abas piscavam na cor original do PTR. */
+  & > nav a { width: auto; padding: 0; background: none; transition: none; border-bottom: 2px solid transparent; border-radius: 0; color: var(--color-text-secondary); font-weight: 400; line-height: 36px; }
   & > nav a:hover { color: var(--bptu-strong); text-shadow: 0 0 10px var(--color-shadow-primary); }
   & > nav a.active { border-color: var(--bptu-accent); color: var(--bptu-strong); }
 
   & .control-area { padding: 12px 14px; border-inline-end: 1px solid var(--bptu-line); color: var(--color-text-secondary); font-size: var(--font-size-13); }
   & .control-area :is(.sortcontainer, .filtercontainer) { margin: 0 0 10px; padding: 0 0 10px; border: 0; border-block-end: 1px solid var(--bptu-line); border-radius: 0; }
   & .control-area :is(h2, h3, strong) { color: var(--bptu-strong); font-family: var(--font-sans); font-size: var(--font-size-14); font-weight: 700; }
-  & .control-area button { margin-block-start: 6px; background: var(--button-background-color); color: var(--button-text-color); }
-  & .control-area button:hover { background: var(--button-hover-background-color); }
+  & .control-area button { margin-block-start: 6px; }
+  & :is(.control-area button, .save-settings) { background: var(--button-background-color); color: var(--button-text-color); }
+  & :is(.control-area button, .save-settings):hover { background: var(--button-hover-background-color); color: var(--button-hover-text-color); }
 
   & ul.item-list { margin: 0; }
   & ul.item-list li.item { height: 44px; margin: 0; padding-inline: 8px; background: none !important; }
