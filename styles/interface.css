@@ -79,6 +79,11 @@
 .bptu-window.sheet.item.theme-dark form.item-sheet .sheet-body .avatar img[src$=".svg"] { filter: none; }
 .bptu-window.theme-dark img.icon-svg { filter: invert(.8); }
 .bptu-window a.pokedollar { border: 0; background: none; }
+/* O símbolo de dinheiro do PTR é um desenho escuro, que some no tema escuro. */
+:is(.bptu-scope, .better-ptu) a.pokedollar span::before { filter: var(--bptu-money-filter, none); }
+body.theme-dark { --bptu-money-filter: invert(.85); }
+:is(.theme-light, .chat-message) { --bptu-money-filter: none; }
+.theme-dark { --bptu-money-filter: invert(.85); }
 /* As janelas antigas têm um fundo cinza fixo nos links; estas são as cores de link do tema escuro do Foundry. */
 .bptu-window.theme-dark :is(a.content-link, a.inline-roll):not(.pokedollar) {
   border-color: var(--color-light-6);

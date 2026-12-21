@@ -9,6 +9,7 @@ import { actorView, canSeeHealth, evasionViews, movementViews, statViews, visibl
 import { findItem, itemView, maneuverId, moveName, moveView } from "../view/items.mjs";
 import { pocketId } from "../view/pockets.mjs";
 import { skillViews } from "../view/skills.mjs";
+import { translateText } from "../translation/texts.mjs";
 import { enrichEffect } from "../view/text.mjs";
 import { themeOf } from "../view/themes.mjs";
 
@@ -290,7 +291,7 @@ export class BattlePanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const item = findItem(this.actor, row.dataset.itemId);
     const effect = item ? await enrichEffect(item) : "";
     if (!effect) return;
-    const details = [item.system.range, ...(item.system.keywords ?? [])].filter(Boolean).join(" · ");
+    const details = [translateText(item.system.range), ...(item.system.keywords ?? [])].filter(Boolean).join(" · ");
     const html = `<div class="bptu-tip"><strong>${foundry.utils.escapeHTML(moveName(item))}</strong><p>${foundry.utils.escapeHTML(details)}</p>${effect}</div>`;
     if (row.matches(":hover")) game.tooltip.activate(row, { html, direction: "UP" });
     row.dataset.tooltipHtml = html;

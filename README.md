@@ -14,7 +14,7 @@ Módulo do Foundry VTT 14 para o sistema **Pokemon Tabletop Reunited** (PTR 4.5.
 - **Chat:** cartões para ataque, dano, captura, itens, perícias e iniciativa. O dano mostra quanto cada alvo deve levar antes de aplicar.
 - **Combate:** vida e tipos de cada participante no rastreador do Foundry.
 - **Janelas do PTR:** rolagens, fichas de item, Pokédex, subida de nível, EXP, treino e navegador de compêndios seguem o tema do Foundry.
-- **Português:** os textos do PTR aparecem traduzidos. O conteúdo dos compêndios, como nomes e efeitos de golpes, continua em inglês.
+- **Português:** os textos do PTR aparecem traduzidos. Os textos de regra dos compêndios também; os nomes de golpes, itens e Features continuam em inglês, assim como a Pokédex e o livro de regras.
 
 ## Correções de uso
 

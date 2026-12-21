@@ -16,6 +16,7 @@ import { openPartyBox } from "./party/party-box.mjs";
 import { registerSettings } from "./settings.mjs";
 import { registerSheets } from "./sheets/register.mjs";
 import { registerTemplates } from "./templates.mjs";
+import { registerTextTranslation } from "./translation/texts.mjs";
 import { offerCreation, registerCreation, startCreation } from "./trainer/creation.mjs";
 import { openWizard } from "./trainer/wizard.mjs";
 
@@ -25,6 +26,7 @@ Hooks.once("init", () => {
   registerGMActions();
   registerTemplates();
   registerSheets();
+  registerTextTranslation();
   game.modules.get(MODULE_ID).api = { evolve, healActors, openPartyBox, openWizard, startCreation };
 });
 

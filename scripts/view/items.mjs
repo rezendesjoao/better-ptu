@@ -1,5 +1,7 @@
 import { SYSTEM_STATIC } from "../constants.mjs";
+import { translateText } from "../translation/texts.mjs";
 import { pocketId } from "./pockets.mjs";
+import { countText } from "./text.mjs";
 import { effectivenessAgainst, formatMultiplier, typeView } from "./types.mjs";
 
 const COST_ICONS = {
@@ -33,7 +35,7 @@ export function usageView(item) {
   const frequency = item.system.frequency ?? {};
   const rule = CONFIG.PTU.data.frequencies[frequency.type];
   if (!rule) return null;
-  const label = frequency.type === "custom" ? frequency.custom : game.i18n.localize(rule.label);
+  const label = frequency.type === "custom" ? translateText(frequency.custom) : game.i18n.localize(rule.label);
   const usage = { key: frequency.type, label, isCooling: Number(item.flags?.ptu?.eot) > 0, pips: [] };
   if (!rule.limited) return usage;
   usage.max = Math.max(Number(frequency.max) || 1, 1);
@@ -88,8 +90,8 @@ export function moveView(move, { targets = [] } = {}) {
     category: categoryView(move.system.category),
     accuracy: Number.isNaN(accuracy) ? null : accuracy,
     damage: damageDice(move, move.actor),
-    range: splitList(move.system.range),
-    keywords: move.system.keywords ?? [],
+    range: splitList(translateText(move.system.range)),
+    keywords: (move.system.keywords ?? []).map(keywordLabel),
     costs: costViews(move),
     usage: usageView(move),
     effect: move.system.effect ?? "",
@@ -101,6 +103,14 @@ export function moveView(move, { targets = [] } = {}) {
     learnedFrom: learnedFrom(move),
     effectiveness: targetEffectiveness(move, targets)
   };
+}
+
+const TARGET_KEYWORD = /^Target (\d+)$/;
+
+/** As palavras-chave são termos do sistema; só a quantidade de alvos é uma frase. */
+function keywordLabel(keyword) {
+  const [, count] = TARGET_KEYWORD.exec(keyword) ?? [];
+  return count ? countText("BPTU.Move.targets", Number(count)) : keyword;
 }
 
 const MANEUVER_PREFIX = /^Maneuver:\s*/;

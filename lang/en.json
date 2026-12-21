@@ -203,7 +203,11 @@
       "struggles": "Struggles",
       "strugglesHint": "Basic attacks everyone has",
       "maneuvers": "Maneuvers",
-      "maneuversHint": "Push, grapple, sprint and other combat actions"
+      "maneuversHint": "Push, grapple, sprint and other combat actions",
+      "targets": {
+        "one": "{count} target",
+        "other": "{count} targets"
+      }
     },
     "Learned": {
       "egg": "Egg move",
@@ -487,6 +491,10 @@
       "guidedTrainerLevel": {
         "name": "Open the assistant on level up",
         "hint": "When your Trainer levels up, the window opens on what is left to choose."
+      },
+      "translateTexts": {
+        "name": "Translated rules text",
+        "hint": "Shows the compendium rules text in the client's language when the module has it. Only Portuguese is available."
       }
     },
     "Starter": {
@@ -825,6 +833,7 @@
     },
     "EducationSkill": "An Education Skill",
     "CountOf": "{count} of",
-    "AtRank": "at {rank}"
+    "AtRank": "at {rank}",
+    "AppliedBy": "Applied by {item} from {actor}"
   }
 }

@@ -203,7 +203,11 @@
       "struggles": "Struggles",
       "strugglesHint": "Ataques básicos que todos têm",
       "maneuvers": "Manobras",
-      "maneuversHint": "Empurrar, agarrar, correr e outras ações de combate"
+      "maneuversHint": "Empurrar, agarrar, correr e outras ações de combate",
+      "targets": {
+        "one": "{count} alvo",
+        "other": "{count} alvos"
+      }
     },
     "Learned": {
       "egg": "Golpe de ovo",
@@ -487,6 +491,10 @@
       "guidedTrainerLevel": {
         "name": "Abrir o assistente ao subir de nível",
         "hint": "Quando o seu treinador sobe de nível, a janela abre sozinha no que falta escolher."
+      },
+      "translateTexts": {
+        "name": "Textos de regra em português",
+        "hint": "Mostra em português os efeitos de golpes, habilidades, Features e itens dos compêndios. Os nomes continuam em inglês, e os itens guardados não mudam. Só vale com o Foundry em português."
       }
     },
     "Starter": {
@@ -980,6 +988,52 @@
     },
     "EducationSkill": "Uma perícia de Educação",
     "CountOf": "{count} entre",
-    "AtRank": "no nível {rank}"
+    "AtRank": "no nível {rank}",
+    "AppliedBy": "Aplicado por {item}, de {actor}",
+    "ConditionLink": {
+      "slowed": "Lento",
+      "vulnerable": "Vulnerável",
+      "enraged": "Enfurecido",
+      "suppressed": "Suprimido",
+      "confused": "Confuso",
+      "poison": "Veneno",
+      "burn": "Queimadura",
+      "paralysis": "Paralisia",
+      "tripped": "Derrubado",
+      "stuck": "Imobilizado",
+      "flinched": "Vacilante",
+      "infatuation": "Paixão",
+      "blinded": "Cego",
+      "confusion": "Confusão",
+      "rage": "Fúria",
+      "sleep": "Sono",
+      "cursed": "Amaldiçoado",
+      "frozen": "Congelado",
+      "disabled": "Bloqueado",
+      "trapped": "Preso",
+      "flinch": "Vacilo",
+      "asleep": "Dormindo",
+      "sleeping": "Dormindo",
+      "suppression": "Supressão",
+      "infatuated": "Apaixonado",
+      "burned": "Queimado",
+      "vortex": "Vórtice",
+      "bad sleep": "Sono ruim",
+      "freeze": "Congelamento",
+      "freezing": "Congelamento",
+      "status afflictions": "condições negativas",
+      "poisoned": "Envenenado",
+      "totally blinded": "Totalmente cego",
+      "badly poisoned": "Gravemente envenenado",
+      "curse": "Maldição",
+      "flanked": "Flanqueado",
+      "fainted": "Desmaiado",
+      "paralyzed": "Paralisado",
+      "blindness": "Cegueira",
+      "cheered": "Animado",
+      "disable": "Bloqueio",
+      "take a breather": "Recuperar o fôlego",
+      "taking a breather": "Recuperar o fôlego"
+    }
   }
 }

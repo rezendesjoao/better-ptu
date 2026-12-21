@@ -2,7 +2,7 @@
   "id": "better-ptu",
   "title": "Better PTU",
   "description": "Fichas, Party Box, painel de batalha, chat e combate para o Pokemon Tabletop Reunited, no visual do próprio Foundry e em português.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "authors": [
     {
@@ -15,7 +15,7 @@
   "readme": "https://github.com/rezendesjoao/better-ptu#readme",
   "changelog": "https://github.com/rezendesjoao/better-ptu/blob/main/CHANGELOG.md",
   "manifest": "https://github.com/rezendesjoao/better-ptu/releases/latest/download/module.json",
-  "download": "https://github.com/rezendesjoao/better-ptu/releases/download/v1.1.0/module.zip",
+  "download": "https://github.com/rezendesjoao/better-ptu/releases/download/v1.2.0/module.zip",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -65,6 +65,11 @@
       "lang": "pt-BR",
       "name": "Português (Brasil)",
       "path": "lang/ptu.pt-BR.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/texts.pt-BR.json"
     }
   ],
   "flags": {

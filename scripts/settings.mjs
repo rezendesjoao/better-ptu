@@ -8,9 +8,9 @@ const WORLD_NUMBERS = {
   startingMoney: { initial: 5000, min: 0 },
   starterLevel: { initial: 5, min: 1, max: 100 }
 };
-const CLIENT_SETTINGS = ["battlePanel", "chatCards", "windowTheme", "fieldAnimations", "guidedTrainerLevel"];
+const CLIENT_SETTINGS = ["battlePanel", "chatCards", "windowTheme", "fieldAnimations", "guidedTrainerLevel", "translateTexts"];
 /** Estas só valem depois de recarregar, porque ligam ganchos na abertura do jogo. */
-const NEEDS_RELOAD = ["battlePanel", "chatCards", "windowTheme", "guidedEvolution"];
+const NEEDS_RELOAD = ["battlePanel", "chatCards", "windowTheme", "guidedEvolution", "translateTexts"];
 
 /**
  * Lê uma configuração do módulo.

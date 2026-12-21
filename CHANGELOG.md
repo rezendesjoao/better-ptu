@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [1.2.0] — 2026-12-21
+
+### Adicionado
+- **Textos de regra em português.** Os efeitos de golpes, habilidades, Features, Edges, itens, capacidades, efeitos e ações de espírito aparecem traduzidos na ficha, no chat, nos compêndios e no assistente, inclusive nos itens que já estavam nas fichas. Os nomes continuam em inglês.
+- Os itens guardados não mudam: a troca acontece só na tela, e o que a mesa escreveu fica como está. Dá para desligar em "Textos de regra em português".
+
+### Corrigido
+- O símbolo de dinheiro dos textos fica visível no tema escuro.
+
 ## [1.1.0] — 2026-12-21
 
 ### Adicionado
