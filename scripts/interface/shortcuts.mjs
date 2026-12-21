@@ -1,6 +1,7 @@
 import { MODULE_ID } from "../constants.mjs";
 import { sendOut } from "../party/field.mjs";
 import { openPartyBox } from "../party/party-box.mjs";
+import { changeLevel } from "../trainer/levels.mjs";
 
 /** Atalho de teclado, que precisa existir antes de o jogo carregar. */
 export function registerKeybindings() {
@@ -23,7 +24,8 @@ export function registerShortcuts() {
     const actorOf = element => game.actors.get(element.closest("[data-entry-id]")?.dataset.entryId);
     entries.unshift(
       { label: "BPTU.Party.open", icon: "fa-solid fa-computer-classic", visible: element => ["character", "pokemon"].includes(actorOf(element)?.type) && actorOf(element).isOwner, onClick: (_event, element) => openPartyBox(actorOf(element)) },
-      { label: "BPTU.Party.sendOut", icon: "fa-solid fa-arrow-up-from-bracket", visible: element => actorOf(element)?.type === "pokemon" && actorOf(element).isOwner, onClick: (_event, element) => sendOut(actorOf(element)) }
+      { label: "BPTU.Party.sendOut", icon: "fa-solid fa-arrow-up-from-bracket", visible: element => actorOf(element)?.type === "pokemon" && actorOf(element).isOwner, onClick: (_event, element) => sendOut(actorOf(element)) },
+      { label: "BPTU.Level.give", icon: "fa-solid fa-angles-up", visible: element => game.user.isGM && actorOf(element)?.type === "character", onClick: (_event, element) => changeLevel(actorOf(element), 1) }
     );
   });
 }

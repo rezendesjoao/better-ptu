@@ -18,6 +18,8 @@ import { registerSheets } from "./sheets/register.mjs";
 import { registerTemplates } from "./templates.mjs";
 import { registerTextTranslation } from "./translation/texts.mjs";
 import { offerCreation, registerCreation, startCreation } from "./trainer/creation.mjs";
+import { openLevels } from "./trainer/level-list.mjs";
+import { registerLevels, resumeLevelUps } from "./trainer/levels.mjs";
 import { openWizard } from "./trainer/wizard.mjs";
 
 Hooks.once("init", () => {
@@ -27,7 +29,7 @@ Hooks.once("init", () => {
   registerTemplates();
   registerSheets();
   registerTextTranslation();
-  game.modules.get(MODULE_ID).api = { evolve, healActors, openPartyBox, openWizard, startCreation };
+  game.modules.get(MODULE_ID).api = { evolve, healActors, openLevels, openPartyBox, openWizard, startCreation };
 });
 
 // O PTR liga os ganchos dele no init; os do módulo vêm depois, para trabalhar sobre o que ele já montou.
@@ -42,10 +44,12 @@ Hooks.once("setup", () => {
   registerBallAnimations();
   registerAfterCapture();
   registerCreation();
+  registerLevels();
   registerEvolution();
 });
 
 Hooks.once("ready", async () => {
   await preparePokedex();
+  await resumeLevelUps();
   await offerCreation();
 });

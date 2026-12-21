@@ -25,7 +25,6 @@
       "configure": "Tema e aliança",
       "heal": "Centro Pokémon: curar",
       "portrait": "Trocar a imagem",
-      "levelUp": "Subir de nível",
       "dexShort": "Pokédex"
     },
     "Type": {
@@ -107,7 +106,20 @@
       "down": "A natureza diminui"
     },
     "Level": {
-      "short": "Nv."
+      "short": "Nv.",
+      "title": "Nível dos treinadores",
+      "intro": "Dê o nível aqui. A janela de escolhas abre para o jogador, e quem estiver fora escolhe quando entrar.",
+      "give": "Dar nível",
+      "giveTip": "Dá 1 nível. O jogador escolhe o que ganhou",
+      "take": "Tirar 1 nível",
+      "giveAll": "Dar 1 nível a todos",
+      "empty": "Nenhum treinador tem um jogador como dono.",
+      "done": "Tudo escolhido",
+      "reached": "{name} chegou ao nível {level}!",
+      "left": {
+        "one": "Falta {count} escolha",
+        "other": "Faltam {count} escolhas"
+      }
     },
     "Health": {
       "tag": "HP",
@@ -1034,6 +1046,7 @@
       "disable": "Bloqueio",
       "take a breather": "Recuperar o fôlego",
       "taking a breather": "Recuperar o fôlego"
-    }
+    },
+    "LevelNumber": "Nível {level}"
   }
 }

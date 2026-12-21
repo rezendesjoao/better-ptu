@@ -88,6 +88,7 @@
 .better-ptu .bptu-wizard__filters .bptu-choice { width: auto; padding-inline: 12px; }
 .bptu-wizard__body > .bptu-section__head { margin-block-end: 0; }
 .bptu-wizard__bonus { display: grid; gap: 6px; }
+.bptu-wizard__bonus .bptu-entries { max-height: 260px; overflow: hidden auto; }
 
 .bptu-wizard__owned {
   display: flex;
@@ -161,7 +162,30 @@
 .bptu-wizard__mate { display: inline-flex; gap: 6px; align-items: center; }
 .bptu-wizard__mate img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
 
-.directory-header .bptu-create-trainer { width: 100%; margin-block-start: 6px; }
+.directory-header .bptu-directory-button { width: 100%; margin-block-start: 6px; }
+
+/* Níveis dos treinadores */
+.bptu-levels__body { display: grid; gap: 12px; }
+.bptu-levels__list { max-height: 60vh; overflow: hidden auto; border-block-start: 1px solid color-mix(in srgb, var(--bptu-line) 55%, transparent); }
+
+.bptu-levels__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 50px;
+  border-block-end: 1px solid color-mix(in srgb, var(--bptu-line) 55%, transparent);
+
+  & > button { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; align-items: center; text-align: start; }
+  & img { width: 38px; height: 38px; border-radius: 4px; object-fit: cover; object-position: 50% 0; }
+  & > button span { display: grid; }
+  & strong { color: var(--bptu-strong); }
+  & small { color: var(--bptu-muted); font-size: var(--font-size-12); }
+  & small.is-waiting { color: var(--bptu-warn); }
+  & small i { font-size: 7px; vertical-align: middle; opacity: .5; }
+  & small i.is-online { color: var(--color-level-success); opacity: 1; }
+  & output { color: var(--bptu-strong); font-size: var(--font-size-16); font-weight: 700; }
+}
 .better-ptu .bptu-evolve { border-color: var(--bptu-accent); }
 
 @media (max-width: 860px) {

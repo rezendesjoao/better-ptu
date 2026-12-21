@@ -2,6 +2,22 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [1.3.0] — 2026-12-21
+
+### Adicionado
+- **O Mestre dá nível aos treinadores** pelo botão "Dar nível" na ficha, pelo menu do botão direito na aba de Atores ou pela janela "Nível dos treinadores", que mostra todos, quem ainda está escolhendo e dá nível ao grupo de uma vez.
+- O jogador que estava fora recebe as escolhas quando entra.
+- A ficha mostra quantas escolhas de nível faltam, com um botão que abre o assistente.
+
+### Alterado
+- O botão "Subir de nível" da ficha, que só abria as escolhas, deu lugar aos dois botões acima.
+- O HP atual do treinador acompanha o aumento do máximo ao subir de nível.
+
+### Corrigido
+- As escolhas de nível abriam na tela do Mestre quando o jogador não tinha personagem definido ou não estava conectado.
+- Dar nível a uma ficha pela metade escondia os passos de perfil, inicial e compras do assistente.
+- O bônus de nível deixava pegar de novo uma Feature que o treinador já tinha.
+
 ## [1.2.0] — 2026-12-21
 
 ### Adicionado

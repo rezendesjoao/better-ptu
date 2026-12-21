@@ -7,7 +7,7 @@ import { skillViews } from "../view/skills.mjs";
 import { countText, enrichEffect } from "../view/text.mjs";
 import { BACKGROUNDS, BACKGROUND_SLOTS, backgroundOf, backgroundUpdate } from "./backgrounds.mjs";
 import { Catalog } from "./catalog.mjs";
-import { isInCreation, loadTrainerRules, pendingChoices } from "./rules.mjs";
+import { hasStartingLimits, isInCreation, loadTrainerRules, pendingChoices } from "./rules.mjs";
 import { buyCart, givePokedex, shopView } from "./shop.mjs";
 import { edgeThatRaised, isSkillEdge, skillBoard } from "./skill-board.mjs";
 import { starterView } from "./starter.mjs";
@@ -267,7 +267,7 @@ export class TrainerWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
   #statsContext() {
     const left = this.#data.unspentStatPoints;
-    const limit = isInCreation(this.#actor) ? STARTING_STAT_LIMIT : Infinity;
+    const limit = hasStartingLimits(this.#actor) ? STARTING_STAT_LIMIT : Infinity;
     return {
       radar: radarView(this.#actor),
       pointsLeft: left,
@@ -424,7 +424,7 @@ export class TrainerWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onPoint(event, target) {
     const { stat, delta } = target.dataset;
     const current = Number(this.#actor.system.stats[stat].levelUp) || 0;
-    const limit = isInCreation(this.#actor) ? Math.max(STARTING_STAT_LIMIT, current) : Infinity;
+    const limit = hasStartingLimits(this.#actor) ? Math.max(STARTING_STAT_LIMIT, current) : Infinity;
     const highest = Math.max(Math.min(current + this.#data.unspentStatPoints, limit), 0);
     await this.#actor.update({ [`system.stats.${stat}.levelUp`]: Math.clamp(current + Number(delta) * bigStep(event), 0, highest) });
   }

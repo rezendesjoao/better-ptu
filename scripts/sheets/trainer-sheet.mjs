@@ -3,12 +3,14 @@ import { CAPABILITY_ICONS, MODULE_ID, PARTY_SIZE, templatePath } from "../consta
 import { sendOut, tokenOnField } from "../party/field.mjs";
 import { hasPartyRoom, partyOf, placePokemon } from "../party/party.mjs";
 import { creationSteps } from "../trainer/guide.mjs";
+import { canGainLevel, canLoseLevel, changeLevel, choicesLeft } from "../trainer/levels.mjs";
+import { isInCreation } from "../trainer/rules.mjs";
 import { actorView, effectViews, evasionViews, movementViews, radarView, statViews } from "../view/actor.mjs";
 import { itemView } from "../view/items.mjs";
 import { modifierGroups } from "../view/modifiers.mjs";
 import { pocketViews } from "../view/pockets.mjs";
 import { skillGroups, skillViews } from "../view/skills.mjs";
-import { plainText } from "../view/text.mjs";
+import { countText, plainText } from "../view/text.mjs";
 import { ballThemes, themeOf } from "../view/themes.mjs";
 import { matchupView } from "../view/types.mjs";
 import { BetterActorSheet } from "./actor-sheet.mjs";
@@ -36,6 +38,7 @@ export class BetterTrainerSheet extends BetterActorSheet {
     classes: ["bptu-sheet--trainer"],
     actions: {
       openWizard: BetterTrainerSheet.#onOpenWizard,
+      changeLevel: BetterTrainerSheet.#onChangeLevel,
       openDex: BetterTrainerSheet.#onOpenDex,
       openExperiencePool: BetterTrainerSheet.#onOpenExperiencePool,
       pickBall: BetterTrainerSheet.#onPickBall,
@@ -82,6 +85,7 @@ export class BetterTrainerSheet extends BetterActorSheet {
       stats: statViews(actor),
       radar: radarView(actor),
       ap: actionPointsView(actor),
+      level: levelView(actor),
       party: partySlots(actor),
       conditions: conditionChoices(actor),
       effects: effectViews(actor),
@@ -124,6 +128,10 @@ export class BetterTrainerSheet extends BetterActorSheet {
     return pokemon;
   }
 
+  static #onChangeLevel(_event, target) {
+    return changeLevel(this.actor, Number(target.dataset.delta));
+  }
+
   static #onOpenWizard(_event, target) {
     return game.modules.get(MODULE_ID).api.openWizard(this.actor, { step: target.dataset.step });
   }
@@ -153,6 +161,12 @@ function filterItems(search) {
   for (const row of search.closest(".bptu-page").querySelectorAll(".bptu-item")) {
     row.classList.toggle("is-filtered", !!query && !row.textContent.toLowerCase().includes(query));
   }
+}
+
+/** O Mestre dá o nível; o que ele trouxe fica para o dono da ficha escolher. */
+function levelView(actor) {
+  const left = actor.isOwner && !isInCreation(actor) ? choicesLeft(actor) : 0;
+  return { canGain: canGainLevel(actor), canLose: canLoseLevel(actor), choices: left ? countText("BPTU.Level.left", left) : null };
 }
 
 function actionPointsView(actor) {

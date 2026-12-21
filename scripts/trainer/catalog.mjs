@@ -37,6 +37,7 @@ const RANK_PATTERN = new RegExp(`\\b(${RANKS.join("|")}) (?=${Object.keys(SKILL_
 const AT_RANK_PATTERN = new RegExp(` at (${RANKS.join("|")})(?: Rank)?(?: or higher)?`, "g");
 const COUNT_PATTERN = /\b(One|Two|Three) of\b/g;
 const COUNTS = { One: 1, Two: 2, Three: 3 };
+const LEVEL_PATTERN = /\bLevel (\d+)\b/g;
 const EDUCATION_SKILL = /\bAn Education Skill\b/g;
 const VARIANT = /\s*\([^)]*\)\s*$/;
 
@@ -79,9 +80,10 @@ export class Catalog {
     return this.#list(entries.filter(entry => !SKILL_EDGES.includes(entry.name)), "edge", state);
   }
 
-  /** Opções de um bônus de nível, que às vezes dispensa os pré-requisitos. */
+  /** Opções de um bônus de nível, que às vezes dispensa os pré-requisitos. O que o treinador já tem sai da lista. */
   bonus(entries, state) {
-    return entries.map(entry => this.#view(entry, { isMet: true, state }));
+    const owned = new Set([...this.#actor.itemTypes.feat, ...this.#actor.itemTypes.edge].map(item => item.name.toLowerCase()));
+    return entries.filter(entry => entry.repeatable || !owned.has(entry.name.toLowerCase())).map(entry => this.#view(entry, { isMet: true, state }));
   }
 
   #list(entries, type, state) {
@@ -143,6 +145,7 @@ function translateRequirement(text) {
   if (game.i18n.lang === "en") return text;
   return text
     .replace(RANK_PATTERN, (_match, rank) => `${game.i18n.format("BPTU.RankIn", { rank: game.i18n.localize(`PTU.Skill${rank}`) })} `)
+    .replace(LEVEL_PATTERN, (_match, level) => game.i18n.format("BPTU.LevelNumber", { level }))
     .replace(EDUCATION_SKILL, game.i18n.localize("BPTU.EducationSkill"))
     .replace(COUNT_PATTERN, (_match, count) => game.i18n.format("BPTU.CountOf", { count: COUNTS[count] }))
     .replace(AT_RANK_PATTERN, (_match, rank) => ` ${game.i18n.format("BPTU.AtRank", { rank: game.i18n.localize(`PTU.Skill${rank}`) })}`)

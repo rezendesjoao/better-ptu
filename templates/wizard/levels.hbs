@@ -1,0 +1,15 @@
+<section class="bptu-levels__body">
+  {{#if trainers.length}}
+  <p class="bptu-muted">{{localize "BPTU.Level.intro"}}</p>
+  <ul class="bptu-levels__list">
+    {{#each trainers}}
+    <li>
+      <button type="button" class="plain" data-action="openActor" data-actor-id="{{id}}"><img src="{{img}}" alt=""><span><strong>{{name}}</strong><small><i class="fa-solid fa-circle {{#if isOnline}}is-online{{/if}}" inert></i> {{players}}</small></span></button>
+      <small {{#if left}}class="is-waiting"{{/if}}>{{status}}</small>
+      <div class="bptu-stepper"><button type="button" data-action="change" data-actor-id="{{id}}" data-delta="-1" {{#unless canLose}}disabled{{/unless}} data-tooltip="{{localize 'BPTU.Level.take'}}" aria-label="{{localize 'BPTU.Level.take'}}"><i class="fa-solid fa-minus" inert></i></button><output>{{level}}</output><button type="button" data-action="change" data-actor-id="{{id}}" data-delta="1" {{#unless canGain}}disabled{{/unless}} data-tooltip="{{localize 'BPTU.Level.giveTip'}}" aria-label="{{localize 'BPTU.Level.give'}}"><i class="fa-solid fa-plus" inert></i></button></div>
+    </li>
+    {{/each}}
+  </ul>
+  <button type="button" data-action="giveAll"><i class="fa-solid fa-angles-up" inert></i> {{localize "BPTU.Level.giveAll"}}</button>
+  {{else}}<p class="bptu-empty">{{localize "BPTU.Level.empty"}}</p>{{/if}}
+</section>

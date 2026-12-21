@@ -1,6 +1,6 @@
 import { skillGroups } from "../view/skills.mjs";
 import { BACKGROUNDS, backgroundOf } from "./backgrounds.mjs";
-import { isInCreation, SKILL_EDGES } from "./rules.mjs";
+import { hasStartingLimits, SKILL_EDGES } from "./rules.mjs";
 
 const HIGHEST_RANK = 6;
 
@@ -21,11 +21,11 @@ export const edgeThatRaised = (actor, skill) => actor.itemTypes.edge.findLast(it
 export function skillBoard(actor, { rankUps, edgesLeft, chosenSlot }) {
   const background = backgroundOf(actor);
   const slot = background.find(entry => entry.id === chosenSlot && !entry.skill) ?? background.find(entry => !entry.skill) ?? null;
-  const inCreation = isInCreation(actor);
+  const isStarting = hasStartingLimits(actor);
   const upgrades = new Map(rankUps.map(entry => [entry.key, entry]));
   const groups = skillGroups(actor).map(group => ({
     ...group,
-    skills: group.skills.map(skill => skillRow(skill, { actor, background, upgrade: upgrades.get(skill.key), edgesLeft, inCreation }))
+    skills: group.skills.map(skill => skillRow(skill, { actor, background, upgrade: upgrades.get(skill.key), edgesLeft, isStarting }))
   }));
   const labels = new Map(groups.flatMap(group => group.skills).map(skill => [skill.key, skill.label]));
   return {
@@ -52,10 +52,10 @@ function presetView({ id, adept, novice, pathetic }, { labels, background }) {
   };
 }
 
-function skillRow(skill, { actor, background, upgrade, edgesLeft, inCreation }) {
+function skillRow(skill, { actor, background, upgrade, edgesLeft, isStarting }) {
   const slot = background.find(entry => entry.skill === skill.key);
   // O livro não deixa gastar Edges para recuperar, na criação, uma perícia que o antecedente baixou.
-  const isBlocked = inCreation && slot?.rank === "pathetic";
+  const isBlocked = isStarting && slot?.rank === "pathetic";
   return {
     ...skill,
     slot: slot?.rank ?? null,

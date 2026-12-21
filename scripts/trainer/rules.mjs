@@ -21,8 +21,11 @@ export async function loadTrainerRules() {
   return ptr;
 }
 
-/** Um treinador no nível 1 que ainda não passou pelo fim do assistente. */
-export const isInCreation = actor => actor.system.level.current === 1 && !actor.getFlag(MODULE_ID, "isCreated");
+/** Um treinador que ainda não passou pelo fim do assistente. Quem começou nele continua, mesmo que o Mestre já tenha dado nível. */
+export const isInCreation = actor => !actor.getFlag(MODULE_ID, "isCreated") && (actor.system.level.current === 1 || !!actor.getFlag(MODULE_ID, "gotMoney"));
+
+/** Os limites da criação valem só para as escolhas do nível 1. */
+export const hasStartingLimits = actor => isInCreation(actor) && actor.system.level.current === 1;
 
 const hasTrainedSkill = actor => Object.values(actor.system.skills).some(skill => Number(skill.value?.total) > UNTRAINED_RANK);
 

@@ -25,7 +25,6 @@
       "configure": "Theme and alliance",
       "heal": "Pokémon Center: heal",
       "portrait": "Change the image",
-      "levelUp": "Level up",
       "dexShort": "Pokédex"
     },
     "Type": {
@@ -107,7 +106,20 @@
       "down": "Lowered by the nature"
     },
     "Level": {
-      "short": "Lv."
+      "short": "Lv.",
+      "title": "Trainer levels",
+      "intro": "Give levels here. The choices open for the player, and anyone away chooses when they join.",
+      "give": "Give level",
+      "giveTip": "Gives 1 level. The player picks what it brings",
+      "take": "Take 1 level",
+      "giveAll": "Give everyone 1 level",
+      "empty": "No Trainer is owned by a player.",
+      "done": "All chosen",
+      "reached": "{name} reached level {level}!",
+      "left": {
+        "one": "{count} choice left",
+        "other": "{count} choices left"
+      }
     },
     "Health": {
       "tag": "HP",
@@ -834,6 +846,7 @@
     "EducationSkill": "An Education Skill",
     "CountOf": "{count} of",
     "AtRank": "at {rank}",
-    "AppliedBy": "Applied by {item} from {actor}"
+    "AppliedBy": "Applied by {item} from {actor}",
+    "LevelNumber": "Level {level}"
   }
 }
